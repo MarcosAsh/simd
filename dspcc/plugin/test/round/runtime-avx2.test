@@ -1,0 +1,3 @@
+# REQUIRES: host-avx2
+# RUN: %dspcc -O3 -march=x86-64 -mavx2 -x c -c "%S/kernels.inc" -o %t.o
+# RUN: clang -O0 "%S/runtime.c" %t.o -o %t && %t

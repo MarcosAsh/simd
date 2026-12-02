@@ -1,0 +1,29 @@
+translation_unit	function	location	pointers	clone_loop_vectorized
+libavcodec/cavsdsp.c	put_cavs_filt8_h_hpel	libavcodec/cavsdsp.c:522	dst (arg 0), src (arg 1)	no
+libavcodec/cavsdsp.c	put_cavs_filt8_h_qpel_l	libavcodec/cavsdsp.c:523	dst (arg 0), src (arg 1)	no
+libavcodec/cavsdsp.c	put_cavs_filt8_h_qpel_r	libavcodec/cavsdsp.c:524	dst (arg 0), src (arg 1)	no
+libavcodec/hevc/dsp.c	sao_edge_filter_8	libavcodec/h26x/h2656_sao_template.c:69	_dst (arg 0), _src (arg 1), sao_offset_val (arg 3)	
+libavcodec/qpeldsp.c	put_mpeg4_qpel16_h_lowpass	libavcodec/qpeldsp.c:696	dst (arg 0), src (arg 1)	no
+libavcodec/qpeldsp.c	put_mpeg4_qpel8_h_lowpass	libavcodec/qpeldsp.c:696	dst (arg 0), src (arg 1)	no
+libavcodec/qpeldsp.c	put_no_rnd_mpeg4_qpel16_h_lowpass	libavcodec/qpeldsp.c:697	dst (arg 0), src (arg 1)	no
+libavcodec/qpeldsp.c	put_no_rnd_mpeg4_qpel8_h_lowpass	libavcodec/qpeldsp.c:697	dst (arg 0), src (arg 1)	no
+libavcodec/rv40dsp.c	rv40_weight_func_nornd_16	libavcodec/rv40dsp.c:407	dst (arg 0), src1 (arg 1), src2 (arg 2)	no
+libavcodec/rv40dsp.c	rv40_weight_func_nornd_8	libavcodec/rv40dsp.c:408	dst (arg 0), src1 (arg 1), src2 (arg 2)	no
+libavcodec/rv40dsp.c	rv40_weight_func_rnd_16	libavcodec/rv40dsp.c:407	dst (arg 0), src1 (arg 1), src2 (arg 2)	no
+libavcodec/rv40dsp.c	rv40_weight_func_rnd_8	libavcodec/rv40dsp.c:408	dst (arg 0), src1 (arg 1), src2 (arg 2)	no
+libavcodec/vc1dsp.c	put_vc1_mspel_mc01_c	libavcodec/vc1dsp.c:730	dst (arg 0), src (arg 1)	no
+libavcodec/vc1dsp.c	put_vc1_mspel_mc02_16_c	libavcodec/vc1dsp.c:730	dst (arg 0), src (arg 1)	no
+libavcodec/vc1dsp.c	put_vc1_mspel_mc02_c	libavcodec/vc1dsp.c:730	dst (arg 0), src (arg 1)	no
+libavcodec/vc1dsp.c	put_vc1_mspel_mc03_c	libavcodec/vc1dsp.c:730	dst (arg 0), src (arg 1)	no
+libavcodec/vc1dsp.c	put_vc1_mspel_mc10_c	libavcodec/vc1dsp.c:730	dst (arg 0), src (arg 1)	no
+libavcodec/vc1dsp.c	put_vc1_mspel_mc20_16_c	libavcodec/vc1dsp.c:730	dst (arg 0), src (arg 1)	no
+libavcodec/vc1dsp.c	put_vc1_mspel_mc20_c	libavcodec/vc1dsp.c:730	dst (arg 0), src (arg 1)	no
+libavcodec/vc1dsp.c	put_vc1_mspel_mc30_c	libavcodec/vc1dsp.c:730	dst (arg 0), src (arg 1)	no
+libavcodec/vp8dsp.c	put_vp8_epel8_h4_c	libavcodec/vp8dsp.c:561	dst (arg 0), src (arg 2)	no
+libavcodec/vp8dsp.c	put_vp8_epel8_h6_c	libavcodec/vp8dsp.c:564	dst (arg 0), src (arg 2)	no
+libavcodec/vp8dsp.c	put_vp8_epel8_v4_c	libavcodec/vp8dsp.c:566	dst (arg 0), src (arg 2)	no
+libavcodec/vp8dsp.c	put_vp8_epel8_v6_c	libavcodec/vp8dsp.c:569	dst (arg 0), src (arg 2)	no
+libavcodec/vp9dsp_8bpp.c	tm_16x16_c	libavcodec/vp9dsp_template.c:273	_dst (arg 0), _left (arg 2), _top (arg 3)	no
+libavcodec/vp9dsp_8bpp.c	tm_32x32_c	libavcodec/vp9dsp_template.c:305	_dst (arg 0), _left (arg 2), _top (arg 3)	no
+libavcodec/vp9dsp_8bpp.c	tm_8x8_c	libavcodec/vp9dsp_template.c:249	_dst (arg 0), _left (arg 2), _top (arg 3)	no
+libavcodec/vvc/dsp.c	sao_edge_filter_8	libavcodec/h26x/h2656_sao_template.c:69	_dst (arg 0), _src (arg 1), sao_offset_val (arg 3)	

@@ -1,0 +1,48 @@
+Printing analysis 'Loop Access Analysis' for function 'sao_edge_filter_8':
+  :
+    Memory dependences are safe with run-time checks
+    Dependences:
+    Run-time memory checks:
+    Check 0:
+      Comparing group GRP0:
+        %62 = getelementptr inbounds nuw i8, ptr %29, i64 %37
+      Against group GRP1:
+        %44 = getelementptr i8, ptr %35, i64 %37
+    Check 1:
+      Comparing group GRP0:
+        %62 = getelementptr inbounds nuw i8, ptr %29, i64 %37
+      Against group GRP2:
+        %41 = getelementptr i8, ptr %33, i64 %37
+    Check 2:
+      Comparing group GRP0:
+        %62 = getelementptr inbounds nuw i8, ptr %29, i64 %37
+      Against group GRP3:
+        %38 = getelementptr inbounds nuw i8, ptr %30, i64 %37
+    Grouped accesses:
+      Group GRP0:
+        (Low: {%0,+,%2}<nw><%28> High: {((zext i32 %5 to i64) + %0),+,%2}<nw><%28>)
+          Member: {{%0,+,%2}<nw><%28>,+,1}<nuw><%36>
+      Group GRP1:
+        (Low: {((sext i8 %17 to i64) + (320 * (sext i8 %20 to i64))<nsw> + %1),+,320}<nw><%28> High: {((zext i32 %5 to i64) + (sext i8 %17 to i64) + (320 * (sext i8 %20 to i64))<nsw> + %1),+,320}<nw><%28>)
+          Member: {{((sext i8 %17 to i64) + (320 * (sext i8 %20 to i64))<nsw> + %1),+,320}<nw><%28>,+,1}<nw><%36>
+      Group GRP2:
+        (Low: {((sext i8 %10 to i64) + (320 * (sext i8 %13 to i64))<nsw> + %1),+,320}<nw><%28> High: {((zext i32 %5 to i64) + (sext i8 %10 to i64) + (320 * (sext i8 %13 to i64))<nsw> + %1),+,320}<nw><%28>)
+          Member: {{((sext i8 %10 to i64) + (320 * (sext i8 %13 to i64))<nsw> + %1),+,320}<nw><%28>,+,1}<nw><%36>
+      Group GRP3:
+        (Low: {%1,+,320}<nuw><%28> High: {((zext i32 %5 to i64) + %1),+,320}<nw><%28>)
+          Member: {{%1,+,320}<nuw><%28>,+,1}<nuw><%36>
+
+    Non vectorizable stores to invariant address were not found in loop.
+    SCEV assumptions:
+
+    Expressions re-written:
+  :
+    Report: loop is not the innermost loop
+    Dependences:
+    Run-time memory checks:
+    Grouped accesses:
+
+    Non vectorizable stores to invariant address were not found in loop.
+    SCEV assumptions:
+
+    Expressions re-written:

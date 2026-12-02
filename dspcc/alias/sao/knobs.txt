@@ -1,0 +1,18 @@
+default
+remark: <unknown>:0:0: loop not vectorized: cannot identify array bounds
+remark: <unknown>:0:0: loop not vectorized
+8,512
+remark: <unknown>:0:0: loop not vectorized: cannot identify array bounds
+remark: <unknown>:0:0: loop not vectorized
+512,128
+remark: <unknown>:0:0: loop not vectorized: cannot identify array bounds
+remark: <unknown>:0:0: loop not vectorized
+512,512
+remark: <unknown>:0:0: loop not vectorized: cannot identify array bounds
+remark: <unknown>:0:0: loop not vectorized
+indices-range-0-4
+remark: <unknown>:0:0: loop not vectorized: cannot identify array bounds
+remark: <unknown>:0:0: loop not vectorized
+table-noalias
+remark: <unknown>:0:0: the cost-model indicates that interleaving is not beneficial
+remark: <unknown>:0:0: vectorized loop (vectorization width: 16, interleaved count: 1)

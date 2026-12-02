@@ -1,0 +1,4 @@
+# REQUIRES: host-avx2
+# RUN: %dspcc -O3 -march=x86-64 -mavx2 -x c -c "%S/kernels.h" -o %t.opt.o
+# RUN: clang -O0 -DREFERENCE -x c -c "%S/kernels.h" -o %t.ref.o
+# RUN: clang -O2 "%S/runtime.c" %t.opt.o %t.ref.o -o %t && %t

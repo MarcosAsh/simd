@@ -1,0 +1,11 @@
+alias.scope	noalias	analysis and vectorizer remarks
+table	dst	Report: cannot identify array bounds remark: <unknown>:0:0: loop not vectorized
+dst	table	Report: cannot identify array bounds remark: <unknown>:0:0: loop not vectorized
+table	dst src	Report: cannot identify array bounds remark: <unknown>:0:0: loop not vectorized
+table	dst a b	Report: cannot identify array bounds remark: <unknown>:0:0: loop not vectorized
+table	dst src a b	Memory dependences are safe with run-time checks remark: <unknown>:0:0: vectorized loop (vectorization width: 16, interleaved count: 1)
+table	dst src a b map	Memory dependences are safe with run-time checks remark: <unknown>:0:0: vectorized loop (vectorization width: 16, interleaved count: 1)
+dst	table src a b	Memory dependences are safe remark: <unknown>:0:0: vectorized loop (vectorization width: 16, interleaved count: 1)
+dst	table src a b map	Memory dependences are safe remark: <unknown>:0:0: vectorized loop (vectorization width: 16, interleaved count: 1)
+dst src a b	table	Memory dependences are safe with run-time checks remark: <unknown>:0:0: vectorized loop (vectorization width: 16, interleaved count: 1)
+table src a b	dst	Memory dependences are safe remark: <unknown>:0:0: vectorized loop (vectorization width: 16, interleaved count: 1)

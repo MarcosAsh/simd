@@ -1,0 +1,855 @@
+diff --git a/libavcodec/cavsdsp.c b/libavcodec/cavsdsp.c
+index 7444f17bb5..da7c66c0bb 100644
+--- a/libavcodec/cavsdsp.c
++++ b/libavcodec/cavsdsp.c
+@@ -267,7 +267,9 @@ static void cavs_idct8_add_c(uint8_t *dst, int16_t *block, ptrdiff_t stride)
+  ****************************************************************************/
+ 
+ #define CAVS_SUBPIX(OPNAME, OP, NAME, A, B, C, D, E, F) \
+-static void OPNAME ## cavs_filt8_h_ ## NAME(uint8_t *dst, const uint8_t *src, ptrdiff_t dstStride, ptrdiff_t srcStride)\
++static void OPNAME ## cavs_filt8_h_ ## NAME(uint8_t *restrict dst, \
++                                            const uint8_t *restrict src, \
++                                            ptrdiff_t dstStride, ptrdiff_t srcStride)\
+ {                                                                       \
+     const int h=8;\
+     const uint8_t *cm = ff_crop_tab + MAX_NEG_CROP;\
+@@ -287,7 +289,9 @@ static void OPNAME ## cavs_filt8_h_ ## NAME(uint8_t *dst, const uint8_t *src, pt
+     }\
+ }\
+ \
+-static void OPNAME ## cavs_filt8_v_  ## NAME(uint8_t *dst, const uint8_t *src, ptrdiff_t dstStride, ptrdiff_t srcStride)\
++static void OPNAME ## cavs_filt8_v_  ## NAME(uint8_t *restrict dst, \
++                                             const uint8_t *restrict src, \
++                                             ptrdiff_t dstStride, ptrdiff_t srcStride)\
+ {                                                                       \
+     const int w=8;\
+     const uint8_t *cm = ff_crop_tab + MAX_NEG_CROP;\
+@@ -320,7 +324,9 @@ static void OPNAME ## cavs_filt8_v_  ## NAME(uint8_t *dst, const uint8_t *src, p
+     }\
+ }\
+ \
+-static void OPNAME ## cavs_filt16_v_ ## NAME(uint8_t *dst, const uint8_t *src, ptrdiff_t dstStride, ptrdiff_t srcStride)\
++static void OPNAME ## cavs_filt16_v_ ## NAME(uint8_t *restrict dst, \
++                                             const uint8_t *restrict src, \
++                                             ptrdiff_t dstStride, ptrdiff_t srcStride)\
+ {                                                                       \
+     OPNAME ## cavs_filt8_v_ ## NAME(dst  , src  , dstStride, srcStride);\
+     OPNAME ## cavs_filt8_v_ ## NAME(dst+8, src+8, dstStride, srcStride);\
+@@ -330,7 +336,9 @@ static void OPNAME ## cavs_filt16_v_ ## NAME(uint8_t *dst, const uint8_t *src, p
+     OPNAME ## cavs_filt8_v_ ## NAME(dst+8, src+8, dstStride, srcStride);\
+ }\
+ \
+-static void OPNAME ## cavs_filt16_h_ ## NAME(uint8_t *dst, const uint8_t *src, ptrdiff_t dstStride, ptrdiff_t srcStride)\
++static void OPNAME ## cavs_filt16_h_ ## NAME(uint8_t *restrict dst, \
++                                             const uint8_t *restrict src, \
++                                             ptrdiff_t dstStride, ptrdiff_t srcStride)\
+ {                                                                       \
+     OPNAME ## cavs_filt8_h_ ## NAME(dst  , src  , dstStride, srcStride);\
+     OPNAME ## cavs_filt8_h_ ## NAME(dst+8, src+8, dstStride, srcStride);\
+@@ -341,7 +349,9 @@ static void OPNAME ## cavs_filt16_h_ ## NAME(uint8_t *dst, const uint8_t *src, p
+ }\
+ 
+ #define CAVS_SUBPIX_HV(OPNAME, OP, NAME, AH, BH, CH, DH, EH, FH, AV, BV, CV, DV, EV, FV, FULL) \
+-static void OPNAME ## cavs_filt8_hv_ ## NAME(uint8_t *dst, const uint8_t *src1, const uint8_t *src2, ptrdiff_t dstStride, ptrdiff_t srcStride)\
++static void OPNAME ## cavs_filt8_hv_ ## NAME(uint8_t *restrict dst, \
++                                             const uint8_t *restrict src1, const uint8_t *restrict src2, \
++                                             ptrdiff_t dstStride, ptrdiff_t srcStride)\
+ {                                                                       \
+     int16_t temp[8*(8+5)];\
+     int16_t *tmp = temp;\
+@@ -423,7 +433,9 @@ static void OPNAME ## cavs_filt8_hv_ ## NAME(uint8_t *dst, const uint8_t *src1,
+     }\
+ }\
+ \
+-static void OPNAME ## cavs_filt16_hv_ ## NAME(uint8_t *dst, const uint8_t *src1, const uint8_t *src2, ptrdiff_t dstStride, ptrdiff_t srcStride)\
++static void OPNAME ## cavs_filt16_hv_ ## NAME(uint8_t *restrict dst, \
++                                              const uint8_t *restrict src1, const uint8_t *restrict src2, \
++                                              ptrdiff_t dstStride, ptrdiff_t srcStride)\
+ {                                                                       \
+     OPNAME ## cavs_filt8_hv_ ## NAME(dst  , src1,   FULL ? src2     : NULL, dstStride, srcStride); \
+     OPNAME ## cavs_filt8_hv_ ## NAME(dst+8, src1+8, FULL ? src2 + 8 : NULL, dstStride, srcStride); \
+diff --git a/libavcodec/h264chroma_template.c b/libavcodec/h264chroma_template.c
+index 35470c054f..a458e5480e 100644
+--- a/libavcodec/h264chroma_template.c
++++ b/libavcodec/h264chroma_template.c
+@@ -25,6 +25,12 @@
+ #include "libavutil/avassert.h"
+ #include "bit_depth_template.c"
+ 
++#if BIT_DEPTH > 8
++#define CHROMA_RESTRICT restrict
++#else
++#define CHROMA_RESTRICT
++#endif
++
+ #define H264_CHROMA_MC(OPNAME, OP)\
+ MC2_STATIC void FUNCC(ff_ ## OPNAME ## h264_chroma_mc2)(uint8_t *_dst, const uint8_t *_src, ptrdiff_t stride, int h, int x, int y)\
+ {\
+@@ -65,7 +71,8 @@ MC2_STATIC void FUNCC(ff_ ## OPNAME ## h264_chroma_mc2)(uint8_t *_dst, const uin
+     }\
+ }\
+ \
+-static void FUNCC(OPNAME ## h264_chroma_mc4)(uint8_t *_dst, const uint8_t *_src, ptrdiff_t stride, int h, int x, int y)\
++static void FUNCC(OPNAME ## h264_chroma_mc4)(uint8_t *CHROMA_RESTRICT _dst, const uint8_t *CHROMA_RESTRICT _src,\
++                                             ptrdiff_t stride, int h, int x, int y)\
+ {\
+     pixel *dst = (pixel*)_dst;\
+     const pixel *src = (const pixel*)_src;\
+@@ -110,7 +117,8 @@ static void FUNCC(OPNAME ## h264_chroma_mc4)(uint8_t *_dst, const uint8_t *_src,
+     }\
+ }\
+ \
+-static void FUNCC(OPNAME ## h264_chroma_mc8)(uint8_t *_dst, const uint8_t *_src, ptrdiff_t stride, int h, int x, int y)\
++static void FUNCC(OPNAME ## h264_chroma_mc8)(uint8_t *CHROMA_RESTRICT _dst, const uint8_t *CHROMA_RESTRICT _src,\
++                                             ptrdiff_t stride, int h, int x, int y)\
+ {\
+     pixel *dst = (pixel*)_dst;\
+     const pixel *src = (const pixel*)_src;\
+@@ -174,3 +182,4 @@ H264_CHROMA_MC(put_       , op_put)
+ H264_CHROMA_MC(avg_       , op_avg)
+ #undef op_avg
+ #undef op_put
++#undef CHROMA_RESTRICT
+diff --git a/libavcodec/h26x/h2656_sao_template.c b/libavcodec/h26x/h2656_sao_template.c
+index b3eb8a3deb..b900b62b12 100644
+--- a/libavcodec/h26x/h2656_sao_template.c
++++ b/libavcodec/h26x/h2656_sao_template.c
+@@ -47,7 +47,8 @@ static void FUNC(sao_band_filter)(uint8_t *_dst, const uint8_t *_src,
+ 
+ #define CMP(a, b) (((a) > (b)) - ((a) < (b)))
+ 
+-static void FUNC(sao_edge_filter)(uint8_t *_dst, const uint8_t *_src, ptrdiff_t stride_dst, const int16_t *sao_offset_val,
++static void FUNC(sao_edge_filter)(uint8_t *restrict _dst, const uint8_t *restrict _src,
++                                  ptrdiff_t stride_dst, const int16_t *restrict sao_offset_val,
+                                   int eo, int width, int height) {
+ 
+     static const uint8_t edge_idx[] = { 1, 2, 0, 3, 4 };
+diff --git a/libavcodec/mpeg4videodsp.c b/libavcodec/mpeg4videodsp.c
+index 7067d8e885..c0cabe592f 100644
+--- a/libavcodec/mpeg4videodsp.c
++++ b/libavcodec/mpeg4videodsp.c
+@@ -44,9 +44,9 @@ static void gmc1_c(uint8_t *dst, const uint8_t *src, ptrdiff_t stride, int h,
+     }
+ }
+ 
+-void ff_gmc_c(uint8_t *dst, const uint8_t *src, ptrdiff_t stride, int h, int ox, int oy,
+-              int dxx, int dxy, int dyx, int dyy, int shift, int r,
+-              int width, int height)
++void ff_gmc_c(uint8_t *restrict dst, const uint8_t *restrict src, ptrdiff_t stride,
++              int h, int ox, int oy, int dxx, int dxy, int dyx, int dyy,
++              int shift, int r, int width, int height)
+ {
+     int y, vx, vy;
+     const int s = 1 << shift;
+diff --git a/libavcodec/qpeldsp.c b/libavcodec/qpeldsp.c
+index 38021d69c0..8577005642 100644
+--- a/libavcodec/qpeldsp.c
++++ b/libavcodec/qpeldsp.c
+@@ -41,7 +41,8 @@
+ #include "qpel_template.c"
+ 
+ #define QPEL_MC(r, OPNAME, RND, OP)                                           \
+-static void OPNAME ## mpeg4_qpel8_h_lowpass(uint8_t *dst, const uint8_t *src, \
++static void OPNAME ## mpeg4_qpel8_h_lowpass(uint8_t *restrict dst,            \
++                                            const uint8_t *restrict src,      \
+                                             ptrdiff_t dstStride,              \
+                                             ptrdiff_t srcStride, int h)       \
+ {                                                                             \
+@@ -62,7 +63,8 @@ static void OPNAME ## mpeg4_qpel8_h_lowpass(uint8_t *dst, const uint8_t *src, \
+     }                                                                         \
+ }                                                                             \
+                                                                               \
+-static void OPNAME ## mpeg4_qpel8_v_lowpass(uint8_t *dst, const uint8_t *src, \
++static void OPNAME ## mpeg4_qpel8_v_lowpass(uint8_t *restrict dst,            \
++                                            const uint8_t *restrict src,      \
+                                             ptrdiff_t dstStride,              \
+                                             ptrdiff_t srcStride)              \
+ {                                                                             \
+@@ -93,7 +95,8 @@ static void OPNAME ## mpeg4_qpel8_v_lowpass(uint8_t *dst, const uint8_t *src, \
+     }                                                                         \
+ }                                                                             \
+                                                                               \
+-static void OPNAME ## mpeg4_qpel16_h_lowpass(uint8_t *dst, const uint8_t *src,\
++static void OPNAME ## mpeg4_qpel16_h_lowpass(uint8_t *restrict dst,           \
++                                             const uint8_t *restrict src,     \
+                                              ptrdiff_t dstStride,             \
+                                              ptrdiff_t srcStride, int h)      \
+ {                                                                             \
+@@ -122,7 +125,8 @@ static void OPNAME ## mpeg4_qpel16_h_lowpass(uint8_t *dst, const uint8_t *src,\
+     }                                                                         \
+ }                                                                             \
+                                                                               \
+-static void OPNAME ## mpeg4_qpel16_v_lowpass(uint8_t *dst, const uint8_t *src,\
++static void OPNAME ## mpeg4_qpel16_v_lowpass(uint8_t *restrict dst,           \
++                                             const uint8_t *restrict src,     \
+                                              ptrdiff_t dstStride,             \
+                                              ptrdiff_t srcStride)             \
+ {                                                                             \
+diff --git a/libavcodec/rv40dsp.c b/libavcodec/rv40dsp.c
+index 7370b89e1b..957cebf9d9 100644
+--- a/libavcodec/rv40dsp.c
++++ b/libavcodec/rv40dsp.c
+@@ -379,7 +379,8 @@ RV40_CHROMA_MC(put_, op_put)
+ RV40_CHROMA_MC(avg_, op_avg)
+ 
+ #define RV40_WEIGHT_FUNC(size) \
+-static void rv40_weight_func_rnd_ ## size (uint8_t *dst, uint8_t *src1, uint8_t *src2, int w1, int w2, ptrdiff_t stride)\
++static void rv40_weight_func_rnd_ ## size (uint8_t *restrict dst, uint8_t *restrict src1, \
++                                           uint8_t *restrict src2, int w1, int w2, ptrdiff_t stride)\
+ {\
+     int i, j;\
+ \
+@@ -391,7 +392,8 @@ static void rv40_weight_func_rnd_ ## size (uint8_t *dst, uint8_t *src1, uint8_t
+         dst  += stride;\
+     }\
+ }\
+-static void rv40_weight_func_nornd_ ## size (uint8_t *dst, uint8_t *src1, uint8_t *src2, int w1, int w2, ptrdiff_t stride)\
++static void rv40_weight_func_nornd_ ## size (uint8_t *restrict dst, uint8_t *restrict src1, \
++                                             uint8_t *restrict src2, int w1, int w2, ptrdiff_t stride)\
+ {\
+     int i, j;\
+ \
+diff --git a/libavcodec/vc1dsp.c b/libavcodec/vc1dsp.c
+index 355e4b8b02..3cc319bbe1 100644
+--- a/libavcodec/vc1dsp.c
++++ b/libavcodec/vc1dsp.c
+@@ -585,8 +585,8 @@ static av_always_inline int vc1_mspel_filter(const uint8_t *src, ptrdiff_t strid
+ 
+ /* Function used to do motion compensation with bicubic interpolation */
+ #define VC1_MSPEL_MC(OP, OP4, OPNAME)                                         \
+-static av_always_inline void OPNAME ## vc1_mspel_mc(uint8_t *dst,             \
+-                                                    const uint8_t *src,       \
++static av_always_inline void OPNAME ## vc1_mspel_mc(uint8_t *restrict dst,    \
++                                                    const uint8_t *restrict src, \
+                                                     ptrdiff_t stride,         \
+                                                     int hmode,                \
+                                                     int vmode,                \
+@@ -643,8 +643,8 @@ static av_always_inline void OPNAME ## vc1_mspel_mc(uint8_t *dst,             \
+         src += stride;                                                        \
+     }                                                                         \
+ }\
+-static av_always_inline void OPNAME ## vc1_mspel_mc_16(uint8_t *dst,          \
+-                                                       const uint8_t *src,    \
++static av_always_inline void OPNAME ## vc1_mspel_mc_16(uint8_t *restrict dst, \
++                                                       const uint8_t *restrict src, \
+                                                        ptrdiff_t stride,      \
+                                                        int hmode,             \
+                                                        int vmode,             \
+@@ -701,7 +701,8 @@ static av_always_inline void OPNAME ## vc1_mspel_mc_16(uint8_t *dst,          \
+         src += stride;                                                        \
+     }                                                                         \
+ }\
+-static void OPNAME ## pixels8x8_c(uint8_t *block, const uint8_t *pixels, ptrdiff_t line_size, int rnd){\
++static void OPNAME ## pixels8x8_c(uint8_t *restrict block, const uint8_t *restrict pixels, \
++                                  ptrdiff_t line_size, int rnd){\
+     int i;\
+     for(i=0; i<8; i++){\
+         OP4(*(uint32_t*)(block  ), AV_RN32(pixels  ));\
+@@ -710,7 +711,8 @@ static void OPNAME ## pixels8x8_c(uint8_t *block, const uint8_t *pixels, ptrdiff
+         block +=line_size;\
+     }\
+ }\
+-static void OPNAME ## pixels16x16_c(uint8_t *block, const uint8_t *pixels, ptrdiff_t line_size, int rnd){\
++static void OPNAME ## pixels16x16_c(uint8_t *restrict block, const uint8_t *restrict pixels, \
++                                    ptrdiff_t line_size, int rnd){\
+     int i;\
+     for(i=0; i<16; i++){\
+         OP4(*(uint32_t*)(block   ), AV_RN32(pixels   ));\
+@@ -733,26 +735,26 @@ VC1_MSPEL_MC(op_avg, op4_avg, avg_)
+ /* pixel functions - really are entry points to vc1_mspel_mc */
+ 
+ #define PUT_VC1_MSPEL(a, b)                                                   \
+-static void put_vc1_mspel_mc ## a ## b ## _c(uint8_t *dst,                    \
+-                                             const uint8_t *src,              \
++static void put_vc1_mspel_mc ## a ## b ## _c(uint8_t *restrict dst,           \
++                                             const uint8_t *restrict src,     \
+                                              ptrdiff_t stride, int rnd)       \
+ {                                                                             \
+     put_vc1_mspel_mc(dst, src, stride, a, b, rnd);                            \
+ }                                                                             \
+-static void avg_vc1_mspel_mc ## a ## b ## _c(uint8_t *dst,                    \
+-                                             const uint8_t *src,              \
++static void avg_vc1_mspel_mc ## a ## b ## _c(uint8_t *restrict dst,           \
++                                             const uint8_t *restrict src,     \
+                                              ptrdiff_t stride, int rnd)       \
+ {                                                                             \
+     avg_vc1_mspel_mc(dst, src, stride, a, b, rnd);                            \
+ }                                                                             \
+-static void put_vc1_mspel_mc ## a ## b ## _16_c(uint8_t *dst,                 \
+-                                                const uint8_t *src,           \
++static void put_vc1_mspel_mc ## a ## b ## _16_c(uint8_t *restrict dst,        \
++                                                const uint8_t *restrict src,  \
+                                                 ptrdiff_t stride, int rnd)    \
+ {                                                                             \
+     put_vc1_mspel_mc_16(dst, src, stride, a, b, rnd);                         \
+ }                                                                             \
+-static void avg_vc1_mspel_mc ## a ## b ## _16_c(uint8_t *dst,                 \
+-                                                const uint8_t *src,           \
++static void avg_vc1_mspel_mc ## a ## b ## _16_c(uint8_t *restrict dst,        \
++                                                const uint8_t *restrict src,  \
+                                                 ptrdiff_t stride, int rnd)    \
+ {                                                                             \
+     avg_vc1_mspel_mc_16(dst, src, stride, a, b, rnd);                         \
+diff --git a/libavcodec/vp8dsp.c b/libavcodec/vp8dsp.c
+index eabe3edb27..0e5d14f2d2 100644
+--- a/libavcodec/vp8dsp.c
++++ b/libavcodec/vp8dsp.c
+@@ -490,11 +490,9 @@ PUT_PIXELS(4)
+         F[3] * src[x + 1 * stride] - F[4] * src[x + 2 * stride] + 64) >> 7]
+ 
+ #define VP8_EPEL_H(SIZE, TAPS)                                                \
+-static void put_vp8_epel ## SIZE ## _h ## TAPS ## _c(uint8_t *dst,            \
+-                                                     ptrdiff_t dststride,     \
+-                                                     const uint8_t *src,      \
+-                                                     ptrdiff_t srcstride,     \
+-                                                     int h, int mx, int my)   \
++static void put_vp8_epel ## SIZE ## _h ## TAPS ## _c(                         \
++    uint8_t *restrict dst, ptrdiff_t dststride,                               \
++    const uint8_t *restrict src, ptrdiff_t srcstride, int h, int mx, int my)  \
+ {                                                                             \
+     const uint8_t *filter = subpel_filters[mx - 1];                           \
+     const uint8_t *cm     = ff_crop_tab + MAX_NEG_CROP;                       \
+@@ -508,11 +506,9 @@ static void put_vp8_epel ## SIZE ## _h ## TAPS ## _c(uint8_t *dst,            \
+ }
+ 
+ #define VP8_EPEL_V(SIZE, TAPS)                                                \
+-static void put_vp8_epel ## SIZE ## _v ## TAPS ## _c(uint8_t *dst,            \
+-                                                     ptrdiff_t dststride,     \
+-                                                     const uint8_t *src,      \
+-                                                     ptrdiff_t srcstride,     \
+-                                                     int h, int mx, int my)   \
++static void put_vp8_epel ## SIZE ## _v ## TAPS ## _c(                         \
++    uint8_t *restrict dst, ptrdiff_t dststride,                               \
++    const uint8_t *restrict src, ptrdiff_t srcstride, int h, int mx, int my)  \
+ {                                                                             \
+     const uint8_t *filter = subpel_filters[my - 1];                           \
+     const uint8_t *cm     = ff_crop_tab + MAX_NEG_CROP;                       \
+@@ -526,13 +522,9 @@ static void put_vp8_epel ## SIZE ## _v ## TAPS ## _c(uint8_t *dst,            \
+ }
+ 
+ #define VP8_EPEL_HV(SIZE, HTAPS, VTAPS)                                       \
+-static void                                                                   \
+-put_vp8_epel ## SIZE ## _h ## HTAPS ## v ## VTAPS ## _c(uint8_t *dst,         \
+-                                                        ptrdiff_t dststride,  \
+-                                                        const uint8_t *src,   \
+-                                                        ptrdiff_t srcstride,  \
+-                                                        int h, int mx,        \
+-                                                        int my)               \
++static void put_vp8_epel ## SIZE ## _h ## HTAPS ## v ## VTAPS ## _c(          \
++    uint8_t *restrict dst, ptrdiff_t dststride,                               \
++    const uint8_t *restrict src, ptrdiff_t srcstride, int h, int mx, int my)  \
+ {                                                                             \
+     const uint8_t *filter = subpel_filters[mx - 1];                           \
+     const uint8_t *cm     = ff_crop_tab + MAX_NEG_CROP;                       \
+diff --git a/libavcodec/vp9dsp_template.c b/libavcodec/vp9dsp_template.c
+index 9e5b25142d..5660b360cc 100644
+--- a/libavcodec/vp9dsp_template.c
++++ b/libavcodec/vp9dsp_template.c
+@@ -143,7 +143,7 @@ static void vert_32x32_c(uint8_t *restrict _dst, ptrdiff_t stride,
+     }
+ }
+ 
+-static void hor_4x4_c(uint8_t *_dst, ptrdiff_t stride,
++static void hor_4x4_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                       const uint8_t *_left, const uint8_t *top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -156,7 +156,7 @@ static void hor_4x4_c(uint8_t *_dst, ptrdiff_t stride,
+     AV_WN4PA(dst + stride * 3, PIXEL_SPLAT_X4(left[0]));
+ }
+ 
+-static void hor_8x8_c(uint8_t *_dst, ptrdiff_t stride,
++static void hor_8x8_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                       const uint8_t *_left, const uint8_t *top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -173,7 +173,7 @@ static void hor_8x8_c(uint8_t *_dst, ptrdiff_t stride,
+     }
+ }
+ 
+-static void hor_16x16_c(uint8_t *_dst, ptrdiff_t stride,
++static void hor_16x16_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                         const uint8_t *_left, const uint8_t *top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -192,7 +192,7 @@ static void hor_16x16_c(uint8_t *_dst, ptrdiff_t stride,
+     }
+ }
+ 
+-static void hor_32x32_c(uint8_t *_dst, ptrdiff_t stride,
++static void hor_32x32_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                         const uint8_t *_left, const uint8_t *top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -217,8 +217,8 @@ static void hor_32x32_c(uint8_t *_dst, ptrdiff_t stride,
+ 
+ #endif /* BIT_DEPTH != 12 */
+ 
+-static void tm_4x4_c(uint8_t *_dst, ptrdiff_t stride,
+-                     const uint8_t *_left, const uint8_t *_top)
++static void tm_4x4_c(uint8_t *restrict _dst, ptrdiff_t stride,
++                     const uint8_t *restrict _left, const uint8_t *restrict _top)
+ {
+     pixel *dst = (pixel *) _dst;
+     const pixel *left = (const pixel *) _left;
+@@ -237,8 +237,8 @@ static void tm_4x4_c(uint8_t *_dst, ptrdiff_t stride,
+     }
+ }
+ 
+-static void tm_8x8_c(uint8_t *_dst, ptrdiff_t stride,
+-                     const uint8_t *_left, const uint8_t *_top)
++static void tm_8x8_c(uint8_t *restrict _dst, ptrdiff_t stride,
++                     const uint8_t *restrict _left, const uint8_t *restrict _top)
+ {
+     pixel *dst = (pixel *) _dst;
+     const pixel *left = (const pixel *) _left;
+@@ -261,8 +261,8 @@ static void tm_8x8_c(uint8_t *_dst, ptrdiff_t stride,
+     }
+ }
+ 
+-static void tm_16x16_c(uint8_t *_dst, ptrdiff_t stride,
+-                       const uint8_t *_left, const uint8_t *_top)
++static void tm_16x16_c(uint8_t *restrict _dst, ptrdiff_t stride,
++                       const uint8_t *restrict _left, const uint8_t *restrict _top)
+ {
+     pixel *dst = (pixel *) _dst;
+     const pixel *left = (const pixel *) _left;
+@@ -293,8 +293,8 @@ static void tm_16x16_c(uint8_t *_dst, ptrdiff_t stride,
+     }
+ }
+ 
+-static void tm_32x32_c(uint8_t *_dst, ptrdiff_t stride,
+-                       const uint8_t *_left, const uint8_t *_top)
++static void tm_32x32_c(uint8_t *restrict _dst, ptrdiff_t stride,
++                       const uint8_t *restrict _left, const uint8_t *restrict _top)
+ {
+     pixel *dst = (pixel *) _dst;
+     const pixel *left = (const pixel *) _left;
+@@ -343,7 +343,7 @@ static void tm_32x32_c(uint8_t *_dst, ptrdiff_t stride,
+ 
+ #if BIT_DEPTH != 12
+ 
+-static void dc_4x4_c(uint8_t *_dst, ptrdiff_t stride,
++static void dc_4x4_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                      const uint8_t *_left, const uint8_t *_top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -359,7 +359,7 @@ static void dc_4x4_c(uint8_t *_dst, ptrdiff_t stride,
+     AV_WN4PA(dst + stride * 3, dc);
+ }
+ 
+-static void dc_8x8_c(uint8_t *_dst, ptrdiff_t stride,
++static void dc_8x8_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                      const uint8_t *_left, const uint8_t *_top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -379,7 +379,7 @@ static void dc_8x8_c(uint8_t *_dst, ptrdiff_t stride,
+     }
+ }
+ 
+-static void dc_16x16_c(uint8_t *_dst, ptrdiff_t stride,
++static void dc_16x16_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                        const uint8_t *_left, const uint8_t *_top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -403,7 +403,7 @@ static void dc_16x16_c(uint8_t *_dst, ptrdiff_t stride,
+     }
+ }
+ 
+-static void dc_32x32_c(uint8_t *_dst, ptrdiff_t stride,
++static void dc_32x32_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                        const uint8_t *_left, const uint8_t *_top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -436,7 +436,7 @@ static void dc_32x32_c(uint8_t *_dst, ptrdiff_t stride,
+     }
+ }
+ 
+-static void dc_left_4x4_c(uint8_t *_dst, ptrdiff_t stride,
++static void dc_left_4x4_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                           const uint8_t *_left, const uint8_t *top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -450,7 +450,7 @@ static void dc_left_4x4_c(uint8_t *_dst, ptrdiff_t stride,
+     AV_WN4PA(dst + stride * 3, dc);
+ }
+ 
+-static void dc_left_8x8_c(uint8_t *_dst, ptrdiff_t stride,
++static void dc_left_8x8_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                           const uint8_t *_left, const uint8_t *top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -468,7 +468,7 @@ static void dc_left_8x8_c(uint8_t *_dst, ptrdiff_t stride,
+     }
+ }
+ 
+-static void dc_left_16x16_c(uint8_t *_dst, ptrdiff_t stride,
++static void dc_left_16x16_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                             const uint8_t *_left, const uint8_t *top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -489,7 +489,7 @@ static void dc_left_16x16_c(uint8_t *_dst, ptrdiff_t stride,
+     }
+ }
+ 
+-static void dc_left_32x32_c(uint8_t *_dst, ptrdiff_t stride,
++static void dc_left_32x32_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                             const uint8_t *_left, const uint8_t *top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -517,7 +517,7 @@ static void dc_left_32x32_c(uint8_t *_dst, ptrdiff_t stride,
+     }
+ }
+ 
+-static void dc_top_4x4_c(uint8_t *_dst, ptrdiff_t stride,
++static void dc_top_4x4_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                          const uint8_t *left, const uint8_t *_top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -531,7 +531,7 @@ static void dc_top_4x4_c(uint8_t *_dst, ptrdiff_t stride,
+     AV_WN4PA(dst + stride * 3, dc);
+ }
+ 
+-static void dc_top_8x8_c(uint8_t *_dst, ptrdiff_t stride,
++static void dc_top_8x8_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                          const uint8_t *left, const uint8_t *_top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -549,7 +549,7 @@ static void dc_top_8x8_c(uint8_t *_dst, ptrdiff_t stride,
+     }
+ }
+ 
+-static void dc_top_16x16_c(uint8_t *_dst, ptrdiff_t stride,
++static void dc_top_16x16_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                            const uint8_t *left, const uint8_t *_top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -570,7 +570,7 @@ static void dc_top_16x16_c(uint8_t *_dst, ptrdiff_t stride,
+     }
+ }
+ 
+-static void dc_top_32x32_c(uint8_t *_dst, ptrdiff_t stride,
++static void dc_top_32x32_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                            const uint8_t *left, const uint8_t *_top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -600,7 +600,7 @@ static void dc_top_32x32_c(uint8_t *_dst, ptrdiff_t stride,
+ 
+ #endif /* BIT_DEPTH != 12 */
+ 
+-static void dc_128_4x4_c(uint8_t *_dst, ptrdiff_t stride,
++static void dc_128_4x4_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                          const uint8_t *left, const uint8_t *top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -613,7 +613,7 @@ static void dc_128_4x4_c(uint8_t *_dst, ptrdiff_t stride,
+     AV_WN4PA(dst + stride * 3, val);
+ }
+ 
+-static void dc_128_8x8_c(uint8_t *_dst, ptrdiff_t stride,
++static void dc_128_8x8_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                          const uint8_t *left, const uint8_t *top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -628,7 +628,7 @@ static void dc_128_8x8_c(uint8_t *_dst, ptrdiff_t stride,
+     }
+ }
+ 
+-static void dc_128_16x16_c(uint8_t *_dst, ptrdiff_t stride,
++static void dc_128_16x16_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                            const uint8_t *left, const uint8_t *top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -645,7 +645,7 @@ static void dc_128_16x16_c(uint8_t *_dst, ptrdiff_t stride,
+     }
+ }
+ 
+-static void dc_128_32x32_c(uint8_t *_dst, ptrdiff_t stride,
++static void dc_128_32x32_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                            const uint8_t *left, const uint8_t *top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -666,7 +666,7 @@ static void dc_128_32x32_c(uint8_t *_dst, ptrdiff_t stride,
+     }
+ }
+ 
+-static void dc_127_4x4_c(uint8_t *_dst, ptrdiff_t stride,
++static void dc_127_4x4_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                          const uint8_t *left, const uint8_t *top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -678,7 +678,7 @@ static void dc_127_4x4_c(uint8_t *_dst, ptrdiff_t stride,
+     AV_WN4PA(dst + stride * 2, val);
+     AV_WN4PA(dst + stride * 3, val);}
+ 
+-static void dc_127_8x8_c(uint8_t *_dst, ptrdiff_t stride,
++static void dc_127_8x8_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                          const uint8_t *left, const uint8_t *top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -693,7 +693,7 @@ static void dc_127_8x8_c(uint8_t *_dst, ptrdiff_t stride,
+     }
+ }
+ 
+-static void dc_127_16x16_c(uint8_t *_dst, ptrdiff_t stride,
++static void dc_127_16x16_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                            const uint8_t *left, const uint8_t *top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -710,7 +710,7 @@ static void dc_127_16x16_c(uint8_t *_dst, ptrdiff_t stride,
+     }
+ }
+ 
+-static void dc_127_32x32_c(uint8_t *_dst, ptrdiff_t stride,
++static void dc_127_32x32_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                            const uint8_t *left, const uint8_t *top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -731,7 +731,7 @@ static void dc_127_32x32_c(uint8_t *_dst, ptrdiff_t stride,
+     }
+ }
+ 
+-static void dc_129_4x4_c(uint8_t *_dst, ptrdiff_t stride,
++static void dc_129_4x4_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                          const uint8_t *left, const uint8_t *top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -744,7 +744,7 @@ static void dc_129_4x4_c(uint8_t *_dst, ptrdiff_t stride,
+     AV_WN4PA(dst + stride * 3, val);
+ }
+ 
+-static void dc_129_8x8_c(uint8_t *_dst, ptrdiff_t stride,
++static void dc_129_8x8_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                          const uint8_t *left, const uint8_t *top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -759,7 +759,7 @@ static void dc_129_8x8_c(uint8_t *_dst, ptrdiff_t stride,
+     }
+ }
+ 
+-static void dc_129_16x16_c(uint8_t *_dst, ptrdiff_t stride,
++static void dc_129_16x16_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                            const uint8_t *left, const uint8_t *top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -776,7 +776,7 @@ static void dc_129_16x16_c(uint8_t *_dst, ptrdiff_t stride,
+     }
+ }
+ 
+-static void dc_129_32x32_c(uint8_t *_dst, ptrdiff_t stride,
++static void dc_129_32x32_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                            const uint8_t *left, const uint8_t *top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -812,7 +812,7 @@ static inline void memset_bpc(uint16_t *dst, int val, int len) {
+ 
+ #define DST(x, y) dst[(x) + (y) * stride]
+ 
+-static void diag_downleft_4x4_c(uint8_t *_dst, ptrdiff_t stride,
++static void diag_downleft_4x4_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                                 const uint8_t *left, const uint8_t *_top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -831,7 +831,7 @@ static void diag_downleft_4x4_c(uint8_t *_dst, ptrdiff_t stride,
+ }
+ 
+ #define def_diag_downleft(size) \
+-static void diag_downleft_##size##x##size##_c(uint8_t *_dst, ptrdiff_t stride, \
++static void diag_downleft_##size##x##size##_c(uint8_t *restrict _dst, ptrdiff_t stride, \
+                                               const uint8_t *left, const uint8_t *_top) \
+ { \
+     pixel *dst = (pixel *) _dst; \
+@@ -854,7 +854,7 @@ def_diag_downleft(8)
+ def_diag_downleft(16)
+ def_diag_downleft(32)
+ 
+-static void diag_downright_4x4_c(uint8_t *_dst, ptrdiff_t stride,
++static void diag_downright_4x4_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                                  const uint8_t *_left, const uint8_t *_top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -874,7 +874,7 @@ static void diag_downright_4x4_c(uint8_t *_dst, ptrdiff_t stride,
+ }
+ 
+ #define def_diag_downright(size) \
+-static void diag_downright_##size##x##size##_c(uint8_t *_dst, ptrdiff_t stride, \
++static void diag_downright_##size##x##size##_c(uint8_t *restrict _dst, ptrdiff_t stride, \
+                                                const uint8_t *_left, const uint8_t *_top) \
+ { \
+     pixel *dst = (pixel *) _dst; \
+@@ -900,7 +900,7 @@ def_diag_downright(8)
+ def_diag_downright(16)
+ def_diag_downright(32)
+ 
+-static void vert_right_4x4_c(uint8_t *_dst, ptrdiff_t stride,
++static void vert_right_4x4_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                              const uint8_t *_left, const uint8_t *_top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -923,7 +923,7 @@ static void vert_right_4x4_c(uint8_t *_dst, ptrdiff_t stride,
+ }
+ 
+ #define def_vert_right(size) \
+-static void vert_right_##size##x##size##_c(uint8_t *_dst, ptrdiff_t stride, \
++static void vert_right_##size##x##size##_c(uint8_t *restrict _dst, ptrdiff_t stride, \
+                                            const uint8_t *_left, const uint8_t *_top) \
+ { \
+     pixel *dst = (pixel *) _dst; \
+@@ -957,7 +957,7 @@ def_vert_right(8)
+ def_vert_right(16)
+ def_vert_right(32)
+ 
+-static void hor_down_4x4_c(uint8_t *_dst, ptrdiff_t stride,
++static void hor_down_4x4_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                            const uint8_t *_left, const uint8_t *_top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -980,7 +980,7 @@ static void hor_down_4x4_c(uint8_t *_dst, ptrdiff_t stride,
+ }
+ 
+ #define def_hor_down(size) \
+-static void hor_down_##size##x##size##_c(uint8_t *_dst, ptrdiff_t stride, \
++static void hor_down_##size##x##size##_c(uint8_t *restrict _dst, ptrdiff_t stride, \
+                                          const uint8_t *_left, const uint8_t *_top) \
+ { \
+     pixel *dst = (pixel *) _dst; \
+@@ -1008,7 +1008,7 @@ def_hor_down(8)
+ def_hor_down(16)
+ def_hor_down(32)
+ 
+-static void vert_left_4x4_c(uint8_t *_dst, ptrdiff_t stride,
++static void vert_left_4x4_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                             const uint8_t *left, const uint8_t *_top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -1030,7 +1030,7 @@ static void vert_left_4x4_c(uint8_t *_dst, ptrdiff_t stride,
+ }
+ 
+ #define def_vert_left(size) \
+-static void vert_left_##size##x##size##_c(uint8_t *_dst, ptrdiff_t stride, \
++static void vert_left_##size##x##size##_c(uint8_t *restrict _dst, ptrdiff_t stride, \
+                                           const uint8_t *left, const uint8_t *_top) \
+ { \
+     pixel *dst = (pixel *) _dst; \
+@@ -1058,7 +1058,7 @@ def_vert_left(8)
+ def_vert_left(16)
+ def_vert_left(32)
+ 
+-static void hor_up_4x4_c(uint8_t *_dst, ptrdiff_t stride,
++static void hor_up_4x4_c(uint8_t *restrict _dst, ptrdiff_t stride,
+                          const uint8_t *_left, const uint8_t *top)
+ {
+     pixel *dst = (pixel *) _dst;
+@@ -1076,7 +1076,7 @@ static void hor_up_4x4_c(uint8_t *_dst, ptrdiff_t stride,
+ }
+ 
+ #define def_hor_up(size) \
+-static void hor_up_##size##x##size##_c(uint8_t *_dst, ptrdiff_t stride, \
++static void hor_up_##size##x##size##_c(uint8_t *restrict _dst, ptrdiff_t stride, \
+                                        const uint8_t *_left, const uint8_t *top) \
+ { \
+     pixel *dst = (pixel *) _dst; \
+diff --git a/libavfilter/blend_modes.c b/libavfilter/blend_modes.c
+index 981c15a025..04daa7c4fa 100644
+--- a/libavfilter/blend_modes.c
++++ b/libavfilter/blend_modes.c
+@@ -90,10 +90,11 @@
+ #define fn1(name, depth)   fn2(name, depth)
+ #define fn0(name)          fn1(name, DEPTH)
+ 
+-#define fn(NAME, EXPR)                                       \
+-static void fn0(NAME)(const uint8_t *_top, ptrdiff_t top_linesize, \
+-     const uint8_t *_bottom, ptrdiff_t bottom_linesize,       \
+-     uint8_t *_dst, ptrdiff_t dst_linesize,                   \
++#define fn(NAME, EXPR) fn_qual(NAME, EXPR, )
++#define fn_qual(NAME, EXPR, QUAL)                             \
++static void fn0(NAME)(const uint8_t *QUAL _top, ptrdiff_t top_linesize, \
++     const uint8_t *QUAL _bottom, ptrdiff_t bottom_linesize,  \
++     uint8_t *QUAL _dst, ptrdiff_t dst_linesize,              \
+      ptrdiff_t width, ptrdiff_t height,                       \
+      FilterParams *param, SliceParams *sliceparam)            \
+ {                                                                                   \
+@@ -143,15 +144,21 @@ fn(interpolate,LRINTF(MAX * (2 - cosf(A * M_PI / MAX) - cosf(B * M_PI / MAX)) *
+ fn(hardoverlay,A == MAX ? MAX : FFMIN(MAX, MAX * B / (2 * MAX - 2 * A) * (A > HALF) + 2 * A * B / MAX * (A <= HALF)))
+ 
+ #ifdef BUILD_TYPE_SPECIFIC_FUNCS
++#if DEPTH == 32
++#define INT_RESTRICT
++#else
++#define INT_RESTRICT restrict
++#endif
+ fn(average,    (A + B) / 2)
+-fn(subtract,   FFMAX(0, A - B))
++fn_qual(subtract, FFMAX(0, A - B), INT_RESTRICT)
+ fn(difference, FFABS(A - B))
+ fn(darken,     FFMIN(A, B))
+ fn(lighten,    FFMAX(A, B))
+-fn(and,        INT2FLOAT(FLOAT2INT(A) & FLOAT2INT(B)))
++fn_qual(and, INT2FLOAT(FLOAT2INT(A) & FLOAT2INT(B)), INT_RESTRICT)
+ fn(or,         INT2FLOAT(FLOAT2INT(A) | FLOAT2INT(B)))
+ fn(xor,        INT2FLOAT(FLOAT2INT(A) ^ FLOAT2INT(B)))
+ fn(geometric,  GEOMETRIC(A, B))
+ fn(harmonic,   A == 0 && B == 0 ? 0 : 2LL * A * B / (A + B))
+ #undef BUILD_TYPE_SPECIFIC_FUNCS
++#undef INT_RESTRICT
+ #endif
+diff --git a/libavfilter/bwdifdsp.c b/libavfilter/bwdifdsp.c
+index 58e18f0a92..6e1c4edb64 100644
+--- a/libavfilter/bwdifdsp.c
++++ b/libavfilter/bwdifdsp.c
+@@ -170,7 +170,8 @@ static void filter_intra_16bit(void *dst1, const void *cur1, int w, int prefs, i
+     FILTER_INTRA()
+ }
+ 
+-static void filter_line_c_16bit(void *dst1, const void *prev1, const void *cur1, const void *next1,
++static void filter_line_c_16bit(void *restrict dst1, const void *restrict prev1,
++                                const void *restrict cur1, const void *restrict next1,
+                                 int w, int prefs, int mrefs, int prefs2, int mrefs2,
+                                 int prefs3, int mrefs3, int prefs4, int mrefs4,
+                                 int parity, int clip_max)
+diff --git a/libavfilter/vf_threshold_init.h b/libavfilter/vf_threshold_init.h
+index fb319c6cf8..294a3d7781 100644
+--- a/libavfilter/vf_threshold_init.h
++++ b/libavfilter/vf_threshold_init.h
+@@ -28,9 +28,9 @@
+ #include "libavutil/attributes.h"
+ #include "threshold.h"
+ 
+-static void threshold8(const uint8_t *in, const uint8_t *threshold,
+-                       const uint8_t *min, const uint8_t *max,
+-                       uint8_t *out,
++static void threshold8(const uint8_t *restrict in, const uint8_t *restrict threshold,
++                       const uint8_t *restrict min, const uint8_t *restrict max,
++                       uint8_t *restrict out,
+                        ptrdiff_t ilinesize, ptrdiff_t tlinesize,
+                        ptrdiff_t flinesize, ptrdiff_t slinesize,
+                        ptrdiff_t olinesize,
+@@ -48,9 +48,9 @@ static void threshold8(const uint8_t *in, const uint8_t *threshold,
+     }
+ }
+ 
+-static void threshold16(const uint8_t *iin, const uint8_t *tthreshold,
+-                        const uint8_t *ffirst, const uint8_t *ssecond,
+-                        uint8_t *oout,
++static void threshold16(const uint8_t *restrict iin, const uint8_t *restrict tthreshold,
++                        const uint8_t *restrict ffirst, const uint8_t *restrict ssecond,
++                        uint8_t *restrict oout,
+                         ptrdiff_t ilinesize, ptrdiff_t tlinesize,
+                         ptrdiff_t flinesize, ptrdiff_t slinesize,
+                         ptrdiff_t olinesize,
+diff --git a/libswscale/input.c b/libswscale/input.c
+index 2e6dd6f413..d50b78cc40 100644
+--- a/libswscale/input.c
++++ b/libswscale/input.c
+@@ -1233,8 +1233,9 @@ static void planar_rgb_to_uv(uint8_t *_dstU, uint8_t *_dstV, const uint8_t *src[
+     }
+ 
+ #define shifted_planar_rgb16_to_a(rdpx_shift)                                                                  \
+-    static av_always_inline void planar_rgb16_s ## rdpx_shift ## _to_a(uint8_t *_dst, const uint8_t *_src[4],  \
+-                                                   int width, int bpc, int is_be, int32_t *rgb2yuv)            \
++    static av_always_inline void planar_rgb16_s ## rdpx_shift ## _to_a(uint8_t *restrict _dst,                 \
++                                                   const uint8_t *_src[restrict 4], int width,                 \
++                                                   int bpc, int is_be, int32_t *rgb2yuv)                       \
+     {                                                                                                          \
+         int i;                                                                                                 \
+         const uint16_t **src = (const uint16_t **)_src;                                                        \

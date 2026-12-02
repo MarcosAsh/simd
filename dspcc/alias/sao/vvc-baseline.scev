@@ -1,0 +1,22 @@
+  %50 = getelementptr inbounds nuw [5 x i8], ptr @sao_edge_filter_8.edge_idx, i64 0, i64 %49
+  -->  ((zext i32 (2 + %46 + %43) to i64) + @sao_edge_filter_8.edge_idx)<nuw> U: [1,-1) S: full-set		Exits: <<Unknown>>		LoopDispositions: { %36: Variant, %28: Variant }
+  %51 = load i8, ptr %50, align 1, !tbaa !8
+  -->  %51 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %36: Variant, %28: Variant }
+  %52 = zext i8 %51 to i64
+  -->  (zext i8 %51 to i64) U: [0,256) S: [0,256)		Exits: <<Unknown>>		LoopDispositions: { %36: Variant, %28: Variant }
+  %53 = getelementptr inbounds nuw i16, ptr %3, i64 %52
+  -->  ((2 * (zext i8 %51 to i64))<nuw><nsw> + %3)<nuw> U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %36: Variant, %28: Variant }
+  %54 = load i16, ptr %53, align 2, !tbaa !11
+  -->  %54 U: full-set S: full-set		Exits: <<Unknown>>		LoopDispositions: { %36: Variant, %28: Variant }
+--
+  %62 = getelementptr inbounds nuw i8, ptr %29, i64 %37
+  -->  {{%0,+,%2}<nw><%28>,+,1}<nuw><%36> U: full-set S: full-set		Exits: {(-1 + (zext i32 %5 to i64) + %0),+,%2}<nw><%28>		LoopDispositions: { %36: Computable, %28: Variant }
+--
+Loop %36: backedge-taken count is (-1 + (zext i32 %5 to i64))<nsw>
+Loop %36: constant max backedge-taken count is i64 2147483646
+Loop %36: symbolic max backedge-taken count is (-1 + (zext i32 %5 to i64))<nsw>
+Loop %36: Trip multiple is 1
+Loop %28: backedge-taken count is (-1 + %6)
+Loop %28: constant max backedge-taken count is i32 2147483646
+Loop %28: symbolic max backedge-taken count is (-1 + %6)
+Loop %28: Trip multiple is 1

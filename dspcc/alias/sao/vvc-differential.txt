@@ -1,0 +1,2 @@
+3600 whole-buffer comparisons passed (4 directions, 12 widths, 3 heights, 25 layouts)
+Guard-page comparison passed (only offset[0] readable, 2 rows of 64 equal pixels)

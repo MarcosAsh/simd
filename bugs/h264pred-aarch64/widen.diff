@@ -1,0 +1,19 @@
+--- ../h264pred_neon.S.upstream	2026-12-02 17:16:04
++++ libavcodec/aarch64/h264pred_neon.S	2026-12-02 17:16:04
+@@ -496,12 +496,12 @@
+         rshrn           v4.4h,  v2.4s,  #6
+         trn2            v5.4h,  v4.4h,  v4.4h
+         add             v2.4h,  v4.4h,  v5.4h
+-        shl             v3.4h,  v2.4h,  #3
++        sshll           v3.4s,  v2.4h,  #3
+         ext             v7.16b, v7.16b, v7.16b, #14
+-        sub             v3.4h,  v3.4h,  v2.4h   // 7 * (b + c)
++        ssubw           v3.4s,  v3.4s,  v2.4h   // 7 * (b + c)
+         add             v7.4h,  v7.4h,  v0.4h
+-        shl             v2.4h,  v7.4h,  #4
+-        ssubl           v2.4s,  v2.4h,  v3.4h
++        ushll           v2.4s,  v7.4h,  #4
++        sub             v2.4s,  v2.4s,  v3.4s
+         ext             v0.16b, v0.16b, v0.16b, #14
+         sxtl            v6.4s,  v5.4h          // c
+ 

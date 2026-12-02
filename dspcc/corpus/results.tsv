@@ -1,0 +1,32 @@
+kernel	ideal-x86	ideal-a64	clang-x86	clang-x86-insns	clang-x86-step	clang-x86-loop	gcc-x86	gcc-x86-insns	gcc-x86-step	gcc-x86-loop	clang-a64	clang-a64-insns	clang-a64-step	clang-a64-loop	gcc-a64	gcc-a64-insns	gcc-a64-step	gcc-a64-loop
+abs_s16	vpabsw	abs	ideal	11	64	.LBB0_6	ideal	5	16	.L4	ideal	8	16	.LBB0_6	ideal	6	8	.L4
+absdiff_u8	vpminub + vpmaxub + vpsubb	uabd	ideal	9	32	.LBB0_6	missed	20	32	.L4	missed	13	16	.LBB0_6	ideal	7	16	.L4
+add_sat_s16	vpaddsw	sqadd	ideal	15	64	.LBB0_6	missed	30	16	.L4	ideal	10	16	.LBB0_6	missed	19	8	.L4
+add_sat_u8	vpaddusb	uqadd	missed	26	32	.LBB0_8	missed	20	32	.L4	missed	16	16	.LBB0_6	missed	11	16	.L4
+alpha_blend_shift255_u8	vpmullw + vpaddw + vpsrlw + vpackuswb	mvn + umull + umlal + addhn(127)	missed	46	32	.LBB0_6	ok	34	32	.L4	ok	18	16	.LBB0_6	ok	15	16	.L4
+alpha_blend_shift_u8	vpsubw + vpsllw + vpmulhrsw + vpaddw + vpackuswb	umull + umlsl + rshrn + add.b	missed	46	32	.LBB0_6	ok	32	32	.L4	ok	16	16	.LBB0_6	ok	18	16	.L4
+alpha_blend_u8	vpmullw + vpaddw + vpmulhuw(257) + vpackuswb	mvn + umull + umlal + urshr + raddhn	missed	66	32	.LBB0_6	missed	84	32	.L4	missed	51	16	.LBB0_6	missed	41	16	.L4
+avg4_round_u8	vpavgb + parity correction (vpxor/vpor/vpand/vpsubb)	uaddl + uaddw + rshrn	ok	24	32	.LBB0_6	ok	34	32	.L4	ideal	15	16	.LBB0_6	ok	18	16	.L4
+avg_round_u8	vpavgb	urhadd	ideal	6	32	.LBB0_6	ideal	6	32	.L4	ideal	10	32	.LBB0_6	ideal	7	16	.L4
+bias_clip_u8	vpaddusb + vpsubusb (split bias by sign)	usqadd	missed	18	32	.LBB0_8	missed	18	32	.L4	missed	19	16	.LBB0_6	missed	12	16	.L4
+clip_10bit	vpmaxsw + vpminsw	smax + smin	ideal	15	64	.LBB0_6	missed	26	16	.L4	ideal	10	16	.LBB0_6	missed	17	8	.L4
+deinterleave_u8	vpshufb + vpunpcklqdq/vpunpckhqdq + vpermq	ld2	ok	27	64	.LBB0_12	ok	15	32	.L4	ideal	10	32	.LBB0_6	ideal	6	16	.L4
+filter3_u8	vpxor + vpavgb (floor outer pair, round with center)	uhadd + urhadd	missed	27	32	.LBB0_4	missed	30	32	.L4	missed	15	16	.LBB0_4	missed	17	16	.L4
+interleave_u8	vpunpcklbw/vpunpckhbw + vperm2i128	st2	ideal	19	64	.LBB0_12	ideal	11	32	.L4	ideal	12	32	.LBB0_6	ideal	6	16	.L4
+madd_pairs_s16	vpmaddwd	ld2 + smull + smlal	ideal	6	8	.LBB0_4	missed	39	16	.L4	ideal	21	16	.LBB0_6	ideal	13	8	.L4
+madd_pairs_u8_s8	vpmaddubsw	ld2 + ushll/sshll + mul.h + sqadd.h	ideal	6	16	.LBB0_15	missed	73	32	.L4	ok	15	8	.LBB0_6	ok	35	16	.L4
+madd_pairs_u8_u8	vpmovzxbw + vpmaddwd + vpackssdw	ld2 + umull + uqadd.h + umin.h	missed	34	16	.LBB0_13	missed	69	32	.L4	ok	12	8	.LBB0_6	ok	23	16	.L4
+max_u8	vpmaxub	umax	ideal	15	128	.LBB0_6	ideal	6	32	.L4	ideal	10	32	.LBB0_6	ideal	7	16	.L4
+min_u8	vpminub	umin	ideal	15	128	.LBB0_6	ideal	6	32	.L4	ideal	10	32	.LBB0_6	ideal	7	16	.L4
+mulhi_round_s16	vpmulhrsw	smull + rshrn #15	missed	18	16	.LBB0_6	missed	20	16	.L4	ideal	16	16	.LBB0_6	ok	12	8	.L4
+mulhi_s16	vpmulhw	smull/smull2 + uzp2	ideal	6	16	.LBB0_6	ideal	6	16	.L4	ideal	14	16	.LBB0_6	ideal	9	8	.L4
+pack_s16_u8	vpackuswb	sqxtun/sqxtun2	ideal	15	64	.LBB0_6	ok	12	32	.L4	ideal	10	32	.LBB0_6	ok	9	16	.L4
+reverse_u16	vpshufb + vpermq or vperm2i128	tbl	ideal	20	64	.LBB0_8	ideal	8	16	.L4	ok	10	16	.LBB0_6	ideal	7	8	.L4
+reverse_u8	vpshufb + vpermq or vperm2i128	tbl	ideal	20	128	.LBB0_8	ideal	8	32	.L4	ok	10	32	.LBB0_6	ideal	7	16	.L4
+round_shift_clip_s16_u8	vpmulhrsw(512) + vpackuswb	sqrshrun/sqrshrun2 #6	missed	27	16	.LBB0_6	missed	52	32	.L4	missed	31	16	.LBB0_6	missed	31	16	.L4
+roundtrip_u8	memcpy or vector copy	memcpy or ldp/stp	ideal	0	0	-	ideal	0	0	-	ideal	6	32	.LBB0_6	ideal	0	0	-
+sad_u8	vpsadbw + vpaddq	uabd + uaddlp + uaddlp + uadalp	missed	31	16	.LBB0_7	missed	41	32	.L4	missed	36	32	.LBB0_7	missed	21	16	.L4
+sub_sat_u8	vpsubusb	uqsub	missed	26	32	.LBB0_6	missed	20	32	.L4	missed	16	16	.LBB0_6	missed	11	16	.L4
+sum_s16	vpmaddwd(ones) + vpaddd	sadalp	ok	11	32	.LBB0_7	ok	9	16	.L4	ok	8	16	.LBB0_7	ok	5	8	.L4
+threshold_u8	vpminub + vpcmpeqb + vpblendvb (both planes readable)	cmhi + bsl (both planes readable)	missed	298	32	.LBB0_6	missed	0	0	-	missed	0	0	-	missed	0	0	-
+transpose4x4_s16	vpermd + vpshufb	ld4 (.4h) + st1 (4 x .4h)	ideal	16	4	.LBB0_3	ok	9	1	.L3	missed	0	0	-	ok	9	1	.L3

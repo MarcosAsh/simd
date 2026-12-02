@@ -1,0 +1,24 @@
+# RUN: clang --target=x86_64-linux-gnu -march=x86-64-v3 -O3 -g -fno-discard-value-names -Xclang -disable-llvm-passes -emit-llvm -c -x c "%S/kernels.h" -o %t.bc
+# RUN: opt -load-pass-plugin=%plugin -passes='default<O3>' -discard-value-names -pass-remarks=dsp-version -disable-output %t.bc 2>&1 | FileCheck %s --check-prefix=TEXT
+# RUN: opt -load-pass-plugin=%plugin -passes='default<O3>' -strip-debug -discard-value-names -pass-remarks=dsp-version -disable-output %t.bc 2>&1 | FileCheck %s --check-prefix=UNNAMED
+# RUN: opt -load-pass-plugin=%plugin -passes='default<O3>' -pass-remarks-output=%t.yaml -pass-remarks-filter=dsp-version -disable-output %t.bc
+# RUN: FileCheck %s --check-prefix=YAML < %t.yaml
+# RUN: sed 's/ptr noundef %%dst/ptr noalias noundef %%dst/' "%S/lookup.ll" | opt -load-pass-plugin=%plugin -passes=dsp-version -pass-remarks-missed=dsp-version -disable-output 2>&1 | FileCheck %s --check-prefix=MISSED
+# RUN: opt -load-pass-plugin=%plugin -passes=dsp-version -debug-pass-manager -disable-output "%S/lookup.ll" 2>&1 | FileCheck %s --check-prefix=OFF --implicit-check-not=OptimizationRemarkEmitterAnalysis --implicit-check-not=remark:
+
+# TEXT: kernels.h:14:3: versioned row loop in edge_offset: checked dst (arg 0) against src (arg 2), offset (arg 3)
+# UNNAMED: <unknown>:0:0: versioned row loop in edge_offset: checked arg 0 against arg 2, arg 3
+# YAML: --- !Passed
+# YAML-NEXT: Pass: dsp-version
+# YAML-NEXT: Name: Versioned
+# YAML-NEXT: DebugLoc: {{.*}}kernels.h
+# YAML: Line: 14,
+# YAML: Column: 3
+# YAML-NEXT: Function: edge_offset
+# YAML: - Destination: 'dst (arg 0)'
+# YAML: - Source: 'src (arg 2)'
+# YAML: - Source: 'offset (arg 3)'
+# YAML-NOT: - Source:
+# YAML: ...
+# MISSED: row loop in classify not versioned: destination is already noalias
+# OFF: Running pass: dspcc::RowVersionPass on classify

@@ -1,0 +1,19 @@
+2026-12-01 UTC
+Ubuntu clang version 21.1.8 (6ubuntu1)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/lib/llvm-21/bin
+Ubuntu LLVM version 21.1.8
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: meteorlake
+21.1.8
+6efe500d2e9e24a81bffda8825511f6bc9760cb1
+Model name:                              Intel(R) Core(TM) Ultra 7 155H
+0-11
+6-7
+powersave
+  --lv-strided-pointer-ivs                                                         = 0        (default: 0)
+  --max-dependences                                                                = 100      (default: 100)
+  --runtime-memory-check-threshold                                                 = 8        (default: 8)
+  --vectorize-memory-check-threshold                                               = 128      (default: 128)

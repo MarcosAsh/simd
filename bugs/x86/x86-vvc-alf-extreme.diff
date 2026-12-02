@@ -1,0 +1,45 @@
+--- a/tests/checkasm/vvc_alf.c
++++ b/tests/checkasm/vvc_alf.c
+@@ -66,6 +66,24 @@
+         }                                                   \
+     } while (0)
+ 
++#define BIAS_PARAMS 0
++
++// bugexp: biased pixel fill. mode 1: each sample is 0 or max, at random.
++// mode 2: runs of 0 / max, flipping with probability 1/4 per 4 bytes.
++// mode 3: runs of 0 / max, flipping with probability 1/4 per sample.
++static void bias_fill(uint8_t *buf0, uint8_t *buf1, int size, int bit_depth)
++{
++    int k;
++    for (k = 0; k < size; k += SIZEOF_PIXEL) {
++        unsigned v = (rnd() & 1) ? (1u << bit_depth) - 1 : 0;
++        if (SIZEOF_PIXEL == 1)
++            buf0[k] = v;
++        else
++            AV_WN16A(buf0 + k, v);
++    }
++    memcpy(buf1, buf0, size);
++}
++
+ static void check_alf_filter(VVCDSPContext *c, const int bit_depth)
+ {
+     LOCAL_ALIGNED_32(uint8_t, dst0, [DST_BUF_SIZE]);
+@@ -86,9 +104,16 @@
+     declare_func(void, uint8_t *dst, ptrdiff_t dst_stride, const uint8_t *src, ptrdiff_t src_stride,
+         int width, int height, const int16_t *filter, const int16_t *clip, const int vb_pos);
+ 
+-    randomize_buffers(src0, src1, SRC_BUF_SIZE);
++    bias_fill(src0, src1, SRC_BUF_SIZE, bit_depth);
+     randomize_buffers2(filter, LUMA_PARAMS_SIZE, 1);
+     randomize_buffers2(clip, LUMA_PARAMS_SIZE, 0);
++    if (BIAS_PARAMS) {
++        // coefficients: ends of -2^7..2^7-1; clip: ends of the clip_set[]
++        for (int k = 0; k < LUMA_PARAMS_SIZE; k++) {
++            filter[k] = (rnd() & 1) ? 127 : -128;
++            clip[k]   = (rnd() & 1) ? clip_set[0] : clip_set[3];
++        }
++    }
+ 
+     for (int h = 4; h <= MAX_CTU_SIZE; h += 4) {
+         for (int w = 4; w <= MAX_CTU_SIZE; w += 4) {

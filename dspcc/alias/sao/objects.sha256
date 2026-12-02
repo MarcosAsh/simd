@@ -1,0 +1,10 @@
+5c80e431f6d6b4e889032bdd75730a26d10c5b46a2bdbc16feb27df2371361ed  ../measure/build-B/libavcodec/hevc/dsp.o
+5c80e431f6d6b4e889032bdd75730a26d10c5b46a2bdbc16feb27df2371361ed  sao/hevc-baseline.o
+5c80e431f6d6b4e889032bdd75730a26d10c5b46a2bdbc16feb27df2371361ed  sao/hevc-threshold.o
+d795383b5d55bc63cb9406ea47e2fa84cc78aaefe00039eac7e455135fb971c9  sao/hevc-restrict.o
+f619dd038309dc9423da66613d0ded93842878275887e758c2074db4b5da69d6  sao/hevc-select.o
+4bd19bffc785e3f8c16f1e5a512507a1108a7451bb32d0c0e8e5d9435340e565  ../measure/build-B/libavcodec/vvc/dsp.o
+4bd19bffc785e3f8c16f1e5a512507a1108a7451bb32d0c0e8e5d9435340e565  sao/vvc-baseline.o
+4bd19bffc785e3f8c16f1e5a512507a1108a7451bb32d0c0e8e5d9435340e565  sao/vvc-threshold.o
+8062a47f0fd012476dcebd4c44b46e7f852ed87511f6ae9eb1daaded4f4da9fc  sao/vvc-restrict.o
+241b8358f65e5061b96954e75af7fe2c234e9893ae3717c85a6723e693187dfc  sao/vvc-select.o

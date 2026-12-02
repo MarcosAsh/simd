@@ -1,0 +1,4 @@
+# REQUIRES: host-avx2
+# RUN: %dspcc -x c %S/kernels.h -O3 -fwrapv -march=x86-64 -mavx2 -c -o %t.opt.o
+# RUN: clang -x c %S/kernels.h -O0 -fwrapv -Dsad_int=ref_int -Dsad_u8=ref_u64 -Dabsdiff_u8=ref_diff -c -o %t.ref.o
+# RUN: clang %S/runtime.c %t.opt.o %t.ref.o -o %t && %t

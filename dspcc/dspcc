@@ -1,0 +1,4 @@
+#!/bin/sh
+dir=$(dirname "$(realpath "$0")")
+clang=${DSPCC_CLANG:-$("${LLVM_CONFIG:-llvm-config-21}" --bindir)/clang}
+exec "$clang" "-fpass-plugin=${DSPCC_PLUGIN:-$dir/plugin/libdsp.so}" "$@"

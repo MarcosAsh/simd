@@ -1,0 +1,87 @@
+--- a/tests/checkasm/hevc_deblock.c
++++ b/tests/checkasm/hevc_deblock.c
+@@ -35,7 +35,8 @@
+ #define BUF_OFFSET (2 * BUF_STRIDE * BUF_LINES)
+ #define BUF_SIZE (2 * BUF_STRIDE * BUF_LINES + BUF_OFFSET * 2)
+ 
+-#define randomize_buffers(buf0, buf1, size)                 \
++#define BIAS_PARAMS 0
++#define randomize_buffers_orig(buf0, buf1, size)                 \
+     do {                                                    \
+         uint32_t mask = pixel_mask[(bit_depth - 8) >> 1];   \
+         int k;                                              \
+@@ -46,6 +47,27 @@
+         }                                                   \
+     } while (0)
+ 
++// bugexp: biased pixel fill. mode 1: each sample is 0 or max, at random.
++// mode 2: runs of 0 / max, flipping with probability 1/4 per 4 bytes.
++// mode 3: runs of 0 / max, flipping with probability 1/4 per sample.
++static void bias_fill(uint8_t *buf, int size, int bit_depth)
++{
++    uint32_t mask = pixel_mask[(bit_depth - 8) >> 1];
++    int k;
++    int on = rnd() & 1;
++    for (k = 0; k < size; k += 4) {
++        if (!(rnd() & 3))
++            on ^= 1;
++        AV_WN32A(buf + k, on ? mask : 0);
++    }
++}
++
++#define randomize_buffers(buf0, buf1, size)                 \
++    do {                                                    \
++        bias_fill(buf0, size, bit_depth);                   \
++        memcpy(buf1, buf0, size);                           \
++    } while (0)
++
+ static void check_deblock_chroma(HEVCDSPContext *h, int bit_depth, int c)
+ {
+     // see tctable[] in hevc_filter.c, we check full range
+@@ -57,6 +79,12 @@
+     LOCAL_ALIGNED_32(uint8_t, buf0, [BUF_SIZE]);
+     LOCAL_ALIGNED_32(uint8_t, buf1, [BUF_SIZE]);
+ 
++    if (BIAS_PARAMS) {
++        // tctable[] ends: 0 and 24
++        tc[0] = (rnd() & 1) ? 24 : 0;
++        tc[1] = (rnd() & 1) ? 24 : 0;
++    }
++
+     declare_func(void, uint8_t *pix, ptrdiff_t stride, int32_t *tc, uint8_t *no_p, uint8_t *no_q);
+ 
+     if (check_func(c ? h->hevc_h_loop_filter_chroma_c : h->hevc_h_loop_filter_chroma,
+@@ -213,6 +241,17 @@
+     }
+ }
+ 
++static void bias_luma(int type, int *beta, int32_t tc[2], uint8_t *buf, int bit_depth)
++{
++    bias_fill(buf, BUF_SIZE, bit_depth);
++    if (BIAS_PARAMS && type != 2) {
++        // tctable[] ends 1 (smallest nonzero) and 24; betatable[] ends 6 and 64
++        tc[0] = (rnd() & 1) ? 24 : 1;
++        tc[1] = (rnd() & 1) ? 24 : 1;
++        *beta = (rnd() & 1) ? 64 : 6;
++    }
++}
++
+ static void check_deblock_luma(HEVCDSPContext *h, int bit_depth, int c)
+ {
+     const char *type;
+@@ -234,6 +273,7 @@
+                              "hevc_h_loop_filter_luma%d_%s%s", bit_depth, type, c ? "_full" : ""))
+         {
+             randomize_luma_buffers(j, &beta, tc, buf0 + BUF_OFFSET, 16 * SIZEOF_PIXEL, SIZEOF_PIXEL, bit_depth);
++            bias_luma(j, &beta, tc, buf0, bit_depth);
+             memcpy(buf1, buf0, BUF_SIZE);
+ 
+             call_ref(ptr0, 16 * SIZEOF_PIXEL, beta, tc, no_p, no_q);
+@@ -247,6 +287,7 @@
+                              "hevc_v_loop_filter_luma%d_%s%s", bit_depth, type, c ? "_full" : ""))
+         {
+             randomize_luma_buffers(j, &beta, tc, buf0 + BUF_OFFSET, SIZEOF_PIXEL, 16 * SIZEOF_PIXEL, bit_depth);
++            bias_luma(j, &beta, tc, buf0, bit_depth);
+             memcpy(buf1, buf0, BUF_SIZE);
+ 
+             call_ref(ptr0, 16 * SIZEOF_PIXEL, beta, tc, no_p, no_q);

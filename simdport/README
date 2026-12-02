@@ -1,0 +1,38 @@
+Build with make. Use nix-shell for the AArch64 toolchain and QEMU.
+
+    ./simdport scan
+    ./simdport card vf_hflip
+    ./simdport gen vf_hflip -n 3
+    ./simdport bench vf_hflip
+    ./simdport bench vf_hflip -H user@host
+    ./simdport export vf_hflip
+    ./simdport clean vf_hflip
+
+Use -f dir to select the FFmpeg checkout. The default is ~/dev/ffmpeg.
+card and gen read the filter sources from a detached worktree in work/<name>/.
+gen configures FFmpeg with GPL enabled and builds checkasm before round one.
+Rerunning gen replaces the previous candidate. clean removes the worktree
+and logs. Give clean the same -f dir.
+
+SIMDPORT_CROSS defaults to aarch64-unknown-linux-gnu-.
+SIMDPORT_RUN defaults to qemu-aarch64 -cpu cortex-a53. Add -L /path/to/sysroot
+if QEMU needs a guest loader. Benchmark timings need real AArch64 hardware (-H).
+SIMDPORT_TIMEOUT overrides each command's timeout in seconds. The defaults
+are 600 for generation and builds and 60 for each checkasm invocation.
+SIMDPORT_AUTHOR sets the copyright holder. It defaults to git config user.name.
+
+SIMDPORT_GEN defaults to ./gen-codex.sh, which runs codex from PATH with
+gpt-6.2-astra, ultra reasoning and fast service. SIMDPORT_CODEX_ARGS replaces
+those arguments. The generator reads stdin and writes these sections to stdout.
+
+    <<<NEON>>>
+    (assembly)
+    <<<INIT>>>
+    (C source)
+    <<<END>>>
+
+gen tries five rounds by default. See setup.log, log.tsv and round-N.txt
+under work/<name>/. All three checkasm runs must pass and together exercise
+every exported NEON function. Warnings in either generated file fail the round.
+export requires a passing last round. It commits the candidate in the
+worktree and writes a Git format-patch file under work/<name>/.

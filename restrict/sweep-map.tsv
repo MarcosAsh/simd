@@ -1,0 +1,35 @@
+source_file	function_regex	checkasm_test	bench_c_row_regex	aarch64_asm	group	note
+libavcodec/cavsdsp.c	(put|avg)_cavs_filt(8|16)_(h|v)_(hpel|qpel_l|qpel_r)	cavsdsp	(put|avg)_cavs_qpel_pixels_tab\[(0|1)\]\[(1|2|3|4|8|12)\]_c	no	A	The slot times the motion-compensation wrapper. Width 16 calls the 8-pixel filter four times. Size indices 0/1 select 16/8 pixels.
+libavcodec/cavsdsp.c	(put|avg)_cavs_filt(8|16)_hv_(jj|ff|ii|kk|qq|egpr)	cavsdsp	(put|avg)_cavs_qpel_pixels_tab\[(0|1)\]\[(5|6|7|9|10|11|13|14|15)\]_c	no	A	The mc11 wrapper passes src twice to egpr. Both source pointers are read-only.
+libavcodec/h26x/h2656_sao_template.c	sao_edge_filter_(8|10|12)	hevc_sao	hevc_sao_edge_(8|16|32|48|64)_(8|10|12)_c	partial	A	NEON covers 8-bit only.
+libavcodec/h26x/h2656_sao_template.c	sao_edge_filter_(8|10|12)	vvc_sao	vvc_sao_edge_(8|16|32|48|64|80|96|112|128)_(8|10|12)_c	partial	A	NEON covers 8-bit only.
+libavcodec/h26x/h2656_sao_template.c	sao_edge_filter_9			no	A	HEVC only. hevc_sao skips 9-bit.
+libavcodec/qpeldsp.c	(put|put_no_rnd|avg)_mpeg4_qpel(8|16)_(h|v)_lowpass	qpeldsp	(put|put_no_rnd|avg)_qpel_pixels_tab\[(0|1)\]\[([1-9]|1[0-5])\]_c	no	A	The slot times the whole wrapper. Phases 2 and 8 select the horizontal and vertical half-pixel filters, respectively. Size indices 0/1 select 16/8 pixels.
+libavcodec/rv40dsp.c	rv40_weight_func_(rnd|nornd)_(8|16)			no	A	The rv40dsp test exercises chroma motion compensation only.
+libavcodec/vc1dsp.c	(put|avg)_vc1_mspel_mc(_16)?	vc1dsp	vc1dsp\.(put|avg)_vc1_mspel_pixels_tab_mc([1-3][0-3]|0[1-3])_(8|16)_c	no	A	The phase wrappers inline these cores.
+libavcodec/vc1dsp.c	(put|avg)_vc1_mspel_mc([1-3][0-3]|0[1-3])(_16)?_c	vc1dsp	vc1dsp\.(put|avg)_vc1_mspel_pixels_tab_mc([1-3][0-3]|0[1-3])_(8|16)_c	no	A	
+libavcodec/vc1dsp.c	(put|avg)_pixels(8x8|16x16)_c	vc1dsp	vc1dsp\.(put|avg)_vc1_mspel_pixels_tab_mc00_(8|16)_c	no	A	Integer-pixel siblings in VC1_MSPEL_MC.
+libavcodec/vp8dsp.c	put_vp8_epel((4|8)_h[46]|16_h6)_c	vp8dsp	vp8_put_epel((4|8)_h[46]|16_h6)_c	yes	A	VP8_EPEL_H. Width 16 uses h6 only.
+libavcodec/vp8dsp.c	put_vp8_epel((4|8)_v[46]|16_v6)_c	vp8dsp	vp8_put_epel((4|8)_v[46]|16_v6)_c	yes	A	VP8_EPEL_V. Width 16 uses v6 only.
+libavcodec/vp8dsp.c	put_vp8_epel((4|8)_h[46]v[46]|16_h6v6)_c	vp8dsp	vp8_put_epel((4|8)_h[46]v[46]|16_h6v6)_c	yes	A	VP8_EPEL_HV. Width 16 uses h6v6 only.
+libavcodec/vp9dsp_template.c	tm_(4x4|8x8|16x16|32x32)_c	vp9dsp	vp9_tm_(4x4|8x8|16x16|32x32)_(8|10|12)bpp_c	no	A	
+libavcodec/vp9dsp_template.c	dc_(4x4|8x8|16x16|32x32)_c	vp9dsp	vp9_dc_(4x4|8x8|16x16|32x32)_(8|10|12)bpp_c	no	B	
+libavcodec/vp9dsp_template.c	dc_left_(4x4|8x8|16x16|32x32)_c	vp9dsp	vp9_dc_left_(4x4|8x8|16x16|32x32)_(8|10|12)bpp_c	no	B	
+libavcodec/vp9dsp_template.c	dc_top_(4x4|8x8|16x16|32x32)_c	vp9dsp	vp9_dc_top_(4x4|8x8|16x16|32x32)_(8|10|12)bpp_c	no	B	
+libavcodec/vp9dsp_template.c	dc_128_(4x4|8x8|16x16|32x32)_c	vp9dsp	vp9_dc_128_(4x4|8x8|16x16|32x32)_(8|10|12)bpp_c	no	B	
+libavcodec/vp9dsp_template.c	dc_127_(4x4|8x8|16x16|32x32)_c	vp9dsp	vp9_dc_127_(4x4|8x8|16x16|32x32)_(8|10|12)bpp_c	no	B	
+libavcodec/vp9dsp_template.c	dc_129_(4x4|8x8|16x16|32x32)_c	vp9dsp	vp9_dc_129_(4x4|8x8|16x16|32x32)_(8|10|12)bpp_c	no	B	
+libavcodec/vp9dsp_template.c	hor_(4x4|8x8|16x16|32x32)_c	vp9dsp	vp9_hor_(4x4|8x8|16x16|32x32)_(8|10|12)bpp_c	no	B	
+libavcodec/vp9dsp_template.c	diag_downleft_(4x4|8x8|16x16|32x32)_c	vp9dsp	vp9_diag_downleft_(4x4|8x8|16x16|32x32)_(8|10|12)bpp_c	no	B	
+libavcodec/vp9dsp_template.c	diag_downright_(4x4|8x8|16x16|32x32)_c	vp9dsp	vp9_diag_downright_(4x4|8x8|16x16|32x32)_(8|10|12)bpp_c	no	B	
+libavcodec/vp9dsp_template.c	vert_right_(4x4|8x8|16x16|32x32)_c	vp9dsp	vp9_vert_right_(4x4|8x8|16x16|32x32)_(8|10|12)bpp_c	no	B	
+libavcodec/vp9dsp_template.c	hor_down_(4x4|8x8|16x16|32x32)_c	vp9dsp	vp9_hor_down_(4x4|8x8|16x16|32x32)_(8|10|12)bpp_c	no	B	
+libavcodec/vp9dsp_template.c	vert_left_(4x4|8x8|16x16|32x32)_c	vp9dsp	vp9_vert_left_(4x4|8x8|16x16|32x32)_(8|10|12)bpp_c	no	B	
+libavcodec/vp9dsp_template.c	hor_up_(4x4|8x8|16x16|32x32)_c	vp9dsp	vp9_hor_up_(4x4|8x8|16x16|32x32)_(8|10|12)bpp_c	no	B	
+libavcodec/h264chroma_template.c	(put|avg)_h264_chroma_mc(4|8)_16_c	h264chroma	(put|avg)_h264_chroma_mc(4|8)_(9|10)_c	no	C	9- and 10-bit rows exercise the same 16-bit storage implementation.
+libavcodec/mpeg4videodsp.c	ff_gmc_c	mpeg4videodsp	gmc(_edge_emulation)?_c	no	C	
+libavfilter/blend_modes.c	blend_and_(8|16)bit	vf_blend	and(_16)?_c	no	C	
+libavfilter/blend_modes.c	blend_subtract_(8|16)bit	vf_blend	(subtract|subtract_16|xor_16)_c	no	C	xor_16 also selects BLEND_SUBTRACT in this checkout's test.
+libavfilter/bwdifdsp.c	filter_line_c_16bit	vf_bwdif	bwdif10_c	no	C	
+libavfilter/vf_threshold_init.h	threshold(8|16)	vf_threshold	threshold(8|16)_c	no	C	
+libswscale/input.c	planar_rgb16_s16_to_a	sw_gbrp	planar_gbrap(10|12|16)(be|le)_to_a_(8|24|128|144|256|512)_c	no	C	Inline helper for the 10/12/14/16-bit integer alpha readers. sw_gbrp omits 14-bit GBRAP.

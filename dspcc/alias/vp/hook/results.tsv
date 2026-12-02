@@ -1,0 +1,9 @@
+assumed alias scopes	symbol	successful SLP remarks	SLP costs	packed integer add/mul shapes (lanes x bits)
+hook-only	put_vp8_epel8_h6_c	1	-58	8x32
+hook-only	put_vp8_epel8_v6_c	1	-75	8x32
+hook-only	tm_16x16_c	1	-90	16x16
+hook-only	tm_32x32_c	1	-186	32x16
+with-cleanup	put_vp8_epel8_h6_c	1	-37	8x32
+with-cleanup	put_vp8_epel8_v6_c	1	-75	8x32
+with-cleanup	tm_16x16_c	1	-90	16x16
+with-cleanup	tm_32x32_c	1	-186	32x16

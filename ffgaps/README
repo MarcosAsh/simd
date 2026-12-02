@@ -1,0 +1,43 @@
+ffgaps inventories DSP function pointers in FFmpeg's architecture-specific C
+sources under LIBRARY/ARCH. Run it with Python 3.9 or newer. FFmpeg can be
+unconfigured.
+
+    ./ffgaps.py
+    ./ffgaps.py /path/to/FFmpeg --timings /path/to/gap.tsv --output reports
+
+The defaults are ~/dev/ffmpeg and dspcc/measure/gap.tsv. The four TSVs go
+in the current directory. The tool prints row counts and timing match rates. Add
+--audit to list skipped source sites on stderr and libavfilter gap groups on
+stdout.
+
+In gaps.tsv, library, context, member and variant identify one dispatch
+slot. Indices are zero-based. An unresolved loop bound can produce a group
+such as member[]. Variants distinguish sample depths and selected audio
+formats. For swscale, src and dst are bits per component after FFmpeg
+normalizes the pixel format. Its depth ranges span the supported values 8,
+9, 10, 12, 14, 16 and 32. An empty variant groups the whole slot.
+
+Each architecture cell lists the positive CPU feature tests for a kernel.
+Commas separate alternatives. A plus joins features required together. FAST
+and SLOW preserve FFmpeg's predicate names. With no recognized runtime test,
+the scanner uses the implementation name, a build guard or the architecture
+name. A blank cell means the scanner found no override. The inventory starts
+from overrides, so a member that uses C on every architecture has no row.
+
+aarch64.tsv, riscv.tsv and loongarch.tsv contain the x86 slots missing on
+that target. ratio_B is the native x86 C time divided by the fastest timed
+x86 assembly time. If several checkasm input shapes map to a slot, the row
+gives the largest ratio and its exact test and function. Ambiguous and
+unmeasured rows sort last with empty timing fields. When available,
+raw/provenance.tsv beside gap.tsv supplies the winning implementation
+symbol. The fallback uses checkasm names and context types.
+
+The scanner expands dispatch macros, follows init helpers across files, and
+reads assignments in loops and bit-depth templates. CPU and format coverage
+comes from source inspection. Codec mode, alignment, channel count and most
+pixel-format constraints can further restrict a kernel. Global pointers,
+file-scope registration tables and arbitrary computed function addresses
+fall outside this scan. For example, libavutil's floating-point transform
+tables contain 41 x86 and 13 AArch64 TX_DEF entries. A simple scalar-body
+check excludes identifiable plain-C helpers. Some wrappers require reading
+the implementation to establish what runs.

@@ -1,0 +1,52 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: simd-bench-sweep
+  namespace: jobs
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 604800
+  template:
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        kubernetes.io/hostname: raspberrypi
+      tolerations:
+        - key: dedicated
+          operator: Equal
+          value: pi
+          effect: NoSchedule
+      containers:
+        - name: bench
+          image: debian:trixie-slim
+          securityContext:
+            capabilities:
+              add: ["PERFMON"]
+          resources:
+            requests: {cpu: "1", memory: 512Mi}
+            limits: {memory: 1200Mi}
+          volumeMounts:
+            - {name: patch, mountPath: /patch}
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              apt-get update -qq
+              apt-get install -y -qq --no-install-recommends gcc clang libc6-dev make git ca-certificates >/dev/null
+              grep -m1 Model /proc/cpuinfo; gcc --version | head -1; clang --version | head -1
+              mkdir /base && cd /base && git init -q
+              git fetch -q --depth 1 https://github.com/FFmpeg/FFmpeg 6efe500d2e9e24a81bffda8825511f6bc9760cb1
+              git checkout -q FETCH_HEAD
+              cp -r /base /patched && cd /patched && git apply /patch/sweep.patch
+              for cc in gcc clang; do for v in base patched; do
+                mkdir -p /b/$cc-$v && cd /b/$cc-$v
+                /$v/configure --cc=$cc --disable-everything --disable-autodetect --disable-doc --disable-programs --enable-decoder=cavs,hevc,mpeg4,vc1,vp8,vp9,vvc --enable-filter=blend,bwdif,threshold >/dev/null
+                make -j3 checkasm >/dev/null 2>&1; echo built $cc-$v $?
+              done; done
+              cd /b
+              for r in 1 2 3; do for d in gcc-base gcc-patched clang-base clang-patched; do for t in cavsdsp h264chroma hevc_sao mpeg4videodsp qpeldsp sw_gbrp vc1dsp vf_blend vf_bwdif vf_threshold vp8dsp vp9dsp vvc_sao; do
+                $d/tests/checkasm/checkasm --test=$t --bench 12345 2>&1 | grep -E '_c:' | sed "s/^/RES $d $r /"
+              done; done; done
+      volumes:
+        - name: patch
+          configMap: {name: simd-bench-sweep-patch}
+
