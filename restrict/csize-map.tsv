@@ -1,0 +1,7 @@
+source_file	function_regex	checkasm_test	bench_c_row_regex	aarch64_asm	group	note
+libavcodec/hevc/dsp_template.c	put_hevc_pel_uni_pixels(4|6|8|12|16|24|32|48|64)_(10|12)	hevc_pel	put_hevc_pel_uni_pixels(4|6|8|12|16|24|32|48|64)_(10|12)_c	no	1	Integer qpel and epel share the same C wrapper and benchmark name.
+libavcodec/vvc/inter_template.c	put_uni_pixels(4|8|16|32|64|128)_8	vvc_mc	put_uni_pixels_luma_8_(4x4|8x8|16x16|32x32|64x64|128x128)_c	yes	1	NEON overrides these 8-bit luma slots. The C row times the fallback.
+libavcodec/vvc/inter_template.c	put_uni_pixels(4|8|16|32|64|128)_(10|12)	vvc_mc	put_uni_pixels_luma_(10|12)_(4x4|8x8|16x16|32x32|64x64|128x128)_c	no	1	Luma. Only square blocks have timing rows.
+libavcodec/vvc/inter_template.c	put_uni_pixels(4|8|16|32|64|128)_(8|10|12)	vvc_mc	put_uni_pixels_chroma_(8|10|12)_(4x4|8x8|16x16|32x32|64x64|128x128)_c	no	1	Chroma uses the same wrappers as luma.
+libavcodec/vvc/inter_template.c	put_uni_pixels2_(8|10|12)	vvc_mc		no	1	Width 2 has no stock uni-copy timing row. Both plane tables install the wrapper.
+libavcodec/flacdsp.c	flac_decorrelate_indep(2|4|6|8)_c_16	flacdsp	flac_decorrelate_indep(2|4|6|8)_16_c	no	2	Packed S16 independent channels. Odd channel counts keep the generic function.

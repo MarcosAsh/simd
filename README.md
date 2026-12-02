@@ -9,6 +9,7 @@ tests the assembly that exists.
 | `dspcc/` | Clang 21 with an LLVM pass plugin. It versions row loops behind a runtime overlap check and folds a few integer DSP idioms. Use it as `CC=dspcc`. |
 | `ffgaps/` | A scanner that lists every FFmpeg DSP slot and which architectures override it, with the x86 slots missing on AArch64, RISC-V and LoongArch. |
 | `restrict/` | `restrict` on FFmpeg C fallbacks: a 299-function measurement patch, timings from a Raspberry Pi 5 and an Apple M4, and the reduced patch that holds up. |
+| `remarks/` | Why the C fallback of each gap slot does not vectorize on AArch64, bucketed from clang's loop-vectorizer remarks. |
 | `bugs/` | checkasm input patterns that catch known assembly overflows, and one overflow that is still in FFmpeg. |
 | `simdport/` | A tool that drafts AArch64 NEON ports of x86 filter code with an external code generator (codex by default) and accepts only what passes checkasm. |
 
@@ -48,6 +49,32 @@ Left out of `keep.patch`:
   Pi.
 - HEVC and VVC SAO edge, VP8 epel, blend, bwdif, GMC and the other VP9
   predictors do not change or are mixed.
+
+## Constant sizes
+
+`restrict/csize.patch` gives the compiler constant block widths. The HEVC
+10 and 12-bit and VVC integer-pixel copies call `memcpy` once per row with a
+runtime width; one wrapper per width lets the copy inline. FLAC decorrelation
+gets one instance per channel count. Output is bit-identical.
+
+| Family | Pi 5, gcc | Pi 5, clang | M4, clang |
+|---|---|---|---|
+| VVC copy, 4x4 to 16x16 | 5.37 | 4.73 | 9.09 |
+| VVC copy, 32x32 to 128x128 | 1.28 | 1.47 | 1.37 |
+| FLAC decorrelate, 2 to 8 channels | 4.72 | 5.53 | 4.47 |
+
+`csize-notes.md` has the details. `sweep2.patch` is a second `restrict` sweep
+over 98 more definitions taken from the aliasing bucket in `remarks/`. Its
+callers have not been checked yet; `sweep2-notes.md` lists what gained. `bench-patch.sh` times any patch on both
+machines.
+
+## Why the C is slow
+
+`remarks/summary.md` buckets 1,729 AArch64 gap slots by what clang's loop
+vectorizer says about their C fallback. 1,035 already vectorize and x86
+assembly is still 1.95x faster at the median. 175 are blocked by possible
+aliasing, with a median ratio of 6.96. 220 have no loop at all. The remarks
+misfile some functions (VP9 TM is one), so timing decides.
 
 ## bugs
 

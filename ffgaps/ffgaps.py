@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 
 import argparse
-import ast
 import csv
 import math
 import operator
@@ -131,7 +130,8 @@ def pp_truth(expr, macros):
 
 @lru_cache(maxsize=1024)
 def dispatch_header(path):
-    return any(re.match(r'^\s*#\s*define\b', line) and STORE.search(line)
+    return any(re.match(r'^\s*#\s*define\b', line) and '->' in line
+               and next(member_stores(pp_paste.sub('', line)), None)
                for _, line in source_lines(path))
 
 
@@ -214,47 +214,103 @@ def expanded_lines(root, path):
     yield from read(path, set())
 
 
-def index_value(expr, constants):
-    if expr in constants:
-        return constants[expr]
-    if expr.isascii() and expr.isdecimal() and not expr.startswith('0'):
-        return int(expr)
-    if expr == '0':
-        return 0
-    if expr.isidentifier():
-        return None
-    if not re.fullmatch(r'[\w() +*/|&^<>=!-]{1,100}', expr):
-        return None
-    expr = re.sub(r'\b(0[xX][\da-fA-F]+|\d+)[uUlL]+\b', r'\1', expr)
-    ops = {ast.Add: operator.add, ast.Sub: operator.sub,
-           ast.Mult: operator.mul, ast.BitOr: operator.or_,
-           ast.BitAnd: operator.and_, ast.BitXor: operator.xor}
-    comparisons = {ast.Eq: operator.eq, ast.NotEq: operator.ne,
-                   ast.Lt: operator.lt, ast.Gt: operator.gt,
-                   ast.LtE: operator.le, ast.GtE: operator.ge}
+INDEX_TOKEN = re.compile(r'\w+|==|!=|<=|>=|<<|>>|&&|\|\||\+\+|--|\S', re.ASCII)
+INTEGER = re.compile(r'(0[xX][0-9a-fA-F]+|0[bB][01]+|0[0-7]*|[1-9][0-9]*)'
+                     r'(?:[uU](?:ll|LL|[lL])?|(?:ll|LL|[lL])[uU]?)?')
+PRECEDENCE = {
+    op: level for level, group in enumerate((
+        '||', '&&', '|', '^', '&', '== !=', '< > <= >=', '<< >>', '+ -',
+        '* / %'), 1) for op in group.split()
+}
+UNARY = {'+': operator.pos, '-': operator.neg, '~': operator.invert,
+         '!': operator.not_}
+BINARY = {**pp_compare, '+': operator.add, '-': operator.sub, '*': operator.mul,
+          '&': operator.and_, '^': operator.xor, '|': operator.or_,
+          '<<': operator.lshift, '>>': operator.rshift}
 
-    def visit(node):
-        if isinstance(node, ast.Constant) and type(node.value) is int:
-            return node.value
-        if isinstance(node, ast.Name):
-            return constants[node.id]
-        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
-            return -visit(node.operand)
-        if isinstance(node, ast.Compare) and len(node.ops) == 1:
-            op = comparisons[type(node.ops[0])]
-            return int(op(visit(node.left), visit(node.comparators[0])))
-        if isinstance(node, ast.BinOp):
-            a, b = visit(node.left), visit(node.right)
-            if isinstance(node.op, ast.Div) and a >= 0 and b > 0:
-                return a // b
-            if isinstance(node.op, (ast.LShift, ast.RShift)) and 0 <= b < 32:
-                return a << b if isinstance(node.op, ast.LShift) else a >> b
-            return ops[type(node.op)](a, b)
-        raise ValueError
+
+def index_binary(op, a, b):
+    if op == '&&' and a == 0:
+        return 0
+    if op == '||' and a is not None and a != 0:
+        return 1
+    if a is None or b is None:
+        return None
+    if op in ('&&', '||'):
+        return int(bool(b))
+    if op in ('/', '%'):
+        if not b:
+            return None
+        quotient = abs(a) // abs(b)
+        if (a < 0) != (b < 0):
+            quotient = -quotient
+        return quotient if op == '/' else a - quotient * b
+    if op in ('<<', '>>') and not 0 <= b < 64:
+        return None
+    return int(BINARY[op](a, b))
+
+
+def index_value(expr, constants):
+    if expr.isidentifier():
+        return constants.get(expr)
+    if re.fullmatch(r'0|[1-9][0-9]{0,18}', expr):
+        return int(expr)
+    tokens = [''] + INDEX_TOKEN.findall(expr)[::-1]
+    literals = {}
+    unsigned = False
+    for token in tokens:
+        m = INTEGER.fullmatch(token)
+        if m:
+            digits = m[1]
+            base = 8 if re.fullmatch(r'0[0-7]*', digits) else 0
+            try:
+                value = int(digits, base)
+            except ValueError:
+                return None
+            literals[token] = value
+            if ('u' in token.lower() or
+                    (digits.startswith('0') and value >= 2**31)):
+                unsigned = True
+
+    def bounded(value):
+        # Folding outside this range needs the unsigned type's width.
+        if unsigned and value is not None and not 0 <= value < 2**32:
+            return None
+        return value
+
+    def operand():
+        token = tokens.pop()
+        if token == '(':
+            value = expression()
+            if tokens.pop() != ')':
+                raise ValueError
+            return value
+        if token in UNARY:
+            value = operand()
+            return None if value is None else bounded(int(UNARY[token](value)))
+        if token.isidentifier():
+            return bounded(constants.get(token))
+        return bounded(literals[token])
+
+    def expression(level=0):
+        value = operand()
+        while PRECEDENCE.get(tokens[-1], 0) > level:
+            op = tokens.pop()
+            value = bounded(index_binary(op, value, expression(PRECEDENCE[op])))
+        if level == 0 and tokens[-1] == '?':
+            tokens.pop()
+            yes = expression()
+            if tokens.pop() != ':':
+                raise ValueError
+            no = expression()
+            if value is not None:
+                value = yes if value else no
+        return value
 
     try:
-        return visit(ast.parse(expr, mode='eval').body)
-    except (KeyError, SyntaxError, ValueError):
+        value = expression()
+        return value if tokens == [''] else None
+    except (KeyError, RecursionError, ValueError):
         return None
 
 
@@ -337,13 +393,42 @@ def unit_constants(root, path, constants):
     return constants | resolved_indices(values)
 
 
-def canonical_member(member, constants):
-    def sub(match):
-        index = match[1]
-        value = index_value(index.strip(), constants)
-        return match[0] if value is None else f'[{value}]'
+BRACKET = re.compile(pp_string + r'|\[|\]')
 
-    return re.sub(r'\[([^\[\]]+)\]', sub, re.sub(r'\s+', '', member))
+
+def index_spans(text, start=0):
+    depth = 0
+    for m in BRACKET.finditer(text, start):
+        if m[0] == '[':
+            if not depth:
+                opening = m.start()
+            depth += 1
+        elif m[0] == ']' and depth:
+            depth -= 1
+            if not depth:
+                yield opening, m.end()
+
+
+def replace_indices(member, replace):
+    parts = []
+    pos = 0
+    for start, end in index_spans(member):
+        field = ''.join(member[pos:start].split())
+        parts.extend((field, '[', replace(member[start+1:end-1].strip()), ']'))
+        pos = end
+    return ''.join(parts) + ''.join(member[pos:].split())
+
+
+def canonical_member(member, constants, unresolved=None):
+    def fold(expr):
+        value = index_value(expr, constants)
+        if value is None:
+            if unresolved is not None:
+                unresolved.add(expr)
+            return expr
+        return str(value)
+
+    return replace_indices(member, fold)
 
 
 def array_dimensions(root, lib, constants):
@@ -365,8 +450,8 @@ def array_dimensions(root, lib, constants):
     return {key: next(iter(v)) for key, v in fields.items() if len(v) == 1}
 
 
-def loop_members(member, loops, guards, typ, dimensions):
-    members = [re.sub(r'\s+', '', member)]
+def member_slots(member, loops, guards, typ, dimensions, constants, unresolved=None):
+    members = [member]
     for expr in loops:
         m = re.fullmatch(r'(?:int|unsigned)?(\w+)=(\d+);\1(<=?)(.+);'
                          r'(?:\+\+\1|\1\+\+)', expr)
@@ -375,20 +460,20 @@ def loop_members(member, loops, guards, typ, dimensions):
         var = re.compile(r'\b' + m[1] + r'\b')
         if not var.search(member):
             continue
-        limit = index_value(m[4], {})
+        limit = index_value(m[4], constants)
         length = re.fullmatch(r'FF_ARRAY_ELEMS\(\w+->([\w.]+)\)', m[4])
-        field_path = members[0].split('[', 1)[0]
+        compact = re.sub(r'\s+', '', member)
+        field_path = compact.split('[', 1)[0]
         plane_loop = (m[3] == '<' and
                       re.fullmatch(r'(?:\w+->)?nb_planes', m[4]) and
-                      members[0] == f'{field_path}[{m[1]}]')
+                      compact == f'{field_path}[{m[1]}]')
         if plane_loop or (length and field_path == length[1]):
             limit = typ
             for field in field_path.split('.'):
                 limit = dimensions.get((limit, field))
         if type(limit) is not int or limit > 64:
-            members = [re.sub(r'\[([^\[\]]+)\]',
-                              lambda idx: '[]' if var.search(idx[1])
-                              else idx[0], v) for v in members]
+            members = [replace_indices(v, lambda s: '' if var.search(s) else s)
+                       for v in members]
             continue
         stop = limit + (m[3] == '<=')
         slots = []
@@ -403,7 +488,7 @@ def loop_members(member, loops, guards, typ, dimensions):
         members = slots
         if not members:
             break
-    return members
+    return [canonical_member(slot, constants, unresolved) for slot in members]
 
 
 def getter_targets(root, lib):
@@ -446,10 +531,34 @@ ISA = re.compile(
     r'armv[568](?:te)?|vfp(?:v3)?|rvv|rvb|rvi|lsx|lasx|mmi|msa|'
     r'altivec|vsx|simd128)(?:_|$)', re.I)
 TYPE_VAR = re.compile(r'\b(\w+)\s*\*\s*(?:const\s+)?(\w+)\b')
-REF = r'\b(\w+)\s*->\s*(\w+(?:\s*\.\s*\w+|\s*\[[^;={}\]]*\])*)'
-STORE = re.compile(REF + r'\s*=(?!=)')
+REF = re.compile(pp_string + r'|\b(\w+)\s*->\s*(?=(\w+))')
+SUFFIX = re.compile(r'\s*(?:\.\s*\w+|\[)')
+ASSIGN = re.compile(r'\s*=(?!=)')
 TOKEN = re.compile(pp_string + r'|\w+|->|==|!=|>=|<=|&&|\|\||\+\+|--|[^\s]')
 SIMPLE = re.compile(r'&?\s*(\w+(?:\[\w+\](?:\.\w+)?)?)$')
+
+
+def member_refs(text):
+    for ref in REF.finditer(text):
+        if ref[1] is None:
+            continue
+        end = ref.end(2)
+        while suffix := SUFFIX.match(text, end):
+            end = suffix.end()
+            if text[end-1] == '[':
+                span = next(index_spans(text, end-1), None)
+                if span is None:
+                    break
+                end = span[1]
+        else:
+            yield ref[1], text[ref.start(2):end], ref.start(), end
+
+
+def member_stores(stmt):
+    for owner, member, start, end in member_refs(stmt):
+        assign = ASSIGN.match(stmt, end)
+        if assign:
+            yield owner, member, start, assign.end()
 
 
 def strip_outer(s):
@@ -681,7 +790,8 @@ def infer_flag(symbol, func, compile_flags, arch):
     return arch.upper()
 
 
-def scan_arch(root, lib, arch, getters, constants, dimensions, audit):
+def scan_arch(root, lib, arch, getters, constants, dimensions, audit,
+              audit_indices=False):
     directory = root / lib / arch
     outputs = output_parameters(root, directory)
     scalar = scalar_callbacks(directory)
@@ -702,7 +812,7 @@ def scan_arch(root, lib, arch, getters, constants, dimensions, audit):
         for name, params, a, b in defs:
             getter = getters.get(name.removesuffix('_' + arch), ())
             body = unit.span(a, b)
-            if not (getter or 'init' in name or STORE.search(body) or
+            if not (getter or 'init' in name or ('->' in body and '=' in body) or
                     name in outputs or TYPE_VAR.search(params)):
                 continue
             aliases = cast_aliases(unit, a, b)
@@ -715,18 +825,17 @@ def scan_arch(root, lib, arch, getters, constants, dimensions, audit):
                 stmt = unit.span(i, j)
                 loc = bisect_right(unit.ends, unit.tokens[i].start())
                 origin, line, cpp = unit.lines[loc]
-                stores = list(STORE.finditer(stmt))
-                dest = []
+                stores = list(member_stores(stmt))
                 if stores:
-                    rhs = stmt[stores[-1].end():]
-                    for m in stores:
-                        if m[1] in types:
-                            dest.append((types[m[1]], m[2]))
+                    rhs = stmt[stores[-1][3]:]
+                    dest = [(types.get(owner), member, start)
+                            for owner, member, start, _ in stores]
                 elif (out := indirect_store(stmt, params, outputs.get(name))):
-                    dest, rhs = out
+                    targets, rhs = out
+                    dest = [(typ, member, None) for typ, member in targets]
                 elif getter and unit.words[i] == 'return':
                     rhs = unit.span(i+1, j)
-                    dest = getter
+                    dest = [(typ, member, None) for typ, member in getter]
                 else:
                     call = re.match(r'^(\w+)\s*\(', stmt)
                     if call:
@@ -735,6 +844,22 @@ def scan_arch(root, lib, arch, getters, constants, dimensions, audit):
                         if 'init' in name and call[1].isupper():
                             audit['macro'].add((origin, line, call[1]))
                     continue
+                if audit_indices:
+                    for typ, member, start in dest:
+                        if '[' not in member:
+                            continue
+                        unresolved = set()
+                        member_slots(member, loops, guards, typ, dimensions,
+                                     local_constants, unresolved)
+                        if unresolved:
+                            pos = unit.tokens[i].start() + (start or 0)
+                            loc_index = bisect_right(unit.ends, pos)
+                            p, n, _ = unit.lines[loc_index]
+                            offset = pos - (unit.ends[loc_index-1] if loc_index else 0)
+                            source = (stmt[start:] if start is not None
+                                      else f'{member} = {rhs}')
+                            audit['index'].add((p, n, offset, source.strip()))
+                dest = [(typ, member) for typ, member, _ in dest if typ]
                 found = False
                 branches = assigned_symbols(rhs, guards, aliases)
                 for symbol, conditions in branches:
@@ -748,9 +873,8 @@ def scan_arch(root, lib, arch, getters, constants, dimensions, audit):
                         continue
                     depths, flags = constraints(conditions)
                     for typ, member in dest:
-                        for slot in loop_members(member, loops, conditions,
-                                                 typ, dimensions):
-                            slot = canonical_member(slot, local_constants)
+                        for slot in member_slots(member, loops, conditions, typ,
+                                                 dimensions, local_constants):
                             for fmt in audio_variants(typ, slot, conditions):
                                 key = typ, slot, fmt
                                 records[identity(name)].append((
@@ -819,9 +943,10 @@ def output_parameters(root, directory):
             for m in call.finditer(body):
                 args, _ = macro_args(body, m.end())
                 for pos, arg in enumerate(args):
-                    ref = re.fullmatch(r'&\s*' + REF, arg)
-                    if ref and ref[1] in types:
-                        targets[m[1]][pos].add((types[ref[1]], ref[2]))
+                    for owner, member, start, end in member_refs(arg):
+                        if (arg[:start].strip() == '&' and end == len(arg)
+                                and owner in types):
+                            targets[m[1]][pos].add((types[owner], member))
     return targets
 
 
@@ -1046,6 +1171,14 @@ def benchmark_slot(test, name):
             i = ['16', '8', '4'].index(width)
             j = int(x) + 4 * int(y)
             return {f'{op}_h264_qpel_pixels_tab[{i}][{j}]'}, depth
+    if test == 'vc1dsp':
+        m = re.fullmatch(r'vc1dsp\.((?:avg|put)_vc1_mspel_pixels_tab)_'
+                         r'mc([0-3])([0-3])_(8|16)', name)
+        if m:
+            member, x, y, width = m.groups()
+            i = int(width == '8')
+            j = int(x) + 4 * int(y)
+            return {f'{member}[{i}][{j}]'}, ''
     if test == 'hevc_pel':
         m = re.fullmatch(r'put_hevc_([eq]?pel)(_(?:bi|uni)(?:_w)?)?_'
                          r'(pixels|h|v|hv)(\d+)_(\d+)', name)
@@ -1122,7 +1255,9 @@ def rank_gaps(rows, timing_path, ffmpeg):
         candidates = symbols.get(ident, set())
         slots, depth = benchmark_slot(test, name)
         scoped_name = name.removeprefix(test + '.')
-        if not candidates:
+        if '[' in scoped_name and scoped_name in names:
+            slots = {scoped_name}
+        if not candidates or (slots and not any(k[2] in slots for k in candidates)):
             if test not in contexts:
                 src = ffmpeg / 'tests' / 'checkasm' / (test + '.c')
                 contexts[test] = (set(re.findall(r'\w+', pp_comment.sub(
@@ -1153,7 +1288,7 @@ def rank_gaps(rows, timing_path, ffmpeg):
     return best
 
 
-def inventory(root):
+def inventory(root, audit_indices=False):
     rows, origins = {}, defaultdict(set)
     audit = defaultdict(set)
     for lib in LIBS:
@@ -1163,7 +1298,8 @@ def inventory(root):
         members = defaultdict(set)
         for arch in ARCHES:
             for key, depths, impl, path in scan_arch(
-                    root, lib, arch, getters, constants, dimensions, audit):
+                    root, lib, arch, getters, constants, dimensions, audit,
+                    audit_indices):
                 members[key].add((arch, depths, impl))
                 origins[(lib, *key[:2], arch)].add(path)
         split = scale_partition if lib == 'libswscale' else partition
@@ -1185,7 +1321,7 @@ def flags(impls, arch):
 
 
 def report(root, timing_path, out, verbose):
-    rows, sources, audit = inventory(root)
+    rows, sources, audit = inventory(root, verbose)
     matches = rank_gaps(rows, timing_path, root)
     fields = ['library', 'context', 'member', 'variant']
     write_table(out / 'gaps.tsv', fields + list(ARCHES),
@@ -1229,6 +1365,11 @@ def report(root, timing_path, out, verbose):
     macros = audit['macro']
     print(f'{len(macros)} unexpanded macro call sites in init functions')
     if verbose:
+        print(f"{len(audit['index'])} assignments with an unresolved index")
+        for p, n, _, stmt in sorted(audit['index']):
+            brief = ' '.join(stmt.split())
+            print(f'{p.relative_to(root)}:{n}: unresolved index: {brief}',
+                  file=sys.stderr)
         for p, n, name in sorted(macros):
             print(f'{p.relative_to(root)}:{n}: {name}(...)', file=sys.stderr)
         for p, n in sorted(lost):
@@ -1258,7 +1399,8 @@ def main():
     parser.add_argument('--output', type=Path, default=Path('.'),
                         help='directory for the four TSV files (default: .)')
     parser.add_argument('--audit', action='store_true',
-                        help='list skipped sites and libavfilter gap groups')
+                        help='list skipped sites, unresolved indices and '
+                             'libavfilter gap groups')
     args = parser.parse_args()
     if args.timings.resolve() == (args.output / 'gaps.tsv').resolve():
         parser.error('--timings is one of the output files')

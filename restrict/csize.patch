@@ -1,0 +1,197 @@
+diff --git a/libavcodec/flacdsp.c b/libavcodec/flacdsp.c
+index f8b48770f4..c62c634371 100644
+--- a/libavcodec/flacdsp.c
++++ b/libavcodec/flacdsp.c
+@@ -42,6 +42,18 @@
+ #define PLANAR 1
+ #include "flacdsp_template.c"
+ 
++#define DECORRELATE_INDEP_16(n)                                                \
++static void flac_decorrelate_indep##n##_c_16(uint8_t **out, int32_t **in,      \
++                                             int channels, int len, int shift) \
++{                                                                              \
++    flac_decorrelate_indep_c_16(out, in, n, len, shift);                       \
++}
++
++DECORRELATE_INDEP_16(2)
++DECORRELATE_INDEP_16(4)
++DECORRELATE_INDEP_16(6)
++DECORRELATE_INDEP_16(8)
++
+ static void flac_lpc_16_c(int32_t *decoded, const int coeffs[32],
+                           int pred_order, int qlevel, int len)
+ {
+@@ -136,7 +148,13 @@ av_cold void ff_flacdsp_init(FLACDSPContext *c, enum AVSampleFormat fmt, int cha
+         break;
+ 
+     case AV_SAMPLE_FMT_S16:
+-        c->decorrelate[0] = flac_decorrelate_indep_c_16;
++        switch (channels) {
++        case 2:  c->decorrelate[0] = flac_decorrelate_indep2_c_16; break;
++        case 4:  c->decorrelate[0] = flac_decorrelate_indep4_c_16; break;
++        case 6:  c->decorrelate[0] = flac_decorrelate_indep6_c_16; break;
++        case 8:  c->decorrelate[0] = flac_decorrelate_indep8_c_16; break;
++        default: c->decorrelate[0] = flac_decorrelate_indep_c_16;  break;
++        }
+         c->decorrelate[1] = flac_decorrelate_ls_c_16;
+         c->decorrelate[2] = flac_decorrelate_rs_c_16;
+         c->decorrelate[3] = flac_decorrelate_ms_c_16;
+diff --git a/libavcodec/flacdsp_template.c b/libavcodec/flacdsp_template.c
+index 0a6fe59e28..0ba9cda14b 100644
+--- a/libavcodec/flacdsp_template.c
++++ b/libavcodec/flacdsp_template.c
+@@ -48,8 +48,8 @@
+ 
+ #define FUNC(n) AV_JOIN(n ## _, FSUF)
+ 
+-static void FUNC(flac_decorrelate_indep_c)(uint8_t **out, int32_t **in,
+-                                           int channels, int len, int shift)
++static av_always_inline void FUNC(flac_decorrelate_indep_c)(uint8_t **out, int32_t **in,
++                                                            int channels, int len, int shift)
+ {
+     sample *samples = (sample *) OUT(out);
+     int i, j;
+diff --git a/libavcodec/h26x/h2656_inter_template.c b/libavcodec/h26x/h2656_inter_template.c
+index 864f6c7e7d..e94c76cd1e 100644
+--- a/libavcodec/h26x/h2656_inter_template.c
++++ b/libavcodec/h26x/h2656_inter_template.c
+@@ -41,7 +41,7 @@ static void FUNC(put_pixels)(int16_t *dst,
+     }
+ }
+ 
+-static void FUNC(put_uni_pixels)(uint8_t *_dst, const ptrdiff_t _dst_stride,
++static av_always_inline void FUNC(put_uni_pixels)(uint8_t *_dst, const ptrdiff_t _dst_stride,
+     const uint8_t *_src, const ptrdiff_t _src_stride, const int height,
+      const int8_t *hf, const int8_t *vf, const int width)
+ {
+diff --git a/libavcodec/hevc/dsp.c b/libavcodec/hevc/dsp.c
+index 5ae779f9f7..73c173c864 100644
+--- a/libavcodec/hevc/dsp.c
++++ b/libavcodec/hevc/dsp.c
+@@ -146,7 +146,6 @@ void ff_hevc_dsp_init(HEVCDSPContext *hevcdsp, int bit_depth)
+ 
+ #undef EPEL_UNI_FUNCS
+ #define EPEL_UNI_FUNCS(depth)                                                 \
+-    PEL_FUNC(put_hevc_epel_uni, 0, 0, put_hevc_pel_uni_pixels, depth);        \
+     PEL_FUNC(put_hevc_epel_uni, 0, 1, put_hevc_epel_uni_h, depth);            \
+     PEL_FUNC(put_hevc_epel_uni, 1, 0, put_hevc_epel_uni_v, depth);            \
+     PEL_FUNC(put_hevc_epel_uni, 1, 1, put_hevc_epel_uni_hv, depth);           \
+@@ -175,7 +174,6 @@ void ff_hevc_dsp_init(HEVCDSPContext *hevcdsp, int bit_depth)
+ 
+ #undef QPEL_UNI_FUNCS
+ #define QPEL_UNI_FUNCS(depth)                                                 \
+-    PEL_FUNC(put_hevc_qpel_uni, 0, 0, put_hevc_pel_uni_pixels, depth);        \
+     PEL_FUNC(put_hevc_qpel_uni, 0, 1, put_hevc_qpel_uni_h, depth);            \
+     PEL_FUNC(put_hevc_qpel_uni, 1, 0, put_hevc_qpel_uni_v, depth);            \
+     PEL_FUNC(put_hevc_qpel_uni, 1, 1, put_hevc_qpel_uni_hv, depth);           \
+@@ -227,6 +225,7 @@ void ff_hevc_dsp_init(HEVCDSPContext *hevcdsp, int bit_depth)
+     hevcdsp->sao_edge_restore[0] = FUNC(sao_edge_restore_0, depth);            \
+     hevcdsp->sao_edge_restore[1] = FUNC(sao_edge_restore_1, depth);            \
+                                                                                \
++    FUNC(init_pel_uni, depth)(hevcdsp);                                        \
+     QPEL_FUNCS(depth);                                                         \
+     QPEL_UNI_FUNCS(depth);                                                     \
+     QPEL_BI_FUNCS(depth);                                                      \
+diff --git a/libavcodec/hevc/dsp_template.c b/libavcodec/hevc/dsp_template.c
+index 8984fad69f..621b436c93 100644
+--- a/libavcodec/hevc/dsp_template.c
++++ b/libavcodec/hevc/dsp_template.c
+@@ -332,12 +332,12 @@ static void FUNC(put_hevc_## f)(int16_t *dst, const uint8_t *src, ptrdiff_t srcs
+     FUNC(put_ ## t)(dst, src, srcstride, height, hf, vf, width);                                          \
+ }
+ 
+-#define FW_PUT_UNI(p, f, t)                                                                               \
++#define FW_PUT_UNI(p, f, t, w)                                                                            \
+ static void FUNC(put_hevc_ ## f)(uint8_t *dst, ptrdiff_t dststride, const uint8_t *src,                   \
+                                   ptrdiff_t srcstride, int height, intptr_t mx, intptr_t my, int width)   \
+ {                                                                                                         \
+     DECL_HV_FILTER(p)                                                                                     \
+-    FUNC(put_ ## t)(dst, dststride, src, srcstride, height, hf, vf, width);                           \
++    FUNC(put_ ## t)(dst, dststride, src, srcstride, height, hf, vf, w);                                   \
+ }
+ 
+ #define FW_PUT_UNI_W(p, f, t)                                                                             \
+@@ -351,13 +351,40 @@ static void FUNC(put_hevc_ ## f)(uint8_t *dst, ptrdiff_t dststride, const uint8_
+ 
+ #define FW_PUT_FUNCS(f, t, dir)                                       \
+     FW_PUT(f, f ## _ ## dir, t ## _ ## dir)                     \
+-    FW_PUT_UNI(f, f ## _uni_ ## dir, uni_ ## t ## _ ## dir)        \
++    FW_PUT_UNI(f, f ## _uni_ ## dir, uni_ ## t ## _ ## dir, width)  \
+     FW_PUT_UNI_W(f, f ## _uni_w_ ## dir, uni_## t ## _w_ ## dir)
+ 
+ FW_PUT(pel, pel_pixels, pixels)
+-FW_PUT_UNI(pel, pel_uni_pixels, uni_pixels)
++FW_PUT_UNI(pel, pel_uni_pixels, uni_pixels, width)
+ FW_PUT_UNI_W(pel, pel_uni_w_pixels, uni_w_pixels)
+ 
++#if BIT_DEPTH >= 10
++#define PEL_UNI_WIDTHS(M) \
++    M(1, 4) M(2, 6) M(3, 8) M(4, 12) M(5, 16) M(6, 24) M(7, 32) M(8, 48) M(9, 64)
++#define DECL_PEL_UNI(i, w) FW_PUT_UNI(pel, pel_uni_pixels ## w, uni_pixels, w)
++PEL_UNI_WIDTHS(DECL_PEL_UNI)
++#undef DECL_PEL_UNI
++#endif
++
++static void FUNC(init_pel_uni)(HEVCDSPContext *c)
++{
++#if BIT_DEPTH >= 10
++    c->put_hevc_qpel_uni[0][0][0] =
++    c->put_hevc_epel_uni[0][0][0] = FUNC(put_hevc_pel_uni_pixels);
++#define SET_PEL_UNI(i, w)                                               \
++    c->put_hevc_qpel_uni[i][0][0] =                                     \
++    c->put_hevc_epel_uni[i][0][0] = FUNC(put_hevc_pel_uni_pixels ## w);
++    PEL_UNI_WIDTHS(SET_PEL_UNI)
++#undef SET_PEL_UNI
++#undef PEL_UNI_WIDTHS
++#else
++    for (int i = 0; i < 10; i++) {
++        c->put_hevc_qpel_uni[i][0][0] =
++        c->put_hevc_epel_uni[i][0][0] = FUNC(put_hevc_pel_uni_pixels);
++    }
++#endif
++}
++
+ FW_PUT_FUNCS(qpel, luma,   h     )
+ FW_PUT_FUNCS(qpel, luma,   v     )
+ FW_PUT_FUNCS(qpel, luma,   hv    )
+diff --git a/libavcodec/vvc/inter_template.c b/libavcodec/vvc/inter_template.c
+index efa432d1fd..78af8846d3 100644
+--- a/libavcodec/vvc/inter_template.c
++++ b/libavcodec/vvc/inter_template.c
+@@ -579,7 +579,6 @@ static void FUNC(dmvr_hv)(int16_t *dst, const uint8_t *_src, const ptrdiff_t _sr
+     } while (0)                                                                 \
+ 
+ #define DIR_FUNCS(d, C, c)                                                      \
+-        PEL_FUNC(put_##d, C, 0, 0, put_##d##_pixels);                           \
+         PEL_FUNC(put_##d, C, 0, 1, put_##d##_##c##_h);                          \
+         PEL_FUNC(put_##d, C, 1, 0, put_##d##_##c##_v);                          \
+         PEL_FUNC(put_##d, C, 1, 1, put_##d##_##c##_hv);                         \
+@@ -595,8 +594,28 @@ static void FUNC(dmvr_hv)(int16_t *dst, const uint8_t *_src, const ptrdiff_t _sr
+         PEL_FUNC(put, C, 1, 1, put_##c##_hv);                                   \
+         DIR_FUNCS(uni, C, c);                                                   \
+ 
++#define PEL_UNI_WIDTHS(M) \
++    M(0, 2) M(1, 4) M(2, 8) M(3, 16) M(4, 32) M(5, 64) M(6, 128)
++
++#define DECL_PEL_UNI(i, w)                                                      \
++static void FUNC(put_uni_pixels ## w)(uint8_t *dst, ptrdiff_t dst_stride,       \
++    const uint8_t *src, ptrdiff_t src_stride, int height,                       \
++    const int8_t *hf, const int8_t *vf, int width)                              \
++{                                                                               \
++    FUNC(put_uni_pixels)(dst, dst_stride, src, src_stride, height, hf, vf, w);  \
++}
++PEL_UNI_WIDTHS(DECL_PEL_UNI)
++#undef DECL_PEL_UNI
++
+ static void FUNC(ff_vvc_inter_dsp_init)(VVCInterDSPContext *const inter)
+ {
++#define SET_PEL_UNI(i, w)                                             \
++    inter->put_uni[LUMA][i][0][0] =                                   \
++    inter->put_uni[CHROMA][i][0][0] = FUNC(put_uni_pixels ## w);
++    PEL_UNI_WIDTHS(SET_PEL_UNI)
++#undef SET_PEL_UNI
++#undef PEL_UNI_WIDTHS
++
+     FUNCS(LUMA, luma);
+     FUNCS(CHROMA, chroma);
+ 

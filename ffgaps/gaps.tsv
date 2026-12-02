@@ -1745,103 +1745,103 @@ libavcodec	PixblockDSPContext	get_pixels_unaligned	8	SSE2	NEON	NEON	RVV_I32+VLEN
 libavcodec	PixblockDSPContext	get_pixels_unaligned	9..16				RV_MISALIGNED				
 libavcodec	ProresDSPContext	idct_put	10	AVX,SSE2							
 libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][0]		SSE2						MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][10]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][11]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][12]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][13]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][14]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][15]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][1]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][2]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][3]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][4]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][5]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][6]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][7]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][8]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][9]								MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][10]		SSSE3						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][11]		SSSE3						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][12]		SSE2						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][13]		SSSE3						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][14]		SSSE3						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][15]		SSSE3						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][1]		SSSE3						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][2]		SSSE3						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][3]		SSSE3						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][4]		SSE2						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][5]		SSSE3						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][6]		SSSE3						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][7]		SSSE3						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][8]		SSE2						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][9]		SSSE3						MSA	
 libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][0]		SSE2						MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][10]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][11]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][12]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][13]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][14]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][15]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][1]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][2]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][3]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][4]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][5]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][6]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][7]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][8]								MSA	
-libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][9]								MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][10]		SSSE3						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][11]		SSSE3						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][12]		SSE2						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][13]		SSSE3						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][14]		SSSE3						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][15]		SSSE3						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][1]		SSSE3						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][2]		SSSE3						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][3]		SSSE3						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][4]		SSE2						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][5]		SSSE3						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][6]		SSSE3						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][7]		SSSE3						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][8]		SSE2						MSA	
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][9]		SSSE3						MSA	
 libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][0]		SSE2						MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][10]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][11]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][12]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][13]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][14]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][15]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][1]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][2]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][3]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][4]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][5]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][6]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][7]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][8]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][9]								MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][10]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][11]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][12]		SSE2						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][13]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][14]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][15]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][1]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][2]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][3]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][4]		SSE2						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][5]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][6]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][7]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][8]		SSE2						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][9]		SSSE3						MSA	
 libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][0]		SSE2						MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][10]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][11]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][12]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][13]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][14]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][15]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][1]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][2]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][3]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][4]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][5]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][6]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][7]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][8]								MSA	
-libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][9]								MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][10]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][11]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][12]		SSE2						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][13]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][14]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][15]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][1]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][2]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][3]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][4]		SSE2						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][5]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][6]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][7]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][8]		SSE2						MSA	
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][9]		SSSE3						MSA	
 libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][0]		SSE2						MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][10]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][11]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][12]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][13]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][14]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][15]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][1]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][2]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][3]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][4]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][5]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][6]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][7]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][8]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][9]								MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][10]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][11]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][12]		SSE2						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][13]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][14]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][15]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][1]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][2]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][3]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][4]		SSE2						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][5]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][6]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][7]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][8]		SSE2						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][9]		SSSE3						MSA	
 libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][0]		SSE2						MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][10]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][11]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][12]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][13]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][14]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][15]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][1]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][2]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][3]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][4]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][5]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][6]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][7]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][8]								MSA	
-libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][9]								MSA	
-libavcodec	RV34DSPContext	avg_chroma_pixels_tab[0]			NEON	NEON	RVB+RVV_I32+VLEN>=128				
-libavcodec	RV34DSPContext	avg_chroma_pixels_tab[1]			NEON	NEON	RVB+RVV_I32+VLEN>=128				
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][10]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][11]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][12]		SSE2						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][13]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][14]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][15]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][1]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][2]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][3]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][4]		SSE2						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][5]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][6]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][7]		SSSE3						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][8]		SSE2						MSA	
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][9]		SSSE3						MSA	
+libavcodec	RV34DSPContext	avg_chroma_pixels_tab[0]		SSSE3	NEON	NEON	RVB+RVV_I32+VLEN>=128				
+libavcodec	RV34DSPContext	avg_chroma_pixels_tab[1]		SSSE3	NEON	NEON	RVB+RVV_I32+VLEN>=128				
 libavcodec	RV34DSPContext	avg_pixels_tab[0][10]		SSE2,SSSE3		NEON					
 libavcodec	RV34DSPContext	avg_pixels_tab[0][11]		SSE2,SSSE3		NEON					
 libavcodec	RV34DSPContext	avg_pixels_tab[0][12]		SSE2,SSSE3		NEON					
@@ -1868,8 +1868,8 @@ libavcodec	RV34DSPContext	avg_pixels_tab[1][5]		SSE2,SSSE3		NEON
 libavcodec	RV34DSPContext	avg_pixels_tab[1][6]		SSE2,SSSE3		NEON					
 libavcodec	RV34DSPContext	avg_pixels_tab[1][7]		SSE2,SSSE3		NEON					
 libavcodec	RV34DSPContext	avg_pixels_tab[1][9]		SSE2,SSSE3		NEON					
-libavcodec	RV34DSPContext	put_chroma_pixels_tab[0]			NEON	NEON	RVB+RVV_I32+VLEN>=128				
-libavcodec	RV34DSPContext	put_chroma_pixels_tab[1]			NEON	NEON	RVB+RVV_I32+VLEN>=128				
+libavcodec	RV34DSPContext	put_chroma_pixels_tab[0]		SSSE3	NEON	NEON	RVB+RVV_I32+VLEN>=128				
+libavcodec	RV34DSPContext	put_chroma_pixels_tab[1]		SSSE3	NEON	NEON	RVB+RVV_I32+VLEN>=128				
 libavcodec	RV34DSPContext	put_pixels_tab[0][10]		SSE2,SSSE3		NEON					
 libavcodec	RV34DSPContext	put_pixels_tab[0][11]		SSE2,SSSE3		NEON					
 libavcodec	RV34DSPContext	put_pixels_tab[0][12]		SSE2,SSSE3		NEON					
@@ -1946,71 +1946,71 @@ libavcodec	V210EncContext	pack_line_10		AVX2,AVX512,AVX512ICL,SSSE3
 libavcodec	V210EncContext	pack_line_8		AVX,AVX2,AVX512,AVX512ICL,SSSE3							
 libavcodec	VC1DSPContext	avg_no_rnd_vc1_chroma_pixels_tab[0]		SSSE3	NEON	NEON			ALTIVEC	MMI	
 libavcodec	VC1DSPContext	avg_no_rnd_vc1_chroma_pixels_tab[1]			NEON	NEON				MMI	
-libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][0]					RVV_I32+VLEN>=128			MMI	
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][0]		SSE2			RVV_I32+VLEN>=128			MMI	
 libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][10]		MMXEXT							
 libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][11]		MMXEXT							
-libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][12]								MMI	
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][12]		SSSE3						MMI	
 libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][13]		MMXEXT							
 libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][14]		MMXEXT							
 libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][15]		MMXEXT							
-libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][1]								MMI	
-libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][2]								MMI	
-libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][3]								MMI	
-libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][4]								MMI	
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][1]		SSSE3						MMI	
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][2]		SSSE3						MMI	
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][3]		SSSE3						MMI	
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][4]		SSSE3						MMI	
 libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][5]		MMXEXT							
 libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][6]		MMXEXT							
 libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][7]		MMXEXT							
-libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][8]								MMI	
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][8]		SSSE3						MMI	
 libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][9]		MMXEXT							
-libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][0]					RVV_I32+VLEN>=128			MMI	
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][0]		SSE2			RVV_I32+VLEN>=128			MMI	
 libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][10]		MMXEXT							
 libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][11]		MMXEXT							
-libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][12]								MMI	
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][12]		SSSE3						MMI	
 libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][13]		MMXEXT							
 libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][14]		MMXEXT							
 libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][15]		MMXEXT							
-libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][1]								MMI	
-libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][2]								MMI	
-libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][3]								MMI	
-libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][4]								MMI	
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][1]		SSSE3						MMI	
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][2]		SSSE3						MMI	
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][3]		SSSE3						MMI	
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][4]		SSSE3						MMI	
 libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][5]		MMXEXT							
 libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][6]		MMXEXT							
 libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][7]		MMXEXT							
-libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][8]								MMI	
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][8]		SSSE3						MMI	
 libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][9]		MMXEXT							
 libavcodec	VC1DSPContext	put_no_rnd_vc1_chroma_pixels_tab[0]		SSSE3	NEON	NEON		LASX	ALTIVEC	MMI	
 libavcodec	VC1DSPContext	put_no_rnd_vc1_chroma_pixels_tab[1]			NEON	NEON				MMI	
-libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][0]					RVI			MMI	
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][0]		SSE2			RVI			MMI	
 libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][10]		MMX		NEON		LASX		MSA	
 libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][11]		MMX		NEON		LASX		MSA	
-libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][12]				NEON		LASX		MMI	
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][12]		SSSE3		NEON		LASX		MMI	
 libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][13]		MMX		NEON		LASX		MSA	
 libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][14]		MMX		NEON		LASX		MSA	
 libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][15]		MMX		NEON		LASX		MSA	
-libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][1]				NEON		LASX		MMI	
-libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][2]				NEON		LASX		MMI	
-libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][3]				NEON		LASX		MMI	
-libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][4]				NEON		LASX		MMI	
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][1]		SSSE3		NEON		LASX		MMI	
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][2]		SSSE3		NEON		LASX		MMI	
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][3]		SSSE3		NEON		LASX		MMI	
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][4]		SSSE3		NEON		LASX		MMI	
 libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][5]		MMX		NEON		LASX		MSA	
 libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][6]		MMX		NEON		LASX		MSA	
 libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][7]		MMX		NEON		LASX		MSA	
-libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][8]				NEON		LASX		MMI	
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][8]		SSSE3		NEON		LASX		MMI	
 libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][9]		MMX		NEON		LASX		MSA	
-libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][0]				NEON	RVI			MMI	
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][0]		SSE2		NEON	RVI			MMI	
 libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][10]		MMX		NEON		LASX		MSA	
 libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][11]		MMX		NEON		LASX		MSA	
-libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][12]				NEON				MMI	
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][12]		SSSE3		NEON				MMI	
 libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][13]		MMX		NEON		LASX		MSA	
 libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][14]		MMX		NEON		LASX		MSA	
 libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][15]		MMX		NEON		LASX		MSA	
-libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][1]				NEON				MMI	
-libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][2]				NEON				MMI	
-libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][3]				NEON				MMI	
-libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][4]				NEON				MMI	
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][1]		SSSE3		NEON				MMI	
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][2]		SSSE3		NEON				MMI	
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][3]		SSSE3		NEON				MMI	
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][4]		SSSE3		NEON				MMI	
 libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][5]		MMX		NEON		LASX		MSA	
 libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][6]		MMX		NEON		LASX		MSA	
 libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][7]		MMX		NEON		LASX		MSA	
-libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][8]				NEON				MMI	
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][8]		SSSE3		NEON				MMI	
 libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][9]		MMX		NEON		LASX		MSA	
 libavcodec	VC1DSPContext	startcode_find_candidate				SETEND	RVB_BASIC,RVV_I32				
 libavcodec	VC1DSPContext	vc1_h_loop_filter16		SSE2,SSE4,SSSE3	NEON	NEON					

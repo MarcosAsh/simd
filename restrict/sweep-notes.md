@@ -30,4 +30,4 @@ GCC 15.2.0 and Clang 21.1.8 each passed 15,470 default-seed checkasm tests. All 
 
 RV40 weighting and HEVC 9-bit SAO edge have no checkasm timing rows. On disjoint buffers, both compilers matched the original C in 1,024 RV40 cases and 4,096 SAO cases each. `sw_gbrp` omits the 14-bit GBRAP wrappers around the tested helper.
 
-Builds and logs are under `c-restrict-bench/sweep-build/{gcc,clang,noasm,minimal}`. The requested sibling build directory did not exist and its parent was read-only.
+Builds and logs are under `restrict/sweep-build/{gcc,clang,noasm,minimal}`. The requested sibling build directory did not exist and its parent was read-only.

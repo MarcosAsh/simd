@@ -5,15 +5,20 @@ unconfigured.
     ./ffgaps.py
     ./ffgaps.py /path/to/FFmpeg --timings /path/to/gap.tsv --output reports
 
-The defaults are ~/dev/ffmpeg and dspcc/measure/gap.tsv. The four TSVs go
-in the current directory. The tool prints row counts and timing match rates. Add
---audit to list skipped source sites on stderr and libavfilter gap groups on
-stdout.
+The defaults are ~/dev/ffmpeg and ../dspcc/measure/gap.tsv. The four TSVs
+go in the current directory. The tool prints row counts and timing match rates. Add
+--audit to list skipped sites and assignments with unresolved member indices
+on stderr, including writes to data arrays. Each entry for an unresolved
+index gives the file, line and expanded assignment. The libavfilter gap
+groups go to stdout.
 
 In gaps.tsv, library, context, member and variant identify one dispatch
-slot. Indices are zero-based. An unresolved loop bound can produce a group
-such as member[]. Variants distinguish sample depths and selected audio
-formats. For swscale, src and dst are bits per component after FFmpeg
+slot. Indices are zero-based. After macro expansion the scanner folds integer
+index expressions, including arithmetic, comparisons and ternaries. An
+unresolved loop bound can produce a group such as member[]. Other unresolved
+indices keep their expression, for example when an unsigned conversion
+depends on the integer width. Variants distinguish sample depths and selected
+audio formats. For swscale, src and dst are bits per component after FFmpeg
 normalizes the pixel format. Its depth ranges span the supported values 8,
 9, 10, 12, 14, 16 and 32. An empty variant groups the whole slot.
 
@@ -30,7 +35,13 @@ x86 assembly time. If several checkasm input shapes map to a slot, the row
 gives the largest ratio and its exact test and function. Ambiguous and
 unmeasured rows sort last with empty timing fields. When available,
 raw/provenance.tsv beside gap.tsv supplies the winning implementation
-symbol. The fallback uses checkasm names and context types.
+symbol. When checkasm names a table entry, the scanner checks that the
+symbol matches the entry. The fallback uses checkasm names and context
+types.
+
+At FFmpeg commit 6efe500d2e the inventory has 3,472 slots, including 3,255
+with x86 overrides. Of those x86 slots, AArch64 lacks 1,866, RISC-V lacks
+2,843 and LoongArch lacks 2,674.
 
 The scanner expands dispatch macros, follows init helpers across files, and
 reads assignments in loops and bit-depth templates. CPU and format coverage

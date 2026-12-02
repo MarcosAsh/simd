@@ -7,58 +7,114 @@ libavcodec	SnowDWTContext	inner_add_yblock		SSSE3	snowdsp	inner_add_yblock_16	25
 libavcodec	VP9DSPContext	intra_pred[0][7]	10	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_vert_left_4x4_10bpp	24.11574957
 libavfilter	FilterParams	blend	8	AVX2_FAST,SSE2,SSSE3	vf_blend	subtract	23.39296502
 libavcodec	VVCDSPContext	sao.edge_filter[7]	10	AVX2_FAST	vvc_sao	vvc_sao_edge_112_10	22.89533313
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][2]		SSSE3	qpeldsp	put_qpel_pixels_tab[0][2]	22.88380518
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][3]		SSSE3	qpeldsp	put_qpel_pixels_tab[0][3]	22.79955133
 libavcodec	VVCDSPContext	sao.edge_filter[7]	12	AVX2_FAST	vvc_sao	vvc_sao_edge_112_12	22.59954077
 libavcodec	VP9DSPContext	intra_pred[3][7]	8	AVX,AVX2_FAST,SSE2,SSSE3	vp9dsp	vp9_vert_left_32x32_8bpp	22.44669616
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][12]		SSSE3	vc1dsp	vc1dsp.avg_vc1_mspel_pixels_tab_mc03_16	22.21610438
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][4]		SSSE3	vc1dsp	vc1dsp.avg_vc1_mspel_pixels_tab_mc01_16	21.59000007
 libavcodec	VVCDSPContext	sao.edge_filter[8]	12	AVX2_FAST	vvc_sao	vvc_sao_edge_128_12	21.26260299
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][5]		SSSE3	qpeldsp	put_qpel_pixels_tab[0][5]	21.24061444
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][8]		SSE2	qpeldsp	put_qpel_pixels_tab[0][8]	20.86419899
 libavcodec	VP9DSPContext	intra_pred[1][9]	8	AVX,SSE2,SSSE3	vp9dsp	vp9_tm_8x8_8bpp	20.82236659
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][1]		SSSE3	qpeldsp	put_qpel_pixels_tab[0][1]	20.6999253
 libavcodec	VVCDSPContext	sao.edge_filter[6]	10	AVX2_FAST	vvc_sao	vvc_sao_edge_96_10	20.41159306
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][3]		SSSE3	vc1dsp	vc1dsp.avg_vc1_mspel_pixels_tab_mc30_16	20.40003862
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][12]		SSSE3	vc1dsp	vc1dsp.avg_vc1_mspel_pixels_tab_mc03_8	20.00744305
 libavcodec	VVCDSPContext	sao.edge_filter[3]	12	AVX2_FAST	vvc_sao	vvc_sao_edge_48_12	19.75400526
 libavcodec	VVCDSPContext	sao.edge_filter[2]	12	AVX2_FAST	vvc_sao	vvc_sao_edge_32_12	19.7498739
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][8]		SSSE3	vc1dsp	vc1dsp.avg_vc1_mspel_pixels_tab_mc02_16	19.67647726
 libavcodec	VVCDSPContext	sao.edge_filter[6]	12	AVX2_FAST	vvc_sao	vvc_sao_edge_96_12	19.57049091
 libavcodec	VVCDSPContext	sao.edge_filter[8]	10	AVX2_FAST	vvc_sao	vvc_sao_edge_128_10	19.56665967
 libavcodec	VVCDSPContext	sao.edge_filter[4]	10	AVX2_FAST	vvc_sao	vvc_sao_edge_64_10	19.5028744
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][3]		SSSE3	vc1dsp	vc1dsp.put_vc1_mspel_pixels_tab_mc30_16	19.46460025
 libavcodec	VVCDSPContext	sao.edge_filter[4]	12	AVX2_FAST	vvc_sao	vvc_sao_edge_64_12	19.40721973
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][1]		SSSE3	vc1dsp	vc1dsp.put_vc1_mspel_pixels_tab_mc10_16	19.11257423
 libavcodec	VVCDSPContext	sao.edge_filter[5]	10	AVX2_FAST	vvc_sao	vvc_sao_edge_80_10	18.99756702
 libavcodec	VVCDSPContext	sao.edge_filter[3]	10	AVX2_FAST	vvc_sao	vvc_sao_edge_48_10	18.82903119
 libavcodec	VVCDSPContext	sao.edge_filter[5]	12	AVX2_FAST	vvc_sao	vvc_sao_edge_80_12	18.76961493
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][6]		SSSE3	qpeldsp	put_qpel_pixels_tab[0][6]	18.50839284
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][4]		SSSE3	vc1dsp	vc1dsp.avg_vc1_mspel_pixels_tab_mc01_8	18.39332056
 libavcodec	VVCDSPContext	sao.edge_filter[2]	10	AVX2_FAST	vvc_sao	vvc_sao_edge_32_10	17.93573382
 libavcodec	VP9DSPContext	intra_pred[0][6]	12	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_hor_down_4x4_12bpp	17.90635779
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][1]		SSSE3	vc1dsp	vc1dsp.avg_vc1_mspel_pixels_tab_mc10_16	17.84449994
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][4]		SSE2	qpeldsp	put_qpel_pixels_tab[0][4]	17.68687311
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][3]		SSSE3	vc1dsp	vc1dsp.avg_vc1_mspel_pixels_tab_mc30_8	17.6054276
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][8]		SSSE3	vc1dsp	vc1dsp.put_vc1_mspel_pixels_tab_mc02_16	17.33047886
 libavcodec	VVCDSPContext	sao.edge_filter[1]	12	AVX2_FAST	vvc_sao	vvc_sao_edge_16_12	17.1511895
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][7]		SSSE3	qpeldsp	put_qpel_pixels_tab[0][7]	16.93488988
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][2]		SSSE3	vc1dsp	vc1dsp.avg_vc1_mspel_pixels_tab_mc20_16	16.68486477
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][1]		SSSE3	qpeldsp	put_qpel_pixels_tab[1][1]	16.53199211
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][9]		SSSE3	qpeldsp	put_qpel_pixels_tab[0][9]	16.19228663
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][15]		SSSE3	qpeldsp	put_qpel_pixels_tab[0][15]	16.10211066
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][8]		SSSE3	vc1dsp	vc1dsp.avg_vc1_mspel_pixels_tab_mc02_8	16.01817141
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][11]		SSSE3	qpeldsp	put_qpel_pixels_tab[0][11]	15.97374185
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][12]		SSE2	qpeldsp	put_qpel_pixels_tab[0][12]	15.8108597
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][10]		SSSE3	qpeldsp	put_qpel_pixels_tab[0][10]	15.64753913
 libavcodec	VP9DSPContext	intra_pred[1][9]	10	SSE2	vp9dsp	vp9_tm_8x8_10bpp	15.56335875
 libavcodec	VP9DSPContext	intra_pred[1][7]	10	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_vert_left_8x8_10bpp	15.50169201
 libavcodec	VVCDSPContext	sao.edge_filter[1]	10	AVX2_FAST	vvc_sao	vvc_sao_edge_16_10	15.42155026
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][13]		SSSE3	qpeldsp	put_qpel_pixels_tab[0][13]	15.40087607
 libavcodec	VP9DSPContext	intra_pred[1][8]	10	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_hor_up_8x8_10bpp	15.23255898
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][2]		SSSE3	vc1dsp	vc1dsp.put_vc1_mspel_pixels_tab_mc20_16	15.18203241
 libavcodec	VP9DSPContext	intra_pred[0][3]	12	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_diag_downleft_4x4_12bpp	15.09531502
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[0][14]		SSSE3	qpeldsp	put_qpel_pixels_tab[0][14]	14.93105354
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][1]		SSSE3	vc1dsp	vc1dsp.put_vc1_mspel_pixels_tab_mc10_8	14.89535031
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][3]		SSSE3	vc1dsp	vc1dsp.put_vc1_mspel_pixels_tab_mc30_8	14.76512701
 libavcodec	Mpeg4VideoDSPContext	gmc		SSSE3	mpeg4videodsp	gmc	14.35466706
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][2]		SSSE3	qpeldsp	put_qpel_pixels_tab[1][2]	14.2531474
 libavcodec	VP9DSPContext	intra_pred[0][3]	10	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_diag_downleft_4x4_10bpp	14.15931232
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][1]		SSSE3	vc1dsp	vc1dsp.avg_vc1_mspel_pixels_tab_mc10_8	14.10354935
 libavfilter	ThresholdContext	threshold	8	AVX2_FAST,SSE4	vf_threshold	threshold8	13.60808499
 libswscale	SwsInternal	yuv2anyX		AVX2_FAST,SSE2,SSE4	sw_gbrp	yuv2gbrp16le_full_X_4_128	13.44015586
 libavcodec	VP9DSPContext	intra_pred[2][9]	10	SSE2	vp9dsp	vp9_tm_16x16_10bpp	13.40759581
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][2]		SSSE3	vc1dsp	vc1dsp.avg_vc1_mspel_pixels_tab_mc20_8	13.06199797
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][4]		SSSE3	vc1dsp	vc1dsp.put_vc1_mspel_pixels_tab_mc01_8	13.00148955
 libavcodec	VP9DSPContext	intra_pred[3][3]	10	AVX2_FAST,AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_diag_downleft_32x32_10bpp	12.94092217
 libavcodec	HEVCDSPContext	sao_edge_filter[2]	10	AVX2_FAST,SSE2	hevc_sao	hevc_sao_edge_32_10	12.81821655
 libavcodec	VP3DSPContext	idct_dc_add		SSE2	vp3dsp	idct_dc_add	12.73935702
 libavcodec	LLVidEncDSPContext	sub_left_predict		AVX	llvidencdsp	sub_left_predict	12.69181591
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][2]		SSSE3	vc1dsp	vc1dsp.put_vc1_mspel_pixels_tab_mc20_8	12.59923002
 libavcodec	VP9DSPContext	intra_pred[3][3]	12	AVX2_FAST,AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_diag_downleft_32x32_12bpp	12.44066592
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][12]		SSSE3	vc1dsp	vc1dsp.put_vc1_mspel_pixels_tab_mc03_8	12.43603658
 libavcodec	HEVCDSPContext	sao_edge_filter[1]	10	AVX2_FAST,SSE2	hevc_sao	hevc_sao_edge_16_10	11.93724801
 libavcodec	VP9DSPContext	intra_pred[0][4]	12	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_diag_downright_4x4_12bpp	11.79544277
 libavcodec	HEVCDSPContext	sao_edge_filter[4]	12	AVX2_FAST,SSE2	hevc_sao	hevc_sao_edge_64_12	11.77962037
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][3]		SSSE3	qpeldsp	put_qpel_pixels_tab[1][3]	11.65589677
 libavcodec	HEVCDSPContext	sao_edge_filter[3]	12	AVX2_FAST,SSE2	hevc_sao	hevc_sao_edge_48_12	11.50471924
 libavcodec	VP9DSPContext	intra_pred[2][7]	8	AVX,SSE2,SSSE3	vp9dsp	vp9_vert_left_16x16_8bpp	11.48670691
 libavcodec	HEVCDSPContext	sao_edge_filter[4]	10	AVX2_FAST,SSE2	hevc_sao	hevc_sao_edge_64_10	11.38048862
 libavcodec	HEVCDSPContext	sao_edge_filter[3]	10	AVX2_FAST,SSE2	hevc_sao	hevc_sao_edge_48_10	11.22266235
 libavcodec	HEVCDSPContext	sao_edge_filter[2]	12	AVX2_FAST,SSE2	hevc_sao	hevc_sao_edge_32_12	11.187106
 libavcodec	VP9DSPContext	intra_pred[1][5]	8	AVX,SSE2,SSSE3	vp9dsp	vp9_vert_right_8x8_8bpp	11.0540415
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][2]		SSSE3	qpeldsp	avg_qpel_pixels_tab[0][2]	11.02332211
 libavcodec	VP9DSPContext	intra_pred[3][7]	12	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_vert_left_32x32_12bpp	10.97723213
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][4]		SSE2	qpeldsp	put_qpel_pixels_tab[1][4]	10.93304441
 libavcodec	VP9DSPContext	intra_pred[1][7]	12	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_vert_left_8x8_12bpp	10.82581863
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][8]		SSSE3	vc1dsp	vc1dsp.put_vc1_mspel_pixels_tab_mc02_8	10.79799469
 libavcodec	HEVCDSPContext	sao_edge_filter[1]	12	AVX2_FAST,SSE2	hevc_sao	hevc_sao_edge_16_12	10.77916985
 libavcodec	VP9DSPContext	intra_pred[3][7]	10	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_vert_left_32x32_10bpp	10.69256323
 libavcodec	VP9DSPContext	intra_pred[1][7]	8	AVX,SSE2,SSSE3	vp9dsp	vp9_vert_left_8x8_8bpp	10.66415156
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][2]		SSSE3	qpeldsp	avg_qpel_pixels_tab[1][2]	10.64600641
 libavcodec	VP9DSPContext	intra_pred[1][8]	12	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_hor_up_8x8_12bpp	10.64154488
 libavcodec	VP9DSPContext	intra_pred[0][4]	10	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_diag_downright_4x4_10bpp	10.62386174
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][11]		SSSE3	qpeldsp	avg_qpel_pixels_tab[0][11]	10.58639664
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][9]		SSSE3	qpeldsp	avg_qpel_pixels_tab[0][9]	10.47629795
 libavcodec	VP9DSPContext	intra_pred[0][6]	10	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_hor_down_4x4_10bpp	10.44677747
 libavcodec	VP9DSPContext	intra_pred[1][0]	10	SSE	vp9dsp	vp9_vert_8x8_10bpp	10.3295214
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][3]		SSSE3	qpeldsp	avg_qpel_pixels_tab[0][3]	10.26176943
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][7]		SSSE3	qpeldsp	put_qpel_pixels_tab[1][7]	10.20114642
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][10]		SSSE3	qpeldsp	avg_qpel_pixels_tab[0][10]	10.01908436
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][7]		SSSE3	qpeldsp	avg_qpel_pixels_tab[0][7]	10.00034396
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][6]		SSSE3	qpeldsp	avg_qpel_pixels_tab[0][6]	9.982762062
 libavcodec	VP9DSPContext	intra_pred[0][8]	12	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_hor_up_4x4_12bpp	9.939886271
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][1]		SSSE3	qpeldsp	avg_qpel_pixels_tab[0][1]	9.932194002
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][5]		SSSE3	qpeldsp	avg_qpel_pixels_tab[0][5]	9.930754607
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][13]		SSSE3	qpeldsp	avg_qpel_pixels_tab[0][13]	9.892104564
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][5]		SSSE3	qpeldsp	put_qpel_pixels_tab[1][5]	9.886068672
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][6]		SSSE3	qpeldsp	put_qpel_pixels_tab[1][6]	9.875498008
 libavcodec	SBCDSPContext	sbc_calc_scalefactors		SSE4	sbcdsp	calc_scalefactors_1ch_4subbands	9.870570213
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][8]		SSE2	qpeldsp	avg_qpel_pixels_tab[0][8]	9.818937069
 libavcodec	SBCDSPContext	sbc_analyze_4		SSE2	sbcdsp	sbc_analyze_4	9.792960131
 libavcodec	VP6DSPContext	vp6_filter_diag4		SSE2	vp6dsp	filter_diag4	9.639628374
 libavcodec	SBCDSPContext	sbc_analyze_8		SSE2	sbcdsp	sbc_analyze_8	9.599967465
@@ -66,54 +122,101 @@ libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][0]		SSE2	qpeldsp	avg_qpel_pixel
 libavcodec	VP9DSPContext	intra_pred[2][8]	8	AVX,SSE2,SSSE3	vp9dsp	vp9_hor_up_16x16_8bpp	9.527728937
 libswscale	SwsInternal	readAlpPlanar		AVX2_FAST,SSE2,SSE4	sw_gbrp	planar_gbrapf32be_to_a_128	9.4974487
 libavcodec	H264ChromaContext	put_h264_chroma_pixels_tab[0]	9..10	AVX,SSE2	h264chroma	put_h264_chroma_mc8_9	9.486972276
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][8]		SSE2	qpeldsp	put_qpel_pixels_tab[1][8]	9.480218864
 libavcodec	MPVUnquantDSPContext	dct_unquantize_mpeg1_inter		SSSE3	mpegvideo_unquantize	dct_unquantize_mpeg1_inter	9.410942805
 libavfilter	BWDIFDSPContext	filter_line	9..12	AVX2_FAST,AVX512ICL,SSE2,SSSE3	vf_bwdif	bwdif10	9.408510386
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][8]		SSE2	qpeldsp	put_no_rnd_qpel_pixels_tab[0][8]	9.386490757
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][15]		SSSE3	qpeldsp	avg_qpel_pixels_tab[0][15]	9.361095785
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][3]		SSSE3	qpeldsp	avg_qpel_pixels_tab[1][3]	9.269027766
 libavfilter	FilterParams	blend	16	AVX2_FAST,SSE2,SSE4	vf_blend	and_16	9.208514577
 libavcodec	VP9DSPContext	intra_pred[2][9]	12	SSE2	vp9dsp	vp9_tm_16x16_12bpp	9.206855654
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[0][0]		SSE2	vc1dsp	vc1dsp.avg_vc1_mspel_pixels_tab_mc00_16	9.158323506
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][9]		SSSE3	qpeldsp	put_qpel_pixels_tab[1][9]	9.145757901
 libavcodec	VP9DSPContext	intra_pred[3][6]	8	AVX,AVX2_FAST,SSE2,SSSE3	vp9dsp	vp9_hor_down_32x32_8bpp	9.079378973
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][1]		SSSE3	qpeldsp	avg_qpel_pixels_tab[1][1]	9.056433637
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][11]		SSSE3	qpeldsp	avg_qpel_pixels_tab[1][11]	9.031498288
 libavcodec	H264PredContext	pred8x8l[0]	10	AVX,SSE2	h264pred	pred8x8l_vertical_10	8.997979753
 libavcodec	VVCDSPContext	inter.put_uni[1][2][1][0]	8	SSE4	vvc_mc	put_uni_v_chroma_8_8x8	8.9886353
 libavcodec	VP9DSPContext	intra_pred[1][6]	8	AVX,SSE2,SSSE3	vp9dsp	vp9_hor_down_8x8_8bpp	8.985509957
 libavcodec	VP9DSPContext	intra_pred[1][5]	10	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_vert_right_8x8_10bpp	8.984142396
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][4]		SSE2	qpeldsp	avg_qpel_pixels_tab[0][4]	8.965385698
 libavcodec	VVCDSPContext	inter.put_uni[1][3][1][0]	8	SSE4	vvc_mc	put_uni_v_chroma_8_16x16	8.942435966
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][14]		SSSE3	qpeldsp	avg_qpel_pixels_tab[0][14]	8.842130312
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][11]		SSSE3	qpeldsp	put_qpel_pixels_tab[1][11]	8.828283194
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[0][12]		SSE2	qpeldsp	avg_qpel_pixels_tab[0][12]	8.810133864
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][15]		SSSE3	qpeldsp	put_qpel_pixels_tab[1][15]	8.80672225
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][13]		SSSE3	qpeldsp	put_qpel_pixels_tab[1][13]	8.798971821
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][8]		SSE2	qpeldsp	avg_qpel_pixels_tab[1][8]	8.711390224
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][10]		SSSE3	qpeldsp	put_qpel_pixels_tab[1][10]	8.706427718
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][13]		SSSE3	qpeldsp	avg_qpel_pixels_tab[1][13]	8.686038504
 libavcodec	FLACDSPContext	decorrelate[0]	fmt=S32	AVX,SSSE3	flacdsp	flac_decorrelate_indep2_32	8.66949127
 libavcodec	VP9DSPContext	intra_pred[1][4]	10	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_diag_downright_8x8_10bpp	8.656099204
 libavcodec	VP9DSPContext	intra_pred[0][11]	8	SSSE3	vp9dsp	vp9_dc_top_4x4_8bpp	8.629235997
 libavcodec	HEVCDSPContext	sao_edge_filter[0]	12	AVX2_FAST,SSE2	hevc_sao	hevc_sao_edge_8_12	8.582239852
 libavcodec	VVCDSPContext	inter.put_uni[0][2][1][1]	8	SSE4	vvc_mc	put_uni_hv_luma_8_8x8	8.579653276
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][15]		SSSE3	qpeldsp	avg_qpel_pixels_tab[1][15]	8.551137414
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][2]		SSSE3	qpeldsp	put_no_rnd_qpel_pixels_tab[1][2]	8.550365805
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][5]		SSSE3	qpeldsp	avg_qpel_pixels_tab[1][5]	8.546271511
 libavcodec	VP9DSPContext	intra_pred[0][8]	10	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_hor_up_4x4_10bpp	8.51948171
 libavcodec	H264ChromaContext	avg_h264_chroma_pixels_tab[0]	9..10	AVX,SSE2	h264chroma	avg_h264_chroma_mc8_9	8.512942667
 libavcodec	VP9DSPContext	intra_pred[3][4]	8	AVX,AVX2_FAST,SSE2,SSSE3	vp9dsp	vp9_diag_downright_32x32_8bpp	8.489583134
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][10]		SSSE3	qpeldsp	put_no_rnd_qpel_pixels_tab[0][10]	8.462239586
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][14]		SSSE3	qpeldsp	put_qpel_pixels_tab[1][14]	8.447810281
 libavcodec	H264PredContext	pred8x8l[8]	10	AVX,SSE2,SSSE3	h264pred	pred8x8l_horizontal_up_10	8.427870424
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][10]		SSSE3	qpeldsp	avg_qpel_pixels_tab[1][10]	8.394375168
 libavcodec	VP9DSPContext	intra_pred[2][6]	8	AVX,SSE2,SSSE3	vp9dsp	vp9_hor_down_16x16_8bpp	8.385386717
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][9]		SSSE3	qpeldsp	avg_qpel_pixels_tab[1][9]	8.346583366
 libavcodec	CAVSDSPContext	avg_cavs_qpel_pixels_tab[0][0]		SSE2	cavsdsp	avg_cavs_qpel_pixels_tab[0][0]	8.300585749
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][3]		SSSE3	qpeldsp	put_no_rnd_qpel_pixels_tab[0][3]	8.229971702
 libavcodec	VP9DSPContext	intra_pred[1][8]	8	AVX,SSE2,SSSE3	vp9dsp	vp9_hor_up_8x8_8bpp	8.209117316
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][4]		SSE2	qpeldsp	put_no_rnd_qpel_pixels_tab[0][4]	8.200700453
 libavcodec	VP9DSPContext	intra_pred[1][4]	8	AVX,SSE2,SSSE3	vp9dsp	vp9_diag_downright_8x8_8bpp	8.194231651
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][6]		SSSE3	qpeldsp	put_no_rnd_qpel_pixels_tab[0][6]	8.171109285
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][7]		SSSE3	qpeldsp	put_no_rnd_qpel_pixels_tab[0][7]	8.1643156
 libavcodec	LLVidDSPContext	add_gradient_pred		AVX2_FAST,SSSE3	llviddsp	add_gradient_pred	8.164138361
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][2]		SSSE3	qpeldsp	put_no_rnd_qpel_pixels_tab[0][2]	8.135714865
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][14]		SSSE3	qpeldsp	avg_qpel_pixels_tab[1][14]	8.111380688
 libavcodec	FLACDSPContext	decorrelate[0]	fmt=S16	AVX,SSSE3	flacdsp	flac_decorrelate_indep2_16	8.068135992
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][9]		SSSE3	qpeldsp	put_no_rnd_qpel_pixels_tab[0][9]	8.009765629
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][5]		SSSE3	qpeldsp	put_no_rnd_qpel_pixels_tab[0][5]	7.999429954
 libavcodec	HEVCDSPContext	sao_edge_filter[0]	10	AVX2_FAST,SSE2	hevc_sao	hevc_sao_edge_8_10	7.971456425
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][8]		SSE2	qpeldsp	put_no_rnd_qpel_pixels_tab[1][8]	7.964525916
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][7]		SSSE3	qpeldsp	avg_qpel_pixels_tab[1][7]	7.943321232
 libavcodec	VP9DSPContext	intra_pred[0][10]	8	SSSE3	vp9dsp	vp9_dc_left_4x4_8bpp	7.892700864
 libavcodec	VP9DSPContext	intra_pred[1][3]	10	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_diag_downleft_8x8_10bpp	7.832109473
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][6]		SSSE3	qpeldsp	avg_qpel_pixels_tab[1][6]	7.812216184
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][13]		SSSE3	qpeldsp	put_no_rnd_qpel_pixels_tab[0][13]	7.768774201
 libavcodec	VP9DSPContext	intra_pred[1][3]	8	AVX,SSE2,SSSE3	vp9dsp	vp9_diag_downleft_8x8_8bpp	7.767684404
 libavcodec	HEVCDSPContext	put_hevc_epel[2][0][0]	10	SSE4	hevc_pel	put_hevc_pel_pixels6_10	7.760567803
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][11]		SSSE3	qpeldsp	put_no_rnd_qpel_pixels_tab[0][11]	7.737803381
 libswscale	SwsInternal	readLumPlanar		AVX2_FAST,SSE2,SSE4	sw_gbrp	planar_gbrpf32le_to_y_24	7.725966998
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][10]		SSSE3	qpeldsp	put_no_rnd_qpel_pixels_tab[1][10]	7.677166018
 libavcodec	VP9DSPContext	intra_pred[2][5]	8	AVX,SSE2,SSSE3	vp9dsp	vp9_vert_right_16x16_8bpp	7.668680384
 libavcodec	VP9DSPContext	intra_pred[1][4]	12	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_diag_downright_8x8_12bpp	7.661617267
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][14]		SSSE3	qpeldsp	put_no_rnd_qpel_pixels_tab[0][14]	7.620610838
 libavcodec	VP9DSPContext	intra_pred[2][8]	10	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_hor_up_16x16_10bpp	7.602349639
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][12]		SSE2	qpeldsp	put_no_rnd_qpel_pixels_tab[0][12]	7.581190448
 libavcodec	VVCDSPContext	inter.put_uni[1][3][0][1]	8	SSE4	vvc_mc	put_uni_h_chroma_8_16x16	7.486266078
 libavcodec	CAVSDSPContext	put_cavs_qpel_pixels_tab[1][4]		SSE2	cavsdsp	put_cavs_qpel_pixels_tab[1][4]	7.477363416
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][15]		SSSE3	qpeldsp	put_no_rnd_qpel_pixels_tab[0][15]	7.410356015
 libavcodec	VP9DSPContext	intra_pred[2][4]	8	AVX,SSE2,SSSE3	vp9dsp	vp9_diag_downright_16x16_8bpp	7.397805597
 libavcodec	AC3DSPContext	compute_mantissa_size		SSE2	ac3dsp	compute_mantissa_size	7.345134455
 libavcodec	VP9DSPContext	intra_pred[1][5]	12	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_vert_right_8x8_12bpp	7.314760637
 libavcodec	VP9DSPContext	intra_pred[1][1]	10	SSE2	vp9dsp	vp9_hor_8x8_10bpp	7.307507587
 libavcodec	VVCDSPContext	sao.edge_filter[0]	12	AVX2_FAST	vvc_sao	vvc_sao_edge_8_12	7.29185298
 libavcodec	VVCDSPContext	inter.put_uni[1][2][1][1]	8	SSE4	vvc_mc	put_uni_hv_chroma_8_8x8	7.282572942
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][9]		SSSE3	qpeldsp	put_no_rnd_qpel_pixels_tab[1][9]	7.271348445
+libavcodec	QpelDSPContext	put_qpel_pixels_tab[1][12]		SSE2	qpeldsp	put_qpel_pixels_tab[1][12]	7.230896021
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][12]		SSE2	qpeldsp	avg_qpel_pixels_tab[1][12]	7.203558168
 libavcodec	VP9DSPContext	intra_pred[1][1]	8	AVX,SSE2,SSSE3	vp9dsp	vp9_hor_8x8_8bpp	7.169924812
 libavcodec	VP9DSPContext	intra_pred[3][8]	12	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_hor_up_32x32_12bpp	7.167396951
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][6]		SSSE3	qpeldsp	put_no_rnd_qpel_pixels_tab[1][6]	7.166338771
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[0][1]		SSSE3	qpeldsp	put_no_rnd_qpel_pixels_tab[0][1]	7.159347728
 libavcodec	VP9DSPContext	intra_pred[0][5]	12	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_vert_right_4x4_12bpp	7.153720003
 libswscale	SwsInternal	readChrPlanar		AVX2_FAST,SSE2,SSE4	sw_gbrp	planar_gbrapf32le_to_uv_24	7.149837384
 libavcodec	CAVSDSPContext	put_cavs_qpel_pixels_tab[0][4]		SSE2	cavsdsp	put_cavs_qpel_pixels_tab[0][4]	7.10974301
 libavcodec	CAVSDSPContext	put_cavs_qpel_pixels_tab[1][12]		SSE2	cavsdsp	put_cavs_qpel_pixels_tab[1][12]	7.091973476
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][3]		SSSE3	qpeldsp	put_no_rnd_qpel_pixels_tab[1][3]	7.090471781
 libavutil	AVFloatDSPContext	scalarproduct_double		AVX_FAST,SSE2	float_dsp	scalarproduct_double	7.090311263
 libavcodec	VVCDSPContext	inter.put[1][2][1][0]	8	SSE4	vvc_mc	put_chroma_v_8_8x8	7.075972727
 libavcodec	H264QpelContext	put_h264_qpel_pixels_tab[1][11]	10	SSE2	h264qpel	put_h264_qpel_8_mc32_10	7.031841348
@@ -121,21 +224,28 @@ libavcodec	CAVSDSPContext	avg_cavs_qpel_pixels_tab[0][4]		SSE2	cavsdsp	avg_cavs_
 libavcodec	VP9DSPContext	intra_pred[2][7]	10	AVX2_FAST,AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_vert_left_16x16_10bpp	6.985728862
 libavcodec	VP9DSPContext	intra_pred[0][5]	10	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_vert_right_4x4_10bpp	6.953433115
 libavcodec	ExrDSPContext	predictor		AVX,AVX2_FAST,SSSE3	exrdsp	predictor	6.92107705
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][1]		SSSE3	qpeldsp	put_no_rnd_qpel_pixels_tab[1][1]	6.915291161
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][11]		SSSE3	qpeldsp	put_no_rnd_qpel_pixels_tab[1][11]	6.902346328
 libavcodec	VP9DSPContext	intra_pred[3][8]	8	AVX,AVX2_FAST,SSE2,SSSE3	vp9dsp	vp9_hor_up_32x32_8bpp	6.90142863
 libavcodec	CAVSDSPContext	put_cavs_qpel_pixels_tab[1][8]		SSE2	cavsdsp	put_cavs_qpel_pixels_tab[1][8]	6.897208914
 libavcodec	H264PredContext	pred4x4[7]	8	SSE2	h264pred	pred4x4_vertical_left_8	6.895408778
 libavcodec	VVCDSPContext	inter.put_uni[1][2][0][1]	8	SSE4	vvc_mc	put_uni_h_chroma_8_8x8	6.893633262
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][12]		SSSE3	vc1dsp	vc1dsp.put_vc1_mspel_pixels_tab_mc03_16	6.859640917
 libavcodec	VVCDSPContext	inter.put[1][0][1][0]	8	SSE4	vvc_mc	put_chroma_v_8_2x2	6.83964853
 libavfilter	ThresholdContext	threshold	16	AVX2_FAST,SSE4	vf_threshold	threshold16	6.833846213
 libavcodec	VP9DSPContext	intra_pred[3][8]	10	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_hor_up_32x32_10bpp	6.833384042
 libavcodec	CAVSDSPContext	put_cavs_qpel_pixels_tab[0][12]		SSE2	cavsdsp	put_cavs_qpel_pixels_tab[0][12]	6.824280529
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][7]		SSSE3	qpeldsp	put_no_rnd_qpel_pixels_tab[1][7]	6.80784305
 libavcodec	CAVSDSPContext	avg_cavs_qpel_pixels_tab[0][8]		SSE2	cavsdsp	avg_cavs_qpel_pixels_tab[0][8]	6.789370736
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][5]		SSSE3	qpeldsp	put_no_rnd_qpel_pixels_tab[1][5]	6.770009378
 libavcodec	HEVCDSPContext	put_hevc_epel[2][0][0]	12	SSE4	hevc_pel	put_hevc_pel_pixels6_12	6.745107078
 libavcodec	H264PredContext	pred8x8l[3]	10	AVX,SSE2,SSSE3	h264pred	pred8x8l_down_left_10	6.720534529
 libavcodec	HEVCDSPContext	put_hevc_epel[2][1][0]	12	SSE4	hevc_pel	put_hevc_epel_v6_12	6.708069056
 libavcodec	VVCDSPContext	inter.put_uni[0][1][1][1]	8	SSE4	vvc_mc	put_uni_hv_luma_8_4x4	6.646968445
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][14]		SSSE3	qpeldsp	put_no_rnd_qpel_pixels_tab[1][14]	6.627181007
 libavcodec	HEVCDSPContext	transform_4x4_luma	10	AVX,SSE2	hevc_idct	hevc_transform_luma_4x4_10	6.618391202
 libavcodec	CAVSDSPContext	avg_cavs_qpel_pixels_tab[0][12]		SSE2	cavsdsp	avg_cavs_qpel_pixels_tab[0][12]	6.607777534
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][4]		SSSE3	vc1dsp	vc1dsp.put_vc1_mspel_pixels_tab_mc01_16	6.598514826
 libavcodec	H264QpelContext	put_h264_qpel_pixels_tab[1][9]	10	SSE2	h264qpel	put_h264_qpel_8_mc12_10	6.596541482
 libavcodec	CAVSDSPContext	avg_cavs_qpel_pixels_tab[1][8]		SSE2	cavsdsp	avg_cavs_qpel_pixels_tab[1][8]	6.590320472
 libavcodec	VP9DSPContext	intra_pred[1][2]	8	SSSE3	vp9dsp	vp9_dc_8x8_8bpp	6.554700852
@@ -150,6 +260,7 @@ libavcodec	VVCDSPContext	sao.edge_filter[0]	10	AVX2_FAST	vvc_sao	vvc_sao_edge_8_
 libavcodec	H264PredContext	pred8x8l[0]	8	SSE2	h264pred	pred8x8l_vertical_8	6.357173361
 libavcodec	CAVSDSPContext	put_cavs_qpel_pixels_tab[0][8]		SSE2	cavsdsp	put_cavs_qpel_pixels_tab[0][8]	6.356014466
 libavcodec	CAVSDSPContext	avg_cavs_qpel_pixels_tab[1][12]		SSE2	cavsdsp	avg_cavs_qpel_pixels_tab[1][12]	6.347520526
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][13]		SSSE3	qpeldsp	put_no_rnd_qpel_pixels_tab[1][13]	6.338036145
 libavcodec	VP9DSPContext	intra_pred[2][8]	12	AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_hor_up_16x16_12bpp	6.333305435
 libavcodec	VVCDSPContext	inter.put_uni[1][1][1][0]	8	SSE4	vvc_mc	put_uni_v_chroma_8_4x4	6.320196125
 libavcodec	HEVCDSPContext	put_hevc_qpel_bi[1][1][0]	12	SSE4	hevc_pel	put_hevc_qpel_bi_v4_12	6.309813833
@@ -161,6 +272,8 @@ libavcodec	VP9DSPContext	intra_pred[3][9]	10	SSE2	vp9dsp	vp9_tm_32x32_10bpp	6.21
 libavcodec	VP9DSPContext	intra_pred[0][9]	10	MMXEXT	vp9dsp	vp9_tm_4x4_10bpp	6.20578027
 libavcodec	VP9DSPContext	intra_pred[1][9]	12	SSE2	vp9dsp	vp9_tm_8x8_12bpp	6.174971832
 libavcodec	VP9DSPContext	intra_pred[1][0]	12	SSE	vp9dsp	vp9_vert_8x8_12bpp	6.170528046
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][15]		SSSE3	qpeldsp	put_no_rnd_qpel_pixels_tab[1][15]	6.154866894
+libavcodec	QpelDSPContext	avg_qpel_pixels_tab[1][4]		SSE2	qpeldsp	avg_qpel_pixels_tab[1][4]	6.120006364
 libavcodec	HEVCDSPContext	put_hevc_epel[3][1][0]	12	SSE4	hevc_pel	put_hevc_epel_v8_12	6.108372515
 libavcodec	HEVCDSPContext	put_hevc_epel_bi[2][1][1]	10	SSE4	hevc_pel	put_hevc_epel_bi_hv6_10	6.080604337
 libavcodec	H264QpelContext	avg_h264_qpel_pixels_tab[1][9]	10	SSE2	h264qpel	avg_h264_qpel_8_mc12_10	5.960121725
@@ -172,6 +285,7 @@ libavcodec	VP9DSPContext	intra_pred[3][0]	8	AVX2_FAST,SSE	vp9dsp	vp9_vert_32x32_
 libavcodec	VP9DSPContext	intra_pred[2][3]	8	AVX,SSE2,SSSE3	vp9dsp	vp9_diag_downleft_16x16_8bpp	5.766912977
 libavcodec	HEVCDSPContext	put_hevc_qpel_bi[3][1][0]	12	SSE4	hevc_pel	put_hevc_qpel_bi_v8_12	5.766182612
 libavcodec	MpegvideoEncDSPContext	denoise_dct		SSE2	mpegvideoencdsp	denoise_dct	5.749820841
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][12]		SSE2	qpeldsp	put_no_rnd_qpel_pixels_tab[1][12]	5.704528392
 libavcodec	VVCDSPContext	inter.put[1][1][1][1]	10	SSE4	vvc_mc	put_chroma_hv_10_4x4	5.667939234
 libavcodec	H264QpelContext	avg_h264_qpel_pixels_tab[0][11]	10	SSE2	h264qpel	avg_h264_qpel_16_mc32_10	5.640135867
 libavcodec	VVCDSPContext	inter.put[1][0][1][1]	8	SSE4	vvc_mc	put_chroma_hv_8_2x2	5.634816267
@@ -186,7 +300,9 @@ libavfilter	BlackDetectContext	func	8	AVX2_FAST	vf_blackdetect	blackdetect8	5.55
 libavcodec	VP9DSPContext	intra_pred[2][7]	12	AVX2_FAST,AVX_FAST,SSE2,SSSE3	vp9dsp	vp9_vert_left_16x16_12bpp	5.549067743
 libavcodec	HEVCDSPContext	put_hevc_qpel_bi_w[3][1][1]	8	SSE4	hevc_pel	put_hevc_qpel_bi_w_hv8_8	5.537347656
 libavcodec	LLVidDSPContext	add_left_pred		AVX2_FAST,SSSE3	llviddsp	add_left_pred_zero	5.537281734
+libavcodec	QpelDSPContext	put_no_rnd_qpel_pixels_tab[1][4]		SSE2	qpeldsp	put_no_rnd_qpel_pixels_tab[1][4]	5.513835755
 libavcodec	H264PredContext	pred4x4[6]	10	AVX,SSE2,SSSE3	h264pred	pred4x4_horizontal_down_10	5.506844491
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[0][0]		SSE2	vc1dsp	vc1dsp.put_vc1_mspel_pixels_tab_mc00_16	5.491114945
 libavcodec	HEVCDSPContext	put_hevc_epel[1][1][1]	12	SSE4	hevc_pel	put_hevc_epel_hv4_12	5.487183503
 libavcodec	VVCDSPContext	inter.put[1][3][1][0]	8	SSE4	vvc_mc	put_chroma_v_8_16x16	5.422949222
 libavcodec	VVCDSPContext	inter.put_uni[1][1][1][1]	8	SSE4	vvc_mc	put_uni_hv_chroma_8_4x4	5.40126434
@@ -300,6 +416,7 @@ libavcodec	VP9DSPContext	intra_pred[3][1]	8	AVX,AVX2_FAST,SSE2,SSSE3	vp9dsp	vp9_
 libavcodec	VP9DSPContext	intra_pred[3][2]	8	AVX2_FAST,SSE2,SSSE3	vp9dsp	vp9_dc_32x32_8bpp	4.16251934
 libavcodec	HEVCDSPContext	put_hevc_epel[1][0][1]	12	SSE4	hevc_pel	put_hevc_epel_h4_12	4.154580204
 libavcodec	VP9DSPContext	intra_pred[0][10]	10	MMXEXT	vp9dsp	vp9_dc_left_4x4_10bpp	4.154192734
+libavcodec	VC1DSPContext	avg_vc1_mspel_pixels_tab[1][0]		SSE2	vc1dsp	vc1dsp.avg_vc1_mspel_pixels_tab_mc00_8	4.151296988
 libavcodec	HEVCDSPContext	put_hevc_epel_bi_w[3][1][1]	12	SSE4	hevc_pel	put_hevc_epel_bi_w_hv8_12	4.148280251
 libavcodec	HEVCDSPContext	put_hevc_qpel_uni[1][1][1]	10	SSE4	hevc_pel	put_hevc_qpel_uni_hv4_10	4.134803191
 libavcodec	HEVCDSPContext	put_hevc_qpel_uni_w[1][1][1]	10	SSE4	hevc_pel	put_hevc_qpel_uni_w_hv4_10	4.123805845
@@ -307,6 +424,7 @@ libavcodec	VP9DSPContext	intra_pred[0][11]	10	MMXEXT	vp9dsp	vp9_dc_top_4x4_10bpp
 libavcodec	HEVCDSPContext	put_hevc_qpel[1][1][1]	10	SSE4	hevc_pel	put_hevc_qpel_hv4_10	4.101308394
 libavcodec	HEVCDSPContext	put_hevc_epel_uni[2][1][0]	10	SSE4	hevc_pel	put_hevc_epel_uni_v6_10	4.101249414
 libavcodec	HEVCDSPContext	put_hevc_epel_bi_w[1][1][0]	12	SSE4	hevc_pel	put_hevc_epel_bi_w_v4_12	4.09861541
+libavcodec	VC1DSPContext	put_vc1_mspel_pixels_tab[1][0]		SSE2	vc1dsp	vc1dsp.put_vc1_mspel_pixels_tab_mc00_8	4.098395802
 libavcodec	HEVCDSPContext	put_hevc_epel_bi[2][1][0]	10	SSE4	hevc_pel	put_hevc_epel_bi_v6_10	4.098058169
 libavcodec	HEVCDSPContext	put_hevc_epel[4][1][1]	10	SSE4	hevc_pel	put_hevc_epel_hv12_10	4.095532022
 libavcodec	VP3DSPContext	v_loop_filter_unaligned		SSE2	vp3dsp	v_loop_filter_unaligned	4.092493037
