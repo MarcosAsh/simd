@@ -13,7 +13,9 @@ k="${KUBECTL:-kubectl} -n jobs"
 node=${BENCH_NODE:-raspberrypi}
 mac=${BENCH_MAC:?set BENCH_MAC to the ssh host}
 
-$k delete job simd-bench-$name configmap simd-bench-$name-patch --ignore-not-found >/dev/null
+$k delete job simd-bench-$name --ignore-not-found >/dev/null
+$k delete configmap simd-bench-$name-patch --ignore-not-found >/dev/null
+rm -f "$here/m4-$name.tsv" "$here/m4-$name.log"
 $k create configmap simd-bench-$name-patch --from-file=p.patch="$patch"
 cat > "$here/simd-bench-$name.yaml" <<EOF
 apiVersion: batch/v1
@@ -59,7 +61,8 @@ spec:
               done; done
               cd /b
               for r in 1 2 3; do for d in gcc-base gcc-patched clang-base clang-patched; do for t in $tests; do
-                \$d/tests/checkasm/checkasm --test=\$t --bench 12345 2>&1 | grep -E '_c:' | sed "s/^/RES \$d \$r /"
+                \$d/tests/checkasm/checkasm --test=\$t --bench 12345 > /tmp/o 2>&1 || echo "FAILED \$d \$t"
+                grep -E '_c:' /tmp/o | sed "s/^/RES \$d \$r /"
               done; done; done
       volumes:
         - name: patch
@@ -79,7 +82,8 @@ for v in base patched; do mkdir -p b-\$v-$name && cd b-\$v-$name
   make -j8 checkasm >/dev/null 2>&1; echo built \$v \$?; cd ..
 done
 for r in 1 2 3; do for d in base patched; do for t in $tests; do
-  b-\$d-$name/tests/checkasm/checkasm --test=\$t --bench 12345 2>&1 | grep -E '_c:' | sed "s/^/RES clang-\$d \$r /"
+  b-\$d-$name/tests/checkasm/checkasm --test=\$t --bench 12345 > o.txt 2>&1 || echo "FAILED \$d \$t"
+  grep -E '_c:' o.txt | sed "s/^/RES clang-\$d \$r /"
 done; done; done
 rm -rf patched-$name b-base-$name b-patched-$name
 EOF

@@ -717,5 +717,3 @@ clang	avg_h264_qpel_4_mc13_8	13.6	14.7	0.93
 clang	put_h264_qpel_8_mc00_9	0.7	0.8	0.87
 clang	put_h264_qpel_8_mc00_10	0.7	0.8	0.87
 clang	avg_h264_qpel_8_mc00_8	2.1	3.9	0.54
-clang	put_h264_qpel_4_mc00_9	0.0	0.1	0.00
-clang	put_h264_qpel_4_mc00_10	0.0	0.1	0.00

@@ -10,7 +10,7 @@ rows = []
 for (cc, fn, v), xs in d.items():
     if v == "base" and (cc, fn, "patched") in d:
         b, p = st.median(xs), st.median(d[(cc, fn, "patched")])
-        if p > 0:
+        if p > 0 and b > 0:
             rows.append((cc, fn, b, p, b / p))
 want = sys.argv[2] if len(sys.argv) > 2 else None
 for cc, fn, b, p, r in sorted(rows, key=lambda x: -x[4]):

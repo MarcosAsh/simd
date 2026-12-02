@@ -1776,4 +1776,3 @@ clang	planar_gbrap10le_to_a_8	0.8	1.0	0.80
 clang	planar_gbrap12be_to_a_8	0.8	1.0	0.80
 clang	planar_gbrap16be_to_a_8	0.8	1.0	0.80
 clang	planar_gbrap16be_to_a_144	3.1	4.0	0.78
-clang	vp9_hor_4x4_8bpp	0.0	0.3	0.00

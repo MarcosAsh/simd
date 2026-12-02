@@ -2485,7 +2485,3 @@ clang	vp9_vert_left_4x4_8bpp	1.3	1.8	0.72
 clang	put_chroma_pixels_10_4x4	1.7	2.4	0.71
 clang	vp9_vert_left_4x4_10bpp	1.3	2.2	0.59
 clang	vp9_vert_left_4x4_12bpp	1.3	2.2	0.59
-clang	vp9_dc_128_4x4_10bpp	0.0	0.1	0.00
-clang	vp9_dc_128_4x4_12bpp	0.0	0.1	0.00
-clang	vp9_dc_129_4x4_12bpp	0.0	0.1	0.00
-clang	vp9_hor_4x4_8bpp	0.0	0.3	0.00
