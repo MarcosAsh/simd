@@ -87,6 +87,6 @@ for r in 1 2 3; do for d in base patched; do for t in $tests; do
 done; done; done
 rm -rf patched-$name b-base-$name b-patched-$name
 EOF
-python3 "$here/sweep-ratio.py" "$here/m4-$name.log" > "$here/m4-$name.tsv"
+"$here/sweep-ratio.sh" "$here/m4-$name.log" > "$here/m4-$name.tsv"
 echo "M4 done: $(wc -l < "$here/m4-$name.tsv") rows. Pi Job simd-bench-$name is running; fetch with:"
 echo "  $k logs job/simd-bench-$name > $here/pi5-$name.log"

@@ -19,14 +19,5 @@ In stock B, SLP reports that the list cannot vectorize at the available factors.
 
 At the vectorizer-start hook, adding one alias scope to output stores and the matching `!noalias` to reads packed all four row bodies. VP8 used eight i32 lanes. VP9 used 16 or 32 i16 lanes. Adding EarlyCSE and LICM changed the VP8 horizontal SLP cost from −58 to −37. The probe assumes that a guard succeeded and emits IR only. [Hook results](hook/results.tsv)
 
-The guarded sources dispatch once to an out-of-line destination-restricted clone or the original body. For VP8 H, the source hull starts at `src-2` and ends at the last row's `src+10` inclusive. For V, the hull spans rows −2 through `h+2`, each eight bytes wide. VP9 checks `left[0..N-1]` and `top[-1..N-1]`. The fast branch accepts nonnegative strides up to 65,535 and, in VP8, heights from 1 through 65,535. These caps keep sizes within 64 bits. Endpoint overflow and overlap select the original. The dispatchers contain 28 to 32 instructions and six conditional branches. Overlap, negative stride, zero stride and disjoint calls produced identical buffers in 6,280 comparisons against the original build. [Guard](guard.py) · [Inputs](guard_test.py) · [Results](guard-test.tsv)
+The guarded sources dispatch once to an out-of-line destination-restricted clone or the original body. For VP8 H, the source hull starts at `src-2` and ends at the last row's `src+10` inclusive. For V, the hull spans rows −2 through `h+2`, each eight bytes wide. VP9 checks `left[0..N-1]` and `top[-1..N-1]`. The fast branch accepts nonnegative strides up to 65,535 and, in VP8, heights from 1 through 65,535. These caps keep sizes within 64 bits. Endpoint overflow and overlap select the original. The dispatchers contain 28 to 32 instructions and six conditional branches. Overlap, negative stride, zero stride and disjoint calls produced identical buffers in 6,280 comparisons against the original build. [Results](guard-test.tsv)
 
-To repeat from `alias/`, run the following commands in order. The private build reads B's generated configuration. `make -n V=1` supplies the per-object commands, including `-DHAVE_AV_CONFIG_H`. Modified inputs are preprocessed copies under `vp/`.
-
-```sh
-python3 vp/build.py baseline restrict guarded threshold runtime vectorize high
-python3 vp/analyze.py baseline restrict
-python3 vp/evidence.py
-python3 vp/guard_test.py
-python3 vp/hook/probe.py
-```

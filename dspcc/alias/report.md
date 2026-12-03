@@ -55,25 +55,6 @@ For VVC32 the joint run gave 37,135 ticks for B, 8,159 with the table qualifier,
 
 The plugin kept the C files unchanged and passed LLVM's verifier with the fast loop at VF16. The full HEVC and VVC SAO checkasm groups passed 127 checks on each of five seeds. Against B's C functions, 3,600 whole-buffer comparisons per codec covered overlapping buffers, negative and zero strides and varied dimensions. A guard-page test exposed only the selected i16 entry. The VP guarded source copies matched B in 6,280 differential cases. The standalone plugin implements SAO only. [Plugin](proto/README.md) · [Checkasm](bench/proto-checkasm.log) · [HEVC differential](sao/hevc-differential.txt) · [VVC differential](sao/vvc-differential.txt) · [VP differential](vp/guard-test.tsv)
 
-## Reproduction
+## Benchmark setup
 
-Run in `alias/` with the neighboring build B and source tree in place.
-
-```sh
-for codec in hevc vvc; do
-    for variant in baseline threshold restrict select; do
-        python3 sao/compile.py "$codec" "$variant"
-    done
-done
-python3 vp/build.py baseline threshold restrict guarded
-make -C proto
-python3 proto/build.py hevc
-python3 proto/build.py vvc
-python3 bench/run.py vp baseline threshold restrict guarded --phase=repeat
-python3 bench/run.py sao baseline threshold restrict proto select --phase=repeat
-python3 bench/summarize.py
-```
-
-The link command puts the replacement translation units before build B's static archives. Each family uses the same link order for its controls. Checkasm runs once per filter pattern and variant, in rotating order. The runner resumes completed samples with the same phase name. Choose a fresh name after changing code or flags. [Link command](bench/link.txt) · [Timed run order and CPU counters](bench/order.jsonl) · [Input hashes](bench/inputs.sha256)
-
-The plugin checkasm executable is in `bench/bin/sao-proto`. The benchmark driver relinks the other executables on demand.
+The link command puts the replacement translation units before build B's static archives. Each family uses the same link order for its controls. Checkasm runs once per filter pattern and variant, in rotating order. [Link command](bench/link.txt) · [Timed run order and CPU counters](bench/order.jsonl) · [Input hashes](bench/inputs.sha256)

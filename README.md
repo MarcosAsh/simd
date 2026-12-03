@@ -19,7 +19,7 @@ All FFmpeg results are against commit 6efe500d2e unless a file says otherwise.
 
 `sweep.patch` adds `restrict` to 299 C definitions and exists only to be
 timed. `sweep-map.tsv` maps each touched function to its checkasm test and
-says whether AArch64 assembly exists. `sweep-ratio.py` turns a timing log
+says whether AArch64 assembly exists. `sweep-ratio.sh` turns a timing log
 into base/patched ratios of the median times over three runs. The logs and ratios
 are `pi5-sweep.*` (Raspberry Pi 5, gcc 14.2 and clang 19) and `m4-sweep.*`
 (Apple M4, Apple clang 17).

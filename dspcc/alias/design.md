@@ -28,4 +28,4 @@ Both SAO objects emit two multiplies, four endpoint-order comparisons and ten co
 
 The plugin gave **4.0 to 4.9×** on VVC widths 16 through 128 in steps of 16 and HEVC widths 16, 32, 48 and 64. It removed 77 to 81% of the excess ticks over assembly. Guarded source copies measured **2.6×** on both VP8 filters, **6.5×** on VP9 TM16 and **11.0×** on TM32. The four VP timings estimate a future plugin extension. Fast-path frequency in a decoder is unmeasured. [Per-function results](report.md)
 
-SAO still loads full-precision i16 offsets by index. Preloading all five entries needs a separate proof that all ten bytes can be read. A valid caller can provide a shorter table when the pixels use fewer entries. For VP8, using saturating `vpmaddubsw` tap pairs requires proving bounds on the intermediate sums. [Partial-table test](sao/differential.py)
+SAO still loads full-precision i16 offsets by index. Preloading all five entries needs a separate proof that all ten bytes can be read. A valid caller can provide a shorter table when the pixels use fewer entries. For VP8, using saturating `vpmaddubsw` tap pairs requires proving bounds on the intermediate sums.

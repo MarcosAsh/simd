@@ -43,7 +43,7 @@ Six AES rows precede the cutoff in `gap.tsv`. C uses indexed T-table loads and X
 
 Two missed idioms are secondary to aliasing. Their counts overlap cause 1.
 
-1. **Five-entry offset lookup in a SIMD register, 12 rows, secondary.** Eight VVC sizes and four HEVC sizes share one C loop. Precompose `edge_idx` with the offset table. A byte shuffle also needs the codec's signed-byte offset bound and safe table loads. In a separate 32×32 VVC benchmark, the stock C median was 27,912 ticks. Adding `restrict` only to the offset table gave 8,929. Keeping that qualifier and expressing the lookup as five full-precision masked selections gave 2,917. The three variants passed checkasm. Clang reported vector widths 16 and 32 for the two edits. Only this size was timed with the edits. [Probe results](raw/diagnostics/sao.tsv) · [Probe source](diagnostics/sao.py)
+1. **Five-entry offset lookup in a SIMD register, 12 rows, secondary.** Eight VVC sizes and four HEVC sizes share one C loop. Precompose `edge_idx` with the offset table. A byte shuffle also needs the codec's signed-byte offset bound and safe table loads. In a separate 32×32 VVC benchmark, the stock C median was 27,912 ticks. Adding `restrict` only to the offset table gave 8,929. Keeping that qualifier and expressing the lookup as five full-precision masked selections gave 2,917. The three variants passed checkasm. Clang reported vector widths 16 and 32 for the two edits. Only this size was timed with the edits. [Probe results](raw/diagnostics/sao.tsv)
 2. **Unsigned-byte × signed-byte tap pairs, 2 rows, secondary.** Both VP8 six-tap filters vectorize after adding destination `restrict`. Clang then uses `vpmaddwd` and `vpmulld`. Pairing the known taps for `vpmaddubsw` also requires proving intermediate saturation preserves the filter result. In these two filters and both VP9 true-motion sizes, simplifying the clamp alone leaves the hot arithmetic scalar. These were compile-only probes. [Opcode counts](raw/diagnostics/alias.tsv)
 3. **Signed Q15 rounded multiply-high for a biased right shift, 1 row, primary.** For the measured HEVC size, `(x + 2) >> 2` on signed 16-bit coefficients equals `vpmulhrsw(x, 8192)`. It avoids widening and narrowing. Flattening the contiguous 32×32 loop also removes clang's short-row threshold. [Assembly][deq-asm]
 
@@ -59,7 +59,7 @@ All six runs passed 15,482 implementation checks each. Of 13,426 registered func
 
 Of 95 test groups, `vf_colorspace` has correctness checks only. `sw_xyz2rgb`, `sw_yuv2yuv` and `vf_sobel` timed only C. The `huffyuvencdsp` references use the scalar assembly median. The other 90 groups contributed ranked pairs.
 
-Run `./run.sh` to repeat the builds, benchmarks and probes. `./run.sh aggregate` reproduces the TSV from the saved runs used for this classification. Inspect the HEVC case with `objdump -dr -Mintel --disassemble=dequant_8 build-B/libavcodec/hevc/dsp.o` and `objdump -dr -Mintel build-B/libavcodec/x86/hevc/dequant.o`. [Commands](run.sh)
+Run `./run.sh` to repeat the builds and benchmarks. Inspect the HEVC case with `objdump -dr -Mintel --disassemble=dequant_8 build-B/libavcodec/hevc/dsp.o` and `objdump -dr -Mintel build-B/libavcodec/x86/hevc/dequant.o`. [Commands](run.sh)
 
 [tm-c]: ffmpeg/libavcodec/vp9dsp_template.c#L264
 [tm-asm]: ffmpeg/libavcodec/x86/vp9intrapred.asm#L1855

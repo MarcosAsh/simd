@@ -88,31 +88,13 @@ benchmark() {
     date -u +%s >raw/bench-end.epoch
 }
 
-aggregate() {
-    if [[ -f raw/bench-start.epoch && ! -f raw/bench-end.epoch ]]; then
-        echo "Benchmark series incomplete; see raw/timing.log" >&2
-        return 1
-    fi
-    taskset -c "$cpu" python3 provenance.py
-    python3 aggregate.py | tee raw/summary.txt
-}
-
-diagnostics() {
-    taskset -c 12 python3 diagnostics/alias.py
-    taskset -c 12 python3 diagnostics/sao.py
-}
-
 case "${1:-all}" in
     build) prepare ;;
     bench) benchmark ;;
     metadata) metadata ;;
-    aggregate) aggregate ;;
-    diagnostics) diagnostics ;;
     all)
         prepare
         benchmark
-        aggregate
-        diagnostics
         ;;
-    *) echo "usage: $0 [all|build|bench|metadata|aggregate|diagnostics]" >&2; exit 2 ;;
+    *) echo "usage: $0 [all|build|bench|metadata]" >&2; exit 2 ;;
 esac
