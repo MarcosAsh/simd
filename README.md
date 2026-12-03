@@ -79,3 +79,9 @@ misfile some functions (VP9 TM is one), so timing decides.
 ## bugs
 
 See `bugs/README.md`.
+
+## Licence
+
+Apache 2.0, see `LICENSE`. The patches against FFmpeg (`restrict/*.patch` and the
+diffs under `bugs/`) are derived from FFmpeg and stay under its licence, LGPL
+2.1 or later.
