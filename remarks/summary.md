@@ -1,18 +1,18 @@
 # AArch64 DSP loop-vectorization gaps
 
-1,729 of 1,748 slots map to C (98.9%), covering 872 distinct object/symbol pairs. 1,677 slots have a diagnosis (95.9% of the input). Apple clang 17 compiled FFmpeg `6efe500d2e` at `-O3` with asm disabled. 1,224 slots have an x86 ratio_B (C time / best asm time).
+1,847 of 1,866 slots map to C (99.0%), covering 990 distinct object/symbol pairs. 1,795 slots have a diagnosis (96.2% of the input). Apple clang 17 compiled FFmpeg `6efe500d2e` at `-O3` with asm disabled. 1,342 slots have an x86 ratio_B (C time / best asm time).
 
 | Primary bucket | Slots | C functions | Timed slots | Median ratio_B | Max ratio_B |
 |---|---:|---:|---:|---:|---:|
-| vectorized | 1035 | 334 | 758 | 1.95 | 23.39 |
-| aliasing | 175 | 161 | 94 | 6.96 | 88.15 |
+| vectorized | 1045 | 344 | 768 | 1.98 | 23.39 |
+| aliasing | 260 | 246 | 179 | 8.55 | 88.15 |
 | trip count | 1 | 1 | 1 | 0.92 | 0.92 |
-| value escapes loop | 52 | 52 | 44 | 1.20 | 12.69 |
+| value escapes loop | 54 | 54 | 46 | 1.34 | 17.33 |
 | control flow | 1 | 1 | 0 |  |  |
 | call or unsupported instruction | 70 | 8 | 4 | 13.80 | 30.01 |
 | cost model | 47 | 30 | 40 | 1.92 | 13.61 |
-| no loop | 220 | 179 | 208 | 3.69 | 24.12 |
-| mixed/other | 76 | 69 | 59 | 2.13 | 9.64 |
+| no loop | 223 | 182 | 211 | 3.75 | 24.12 |
+| mixed/other | 94 | 87 | 77 | 4.03 | 21.24 |
 | library outside corpus | 43 | 28 | 8 | 2.15 | 70.59 |
 | object absent from remarks | 9 | 9 | 8 | 2.73 | 6.92 |
 | unmapped | 19 | 0 | 0 |  |  |
@@ -32,15 +32,15 @@ Up to ten timed slots per bucket, ranked before rounding. The line identifies th
 | Slot | Timed C function | Source line | ratio_B |
 |---|---|---|---:|
 | `FilterParams.blend (8)` | `blend_subtract_8bit` | `libavfilter/blend_modes.c:147` | 23.39 |
+| `VC1DSPContext.avg_vc1_mspel_pixels_tab[0][12]` | `avg_vc1_mspel_mc03_16_c` | `libavcodec/vc1dsp.c:731` | 22.22 |
+| `VC1DSPContext.avg_vc1_mspel_pixels_tab[0][4]` | `avg_vc1_mspel_mc01_16_c` | `libavcodec/vc1dsp.c:731` | 21.59 |
+| `VC1DSPContext.avg_vc1_mspel_pixels_tab[0][3]` | `avg_vc1_mspel_mc30_16_c` | `libavcodec/vc1dsp.c:731` | 20.40 |
+| `VC1DSPContext.avg_vc1_mspel_pixels_tab[0][8]` | `avg_vc1_mspel_mc02_16_c` | `libavcodec/vc1dsp.c:731` | 19.68 |
+| `VC1DSPContext.put_vc1_mspel_pixels_tab[0][3]` | `put_vc1_mspel_mc30_16_c` | `libavcodec/vc1dsp.c:730` | 19.46 |
+| `VC1DSPContext.put_vc1_mspel_pixels_tab[0][1]` | `put_vc1_mspel_mc10_16_c` | `libavcodec/vc1dsp.c:730` | 19.11 |
+| `VC1DSPContext.avg_vc1_mspel_pixels_tab[0][1]` | `avg_vc1_mspel_mc10_16_c` | `libavcodec/vc1dsp.c:731` | 17.84 |
+| `VC1DSPContext.avg_vc1_mspel_pixels_tab[0][2]` | `avg_vc1_mspel_mc20_16_c` | `libavcodec/vc1dsp.c:731` | 16.68 |
 | `VP9DSPContext.intra_pred[3][3] (10)` | `diag_downleft_32x32_c` | `libavcodec/vp9dsp_template.c:807` | 12.94 |
-| `VP9DSPContext.intra_pred[3][3] (12)` | `diag_downleft_32x32_c` | `libavcodec/vp9dsp_template.c:807` | 12.44 |
-| `VP9DSPContext.intra_pred[3][7] (12)` | `vert_left_32x32_c` | `libavcodec/vp9dsp_template.c:807` | 10.98 |
-| `VP9DSPContext.intra_pred[3][7] (10)` | `vert_left_32x32_c` | `libavcodec/vp9dsp_template.c:807` | 10.69 |
-| `SBCDSPContext.sbc_calc_scalefactors` | `sbc_calc_scalefactors` | `libavcodec/sbcdsp.c:278` | 9.87 |
-| `SwsInternal.readAlpPlanar` | `planar_rgbf32be_to_a` | `libswscale/input.c:1295` | 9.50 |
-| `FilterParams.blend (16)` | `blend_and_16bit` | `libavfilter/blend_modes.c:151` | 9.21 |
-| `VVCDSPContext.inter.put_uni[1][2][1][0] (8)` | `put_uni_chroma_v_8` | `libavcodec/h26x/h2656_inter_template.c:425` | 8.99 |
-| `VVCDSPContext.inter.put_uni[1][3][1][0] (8)` | `put_uni_chroma_v_8` | `libavcodec/h26x/h2656_inter_template.c:425` | 8.94 |
 
 </details>
 
@@ -52,12 +52,12 @@ Up to ten timed slots per bucket, ranked before rounding. The line identifies th
 | `VP9DSPContext.intra_pred[2][9] (8)` | `tm_16x16_c` | `libavcodec/vp9dsp_template.c:273` | 35.91 |
 | `SnowDWTContext.inner_add_yblock` | `ff_snow_inner_add_yblock_c` | `libavcodec/snow.c:134` | 25.01 |
 | `VVCDSPContext.sao.edge_filter[7] (10)` | `sao_edge_filter_10` | `libavcodec/h26x/h2656_sao_template.c:70` | 22.90 |
+| `QpelDSPContext.put_qpel_pixels_tab[0][2]` | `put_qpel16_mc20_c` | `libavcodec/qpeldsp.c:696` | 22.88 |
+| `QpelDSPContext.put_qpel_pixels_tab[0][3]` | `put_qpel16_mc30_c` | `libavcodec/hpel_template.c:104` | 22.80 |
 | `VVCDSPContext.sao.edge_filter[7] (12)` | `sao_edge_filter_12` | `libavcodec/h26x/h2656_sao_template.c:70` | 22.60 |
 | `VVCDSPContext.sao.edge_filter[8] (12)` | `sao_edge_filter_12` | `libavcodec/h26x/h2656_sao_template.c:70` | 21.26 |
+| `QpelDSPContext.put_qpel_pixels_tab[0][8]` | `put_qpel16_mc02_c` | `libavcodec/qpeldsp.c:696` | 20.86 |
 | `VP9DSPContext.intra_pred[1][9] (8)` | `tm_8x8_c` | `libavcodec/vp9dsp_template.c:249` | 20.82 |
-| `VVCDSPContext.sao.edge_filter[6] (10)` | `sao_edge_filter_10` | `libavcodec/h26x/h2656_sao_template.c:70` | 20.41 |
-| `VVCDSPContext.sao.edge_filter[3] (12)` | `sao_edge_filter_12` | `libavcodec/h26x/h2656_sao_template.c:70` | 19.75 |
-| `VVCDSPContext.sao.edge_filter[2] (12)` | `sao_edge_filter_12` | `libavcodec/h26x/h2656_sao_template.c:70` | 19.75 |
 
 </details>
 
@@ -73,6 +73,8 @@ Up to ten timed slots per bucket, ranked before rounding. The line identifies th
 
 | Slot | Timed C function | Source line | ratio_B |
 |---|---|---|---:|
+| `VC1DSPContext.put_vc1_mspel_pixels_tab[0][8]` | `put_vc1_mspel_mc02_16_c` | `libavcodec/vc1dsp.c:730` | 17.33 |
+| `VC1DSPContext.put_vc1_mspel_pixels_tab[0][2]` | `put_vc1_mspel_mc20_16_c` | `libavcodec/vc1dsp.c:730` | 15.18 |
 | `LLVidEncDSPContext.sub_left_predict` | `sub_left_predict_c` | `libavcodec/lossless_videoencdsp.c:92` | 12.69 |
 | `H264DSPContext.biweight_pixels_tab[0] (10)` | `biweight_h264_pixels16_10_c` | `libavcodec/h264dsp_template.c:95` | 6.41 |
 | `LLVidDSPContext.add_left_pred_int16` | `add_left_pred_int16_c` | `libavcodec/lossless_videodsp.c:87` | 5.87 |
@@ -81,8 +83,6 @@ Up to ten timed slots per bucket, ranked before rounding. The line identifies th
 | `DiracDSPContext.add_dirac_obmc[1]` | `add_obmc16_c` | `libavcodec/diracdsp.c:138` | 3.71 |
 | `H264QpelContext.put_h264_qpel_pixels_tab[2][11] (8)` | `put_h264_qpel4_mc32_8_c` | `libavcodec/h264qpel_template.c:477` | 2.91 |
 | `H264QpelContext.put_h264_qpel_pixels_tab[2][9] (8)` | `put_h264_qpel4_mc12_8_c` | `libavcodec/h264qpel_template.c:477` | 2.67 |
-| `H264QpelContext.put_h264_qpel_pixels_tab[2][9] (10)` | `put_h264_qpel4_mc12_10_c` | `libavcodec/h264qpel_template.c:477` | 2.58 |
-| `HuffYUVDSPContext.add_hfyu_left_pred_bgr32` | `add_hfyu_left_pred_bgr32_c` | `libavcodec/huffyuvdsp.c:66` | 2.40 |
 
 </details>
 
@@ -135,16 +135,16 @@ Up to ten timed slots per bucket, ranked before rounding. The line identifies th
 
 | Slot | Timed C function | Source line | ratio_B |
 |---|---|---|---:|
-| `VP6DSPContext.vp6_filter_diag4` | `vp6_filter_diag4_c` | `libavcodec/vp6dsp.c:39` | 9.64 |
-| `H264QpelContext.put_h264_qpel_pixels_tab[1][11] (10)` | `put_h264_qpel8_mc32_10_c` | `libavcodec/h264qpel_template.c:477` | 7.03 |
-| `H264QpelContext.put_h264_qpel_pixels_tab[1][9] (10)` | `put_h264_qpel8_mc12_10_c` | `libavcodec/h264qpel_template.c:477` | 6.60 |
-| `H264QpelContext.avg_h264_qpel_pixels_tab[1][11] (10)` | `avg_h264_qpel8_mc32_10_c` | `libavcodec/h264qpel_template.c:477` | 6.23 |
-| `H264QpelContext.avg_h264_qpel_pixels_tab[1][9] (10)` | `avg_h264_qpel8_mc12_10_c` | `libavcodec/h264qpel_template.c:477` | 5.96 |
-| `H264QpelContext.put_h264_qpel_pixels_tab[1][14] (10)` | `put_h264_qpel8_mc23_10_c` | `libavcodec/h264qpel_template.c:477` | 5.85 |
-| `H264QpelContext.avg_h264_qpel_pixels_tab[0][11] (10)` | `avg_h264_qpel16_mc32_10_c` | `libavcodec/h264qpel_template.c:477` | 5.64 |
-| `H264QpelContext.avg_h264_qpel_pixels_tab[0][9] (10)` | `avg_h264_qpel16_mc12_10_c` | `libavcodec/h264qpel_template.c:477` | 5.61 |
-| `H264QpelContext.put_h264_qpel_pixels_tab[1][10] (10)` | `put_h264_qpel8_mc22_10_c` | `libavcodec/h264qpel_template.c:477` | 5.08 |
-| `H264QpelContext.put_h264_qpel_pixels_tab[1][6] (10)` | `put_h264_qpel8_mc21_10_c` | `libavcodec/h264qpel_template.c:477` | 5.03 |
+| `QpelDSPContext.put_qpel_pixels_tab[0][5]` | `put_qpel16_mc11_c` | `libavcodec/hpel_template.c:104` | 21.24 |
+| `QpelDSPContext.put_qpel_pixels_tab[0][7]` | `put_qpel16_mc31_c` | `libavcodec/hpel_template.c:104` | 16.93 |
+| `QpelDSPContext.put_qpel_pixels_tab[0][9]` | `put_qpel16_mc12_c` | `libavcodec/hpel_template.c:104` | 16.19 |
+| `QpelDSPContext.put_qpel_pixels_tab[0][15]` | `put_qpel16_mc33_c` | `libavcodec/hpel_template.c:104` | 16.10 |
+| `QpelDSPContext.put_qpel_pixels_tab[0][11]` | `put_qpel16_mc32_c` | `libavcodec/hpel_template.c:104` | 15.97 |
+| `QpelDSPContext.put_qpel_pixels_tab[0][13]` | `put_qpel16_mc13_c` | `libavcodec/hpel_template.c:104` | 15.40 |
+| `QpelDSPContext.avg_qpel_pixels_tab[0][11]` | `avg_qpel16_mc32_c` | `libavcodec/hpel_template.c:104` | 10.59 |
+| `QpelDSPContext.avg_qpel_pixels_tab[0][9]` | `avg_qpel16_mc12_c` | `libavcodec/hpel_template.c:104` | 10.48 |
+| `QpelDSPContext.avg_qpel_pixels_tab[0][7]` | `avg_qpel16_mc31_c` | `libavcodec/hpel_template.c:103` | 10.00 |
+| `QpelDSPContext.avg_qpel_pixels_tab[0][5]` | `avg_qpel16_mc11_c` | `libavcodec/hpel_template.c:103` | 9.93 |
 
 </details>
 
@@ -184,21 +184,21 @@ In the M4 restrict sweep, 19 of the 32 VP9 TM, H.264 chroma mc4/mc8 and filtered
 
 | Bucket | Slots | Source change to test |
 |---|---:|---|
-| vectorized | 1035 | No loop-vectorization fix indicated. Check vector width, scalar tails and the asm for remaining gaps. |
-| aliasing | 175 | Verify buffer and stride bounds. Use `restrict` if callers guarantee disjoint access, or guard a fast path with an overlap check. |
+| vectorized | 1045 | No loop-vectorization fix indicated. Check vector width, scalar tails and the asm for remaining gaps. |
+| aliasing | 260 | Verify buffer and stride bounds. Use `restrict` if callers guarantee disjoint access, or guard a fast path with an overlap check. |
 | trip count | 1 | Rewrite `vector_clip_int32_c` as a counted loop. Its length is a positive multiple of 32. |
-| value escapes loop | 52 | Separate the first or last iteration, or hoist the carried value when possible. A prefix recurrence needs a different algorithm. |
+| value escapes loop | 54 | Separate the first or last iteration, or hoist the carried value when possible. A prefix recurrence needs a different algorithm. |
 | control flow | 1 | Move the FLAC fall-through switch outside the loop by specializing prediction orders. Use branchless selects for simple conditions. |
 | call or unsupported instruction | 70 | Specialize fixed row widths so `memcpy` can inline. Inspect the remaining unsupported operations individually. |
 | cost model | 47 | Try compile-time-constant sizes or a cheaper inner operation, then measure. |
-| no loop | 220 | Check SLP and the generated instructions. Intrinsics or asm are candidates where the remaining straight-line code is slow. |
-| mixed/other | 76 | Inspect individual loops, helper calls and mode-specific targets. No single change covers the bucket. |
+| no loop | 223 | Check SLP and the generated instructions. Intrinsics or asm are candidates where the remaining straight-line code is slow. |
+| mixed/other | 94 | Inspect individual loops, helper calls and mode-specific targets. No single change covers the bucket. |
 
 ## Source checks
 
 - VP9 `tm_4x4_c`, `tm_8x8_c`, `tm_16x16_c` and `tm_32x32_c` read top pixels between destination stores (`vp9dsp_template.c:229,249,273,305`). Only the three 8x8 functions report `UnsafeDep`. The six 16x16/32x32 functions report an escaping value, and 4x4 at 10/12 bits has no LV remark. The M4 restrict sweep improved those eight cases by 3.59x to 4.67x. They count as aliasing. The 8-bit 4x4 case measured 1.00x and stays in no loop. The sweep measures the effect of restrict across all compiler passes.
 - H.264 chroma put/avg mc4/mc8 use four 16-bit-storage functions for both 9 and 10 bits. Each has a strided row loop with `UnsafeDep` and a live-out (`h264chroma_template.c:82,127`). M4 restrict gains ranged from 1.77x to 2.69x. All 16 filtered CAVS gap wrappers reach an 8-pixel helper with `CantIdentifyArrayBounds`. The 16-pixel horizontal filter calls its helper four times (`cavsdsp.c:275,295,333,444,459`). The four horizontal gap slots gained 1.52x to 1.58x. The other 12 measured 0.99x to 1.00x.
-- All six MPEG-4 qpel slots select integer-pixel copy or average. The scanner misses 90 fractional slots because its store pattern rejects `[SIZE == 8]` at `x86/qpeldsp_init.c:252`. Checking them separately gives 72 aliasing and 18 mixed. All ten separately emitted H/V lowpass helpers report `CantIdentifyArrayBounds`. The tables use the supplied inventory only.
+- MPEG-4 qpel has 6 integer-pixel copy or average slots and 90 fractional slots (72 aliasing, 18 mixed/other). All ten separately emitted horizontal and vertical lowpass helpers report `CantIdentifyArrayBounds`.
 - `threshold8` and `threshold16` already use a select (`libavfilter/vf_threshold_init.h:40,66`). Both have a cost miss, yet restrict gained 1.39x and 1.48x on M4. VVC `sao_edge_filter_10` reports an array-bounds problem on a table lookup (`h26x/h2656_sao_template.c:70,74`). Its 112-pixel row measured 1.00x with restrict. In `horiz_slice_c`, `UnsafeDep` describes an actual recurrence in the same buffer (`libavfilter/vf_gblur_init.h:55,60`).
 - `sub_left_predict_c` carries the preceding input byte across rows (`lossless_videoencdsp.c:92`). The decoder's `add_left_pred_c`, `add_left_pred_int16_c` and `add_median_pred_c` need the previous output (`lossless_videodsp.c:53,68,87`). Moving the final value out of the loop would leave the decoding recurrence intact.
 - `vector_clip_int32_c` counts down by eight (`audiodsp.c:52,61`). `flac_lpc_encode_c_16` has a switch in its high-order path and vectorized small-order paths (`flacdsp_lpc_template.c:53,57`). The contiguous inner pixels pass in both `put_hevc_qpel_bi_h_10` and `put_hevc_epel_bi_h_10` (`hevc/dsp_template.c:452,648`).

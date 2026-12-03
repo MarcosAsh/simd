@@ -11,6 +11,7 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 from pathlib import Path, PurePosixPath
 from statistics import median
+from typing import NamedTuple
 
 WORK = Path(__file__).resolve().parent
 GAPS = WORK.parent / 'ffgaps'
@@ -190,6 +191,14 @@ def location(unit, token):
     return unit.lines[index][:2]
 
 
+class Definition(NamedTuple):
+    path: str
+    line: int
+    end: int
+    static: bool
+    inline: bool
+
+
 @lru_cache(None)
 def scan_unit(file):
     # TranslationUnit normally reads architecture-specific files from disk.
@@ -197,7 +206,16 @@ def scan_unit(file):
     unit = ffgaps.TranslationUnit(None, file)
     definitions, assignments, callees = {}, defaultdict(list), {}
     for name, params, start, end in unit.definitions():
-        definitions[name] = location(unit, unit.pairs[start-2]-1)
+        ident = unit.pairs[start - 2] - 1
+        path, line = location(unit, ident)
+        end_path, last = location(unit, end)
+        decl = ident
+        while decl and unit.words[decl - 1] not in (';', '{', '}'):
+            decl -= 1
+        inline = any(w in ('inline', 'av_always_inline', 'av_force_inline')
+                     for w in unit.words[decl:ident])
+        definitions[name] = Definition(path, line, last if end_path == path else 0,
+                                       name in unit.local, inline)
         body = unit.span(start, end)
         callees[name] = set(re.findall(r'\b([A-Za-z_]\w*)\s*\(', body))
         if '->' not in body:
@@ -208,19 +226,19 @@ def scan_unit(file):
             continue
         for i, j, guards, loops in unit.statements(start, end):
             stmt = unit.span(i, j)
-            stores = list(ffgaps.STORE.finditer(stmt))
+            stores = list(ffgaps.member_stores(stmt))
             if not stores:
                 continue
-            for store in stores:
-                typ = types.get(store[1])
+            rhs = stmt[stores[-1][3]:]
+            for owner, field, _, _ in stores:
+                typ = types.get(owner)
                 if not typ:
                     continue
-                for sym, cond in ffgaps.possible_symbols(stmt[stores[-1].end():], guards):
+                indices = init_constants(src, 'jpeg2000dwt.h') if typ == 'Jpeg2000DSPContext' else {}
+                for sym, cond in ffgaps.possible_symbols(rhs, guards):
                     if not sym.isidentifier() or sym in ('NULL', '0'):
                         continue
-                    for member in ffgaps.loop_members(store[2], loops, cond, typ, {}):
-                        indices = init_constants(src, 'jpeg2000dwt.h') if typ == 'Jpeg2000DSPContext' else {}
-                        member = ffgaps.canonical_member(member, indices)
+                    for member in ffgaps.member_slots(field, loops, cond, typ, {}, indices):
                         depths = ffgaps.restrictions(cond)[0]
                         fmts = ffgaps.audio_variants(typ, member, cond)
                         assignments[typ, member].append((sym, depths, fmts, *location(unit, i)))
@@ -351,10 +369,10 @@ def codec_init_table(context, depth, src):
         for lineno, statement in calls:
             code = ffgaps.expand_macros(statement, macros)
             for part in code.split(';'):
-                stores = list(ffgaps.STORE.finditer(part))
+                stores = list(ffgaps.member_stores(part))
                 if not stores:
                     continue
-                value = re.match(r'\s*(\w+(?:\.[\w\[\] ]+)?)', part[stores[-1].end():])
+                value = re.match(r'\s*(\w+(?:\.[\w\[\] ]+)?)', part[stores[-1][3]:])
                 if not value:
                     continue
                 symbol = value[1].replace(' ', '')
@@ -371,8 +389,8 @@ def codec_init_table(context, depth, src):
                 else:
                     pairs = [('libavcodec/' + result_obj + '.o', symbol,
                               'libavcodec/' + file + '.c', lineno)]
-                for store in stores:
-                    members = [ffgaps.canonical_member(store[2], constants)]
+                for _, field, _, _ in stores:
+                    members = [ffgaps.canonical_member(field, constants)]
                     for counter, size in (loop_sizes or {}).items():
                         marker = '[' + counter + ']'
                         if marker in members[0]:
@@ -435,12 +453,11 @@ def codec_init_table(context, depth, src):
         asm = defaultdict(set)
         lines = statements('x86/h264_intrapred_init', r'h->pred\w*\s*\[')
         for _, line in lines:
-            store = ffgaps.STORE.search(line)
-            if store:
+            for _, field, _, end in ffgaps.member_stores(line):
                 match = re.match(r'\s*ff_(\w+)_' + depth + r'_(?:sse\d*|ssse3|avx2?);',
-                                 line[store.end():])
+                                 line[end:])
                 if match:
-                    asm[ffgaps.canonical_member(store[2], constants)].add(match[1])
+                    asm[ffgaps.canonical_member(field, constants)].add(match[1])
         for member, candidates in table.items():
             table[member] = [
                 t for t in candidates if re.sub(r'(?:_\d+)?_c$', '', t[1]) in asm[member]]
@@ -854,24 +871,24 @@ def packet_bucket(rows):
     return MIXED
 
 
-# Scalar base / restrict timings in restrict/m4-sweep.tsv. These
-# exceptions have either a live-out remark alone or no LV remark at all.
-TM_OVERRIDE = {
-    4: {10: 4.67, 12: 4.67},
-    16: {8: 3.91, 10: 3.61, 12: 3.64},
-    32: {8: 3.83, 10: 3.59, 12: 3.60},
-}
+@lru_cache(None)
+def restrict_gains():
+    path = WORK.parent / 'c-restrict-bench/m4-sweep.tsv'
+    if not path.is_file():
+        path = WORK.parent / 'restrict/m4-sweep.tsv'
+    with path.open(newline='') as stream:
+        return {name: float(ratio) for cc, name, _, _, ratio in csv.reader(stream, delimiter='\t')
+                if cc == 'clang'}
 
 
 def source_correction(obj, sym, evidence):
     tm = re.fullmatch(r'tm_(4|16|32)x\1_c', sym)
     vp9 = re.fullmatch(r'libavcodec/vp9dsp_(8|10|12)bpp\.o', obj)
-    if tm and vp9:
+    if tm and vp9 and (tm[1], vp9[1]) != ('4', '8'):
         width = int(tm[1])
-        gain = TM_OVERRIDE[width].get(int(vp9[1]))
-        if gain:
-            line = {4: 229, 16: 273, 32: 305}[width]
-            return 'aliasing', f'libavcodec/vp9dsp_template.c:{line}', f'M4 restrict A/B {gain:.2f}x'
+        gain = restrict_gains()[f'vp9_tm_{width}x{width}_{vp9[1]}bpp']
+        line = {4: 229, 16: 273, 32: 305}[width]
+        return 'aliasing', f'libavcodec/vp9dsp_template.c:{line}', f'M4 restrict A/B {gain:.2f}x'
     if (obj in ('libavcodec/hevc/dsp.o', 'libavcodec/vvc/dsp.o') and
         re.fullmatch(r'(?:put_hevc_pel_uni_pixels|put_uni_pixels)_\d+', sym) and
         'CantVectorizeInstruction' in {r['name'] for r in evidence}):
@@ -983,7 +1000,7 @@ def diagnose_slots(slots, records):
             if correction:
                 bucket, where, basis = correction
         if not where and definition:
-            where = '%s:%d' % definition
+            where = '%s:%d' % definition[:2]
         return dict(bucket=bucket, direct_bucket=direct_bucket, source=where, basis=basis, remarks=names(direct),
                     helpers=','.join(f'{o}:{s}' for o, s in helpers),
                     helper_remarks=';'.join(names(index[k]) for k in helpers))
@@ -1035,22 +1052,6 @@ def write_tsv(rows, path):
         writer.writerows(rows)
 
 
-def missing_qpel_slots():
-    lines = init_lines(src, 'x86/qpeldsp_init.c')
-    macros = _init_macros(lines)
-    missing = set()
-    for _, call in lines:
-        if not re.match(r'\s*SET_(?:H|V|HV)_QPEL_FUNCS\s*\(', call):
-            continue
-        for stmt in ffgaps.expand_macros(call, macros).split(';'):
-            if ffgaps.STORE.search(stmt):
-                continue
-            m = re.search(r'c->(\w+_tab\[[^\]]+\]\[[^\]]+\])\s*=', stmt)
-            if m:
-                missing.add(ffgaps.canonical_member(m[1], {}))
-    return missing
-
-
 def check_references(rows, records):
     def expect(ok, label):
         if not ok:
@@ -1064,19 +1065,10 @@ def check_references(rows, records):
             'pixels_tab' in r['member'] and not r['member'].endswith('[0]')]
     expect(len(cavs) == 16 and all(r['bucket'] == 'aliasing' and 'CantIdentifyArrayBounds'
                                    in r['helper_remark_names'] for r in cavs), 'CAVS filters')
-    qpel = {r['member'] for r in rows if r['context'] == 'QpelDSPContext'}
-    omitted = missing_qpel_slots()
-    expect(len(qpel) == 6 and len(omitted) == 90 and not qpel & omitted, 'MPEG-4 qpel inventory')
     lowpass = {r['function'] for r in records if r['object'] == 'libavcodec/qpeldsp.o' and
                re.fullmatch(r'(?:put|avg|put_no_rnd)_mpeg4_qpel(?:8|16)_[hv]_lowpass', r['function'])
                and r['name'] == 'CantIdentifyArrayBounds'}
     expect(len(lowpass) == 10, 'MPEG-4 lowpass helper remarks')
-
-    extra_slots = [dict(context='QpelDSPContext', member=member, variant='', library='libavcodec',
-                        ratio_B='', test='', function='') for member in sorted(omitted)]
-    extra = diagnose_slots(extra_slots, records)
-    return Counter(group(r) for r in extra)
-
 
 CHANGES = {
     'vectorized': 'No loop-vectorization fix indicated. Check vector width, scalar tails and the asm for remaining gaps.',
@@ -1094,7 +1086,7 @@ CHECKS = """## Source checks
 
 - VP9 `tm_4x4_c`, `tm_8x8_c`, `tm_16x16_c` and `tm_32x32_c` read top pixels between destination stores (`vp9dsp_template.c:229,249,273,305`). Only the three 8x8 functions report `UnsafeDep`. The six 16x16/32x32 functions report an escaping value, and 4x4 at 10/12 bits has no LV remark. The M4 restrict sweep improved those eight cases by 3.59x to 4.67x. They count as aliasing. The 8-bit 4x4 case measured 1.00x and stays in no loop. The sweep measures the effect of restrict across all compiler passes.
 - H.264 chroma put/avg mc4/mc8 use four 16-bit-storage functions for both 9 and 10 bits. Each has a strided row loop with `UnsafeDep` and a live-out (`h264chroma_template.c:82,127`). M4 restrict gains ranged from 1.77x to 2.69x. All 16 filtered CAVS gap wrappers reach an 8-pixel helper with `CantIdentifyArrayBounds`. The 16-pixel horizontal filter calls its helper four times (`cavsdsp.c:275,295,333,444,459`). The four horizontal gap slots gained 1.52x to 1.58x. The other 12 measured 0.99x to 1.00x.
-- All six MPEG-4 qpel slots select integer-pixel copy or average. The scanner misses 90 fractional slots because its store pattern rejects `[SIZE == 8]` at `x86/qpeldsp_init.c:252`. Checking them separately gives {qpel_alias} aliasing and {qpel_mixed} mixed. All ten separately emitted H/V lowpass helpers report `CantIdentifyArrayBounds`. The tables use the supplied inventory only.
+- MPEG-4 qpel has {qpel_integer} integer-pixel copy or average slots and {qpel_fractional} fractional slots ({qpel_buckets}). All ten separately emitted horizontal and vertical lowpass helpers report `CantIdentifyArrayBounds`.
 - `threshold8` and `threshold16` already use a select (`libavfilter/vf_threshold_init.h:40,66`). Both have a cost miss, yet restrict gained 1.39x and 1.48x on M4. VVC `sao_edge_filter_10` reports an array-bounds problem on a table lookup (`h26x/h2656_sao_template.c:70,74`). Its 112-pixel row measured 1.00x with restrict. In `horiz_slice_c`, `UnsafeDep` describes an actual recurrence in the same buffer (`libavfilter/vf_gblur_init.h:55,60`).
 - `sub_left_predict_c` carries the preceding input byte across rows (`lossless_videoencdsp.c:92`). The decoder's `add_left_pred_c`, `add_left_pred_int16_c` and `add_median_pred_c` need the previous output (`lossless_videodsp.c:53,68,87`). Moving the final value out of the loop would leave the decoding recurrence intact.
 - `vector_clip_int32_c` counts down by eight (`audiodsp.c:52,61`). `flac_lpc_encode_c_16` has a switch in its high-order path and vectorized small-order paths (`flacdsp_lpc_template.c:53,57`). The contiguous inner pixels pass in both `put_hevc_qpel_bi_h_10` and `put_hevc_epel_bi_h_10` (`hevc/dsp_template.c:452,648`).
@@ -1104,7 +1096,7 @@ CHECKS = """## Source checks
 Unprefixed source paths are under `libavcodec/`. M4 restrict ratios are base C time / patched C time from `../restrict/m4-sweep.tsv`."""
 
 
-def summary(rows, extra_qpel):
+def summary(rows):
     groups = defaultdict(list)
     functions = defaultdict(set)
     all_pairs = set()
@@ -1175,7 +1167,12 @@ def summary(rows, extra_qpel):
         '| Bucket | Slots | Source change to test |', '|---|---:|---|'])
     for key in BUCKETS:
         output.append(f'| {short.get(key, key)} | {len(groups[key])} | {CHANGES[key]} |')
-    checks = CHECKS.format(qpel_alias=extra_qpel['aliasing'], qpel_mixed=extra_qpel[MIXED])
+    qpel = [r for r in rows if r['context'] == 'QpelDSPContext']
+    fractional = Counter(group(r) for r in qpel if not r['member'].endswith('[0]'))
+    checks = CHECKS.format(qpel_integer=len(qpel) - sum(fractional.values()),
+                           qpel_fractional=sum(fractional.values()),
+                           qpel_buckets=', '.join(f'{n} {short.get(k, k)}'
+                                                  for k, n in fractional.most_common()))
     output.extend(['', checks, '', '## Coverage limits', '',
         '42 mapped slots are in libavutil or libswresample. Of these, 31 audio slots use the scalar conversion or mixing member when the SIMD member is unset. '
         'The 10-bit VVC plane copy brings the total using code outside the corpus to 43. '
@@ -1191,8 +1188,8 @@ def main():
     slots = read_table(GAPS / 'aarch64.tsv')
     records = read_table(WORK / 'm4-clang-lv.tsv')
     rows = diagnose_slots(slots, records)
-    extra_qpel = check_references(rows, records)
-    report = summary(rows, extra_qpel)
+    check_references(rows, records)
+    report = summary(rows)
     write_tsv(rows, WORK / 'aarch64-diagnosis.tsv')
     (WORK / 'summary.md').write_text(report)
     print(f'{sum(bool(r["c_function"]) for r in rows)}/{len(rows)} slots mapped, '
