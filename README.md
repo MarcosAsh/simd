@@ -7,7 +7,7 @@ tests the assembly that exists.
 | Directory | Contents |
 |---|---|
 | `dspcc/` | Clang 21 with an LLVM pass plugin. It versions row loops behind a runtime overlap check and folds a few integer DSP idioms. Use it as `CC=dspcc`. |
-| `ffgaps/` | A scanner that lists every FFmpeg DSP slot and which architectures override it, with the x86 slots missing on AArch64, RISC-V and LoongArch. |
+| `ffgaps/` | Tables of every FFmpeg DSP slot and which architectures override it, with the x86 slots missing on AArch64, RISC-V and LoongArch. |
 | `restrict/` | `restrict` on FFmpeg C fallbacks: a 299-function measurement patch, timings from a Raspberry Pi 5 and an Apple M4, and the reduced patch that holds up. |
 | `remarks/` | Why the C fallback of each gap slot does not vectorize on AArch64, bucketed from clang's loop-vectorizer remarks. |
 | `bugs/` | checkasm input patterns that catch known assembly overflows, and one overflow that is still in FFmpeg. |
@@ -70,10 +70,10 @@ machines.
 
 ## Why the C is slow
 
-`remarks/summary.md` buckets 1,729 AArch64 gap slots by what clang's loop
-vectorizer says about their C fallback. 1,035 already vectorize and x86
-assembly is still 1.95x faster at the median. 175 are blocked by possible
-aliasing, with a median ratio of 6.96. 220 have no loop at all. The remarks
+`remarks/summary.md` buckets 1,847 AArch64 gap slots by what clang's loop
+vectorizer says about their C fallback. 1,045 already vectorize and x86
+assembly is still 1.98x faster at the median. 260 are blocked by possible
+aliasing, with a median ratio of 8.55. 223 have no loop at all. The remarks
 misfile some functions (VP9 TM is one), so timing decides.
 
 ## bugs

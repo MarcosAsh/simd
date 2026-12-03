@@ -1,7 +1,7 @@
-// RUN: clang -O3 -march=x86-64-v3 -S "%s" -o - | python3 "%S/loop-counts.py" | FileCheck "%s" --check-prefix=X86-BASE
-// RUN: %dspcc -O3 -march=x86-64-v3 -S "%s" -o - | python3 "%S/loop-counts.py" | FileCheck "%s" --check-prefix=X86-DSP
-// RUN: clang -O3 --target=aarch64-linux-gnu -ffreestanding -S "%s" -o - | python3 "%S/loop-counts.py" | FileCheck "%s" --check-prefix=ARM-BASE
-// RUN: %dspcc -O3 --target=aarch64-linux-gnu -ffreestanding -S "%s" -o - | python3 "%S/loop-counts.py" | FileCheck "%s" --check-prefix=ARM-DSP
+// RUN: clang -O3 -march=x86-64-v3 -S "%s" -o - | awk -f "%S/loop-counts.awk" | FileCheck "%s" --check-prefix=X86-BASE
+// RUN: %dspcc -O3 -march=x86-64-v3 -S "%s" -o - | awk -f "%S/loop-counts.awk" | FileCheck "%s" --check-prefix=X86-DSP
+// RUN: clang -O3 --target=aarch64-linux-gnu -ffreestanding -S "%s" -o - | awk -f "%S/loop-counts.awk" | FileCheck "%s" --check-prefix=ARM-BASE
+// RUN: %dspcc -O3 --target=aarch64-linux-gnu -ffreestanding -S "%s" -o - | awk -f "%S/loop-counts.awk" | FileCheck "%s" --check-prefix=ARM-DSP
 
 #include "kernels.h"
 

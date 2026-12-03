@@ -17,5 +17,5 @@ $(OUT): $(PLUGIN_SRCS) plugin/Folds.h plugin/RowVersion.h
 	    -fPIC -shared $(PLUGIN_SRCS) -o $@ $(LDFLAGS) $(LDLIBS)
 
 check: all
-	DSPCC_PLUGIN=$(abspath $(OUT)) \
-	"$(LLVM_BIN)/lit" --path="$(LLVM_BIN)" --skip-test-time-recording -v $(TESTS)
+	DSPCC_PLUGIN=$(abspath $(OUT)) LLVM_BIN="$(LLVM_BIN)" PATH="$(LLVM_BIN):$$PATH" \
+	    plugin/test/run.sh $(TESTS)
