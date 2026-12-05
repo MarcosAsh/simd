@@ -1,0 +1,6 @@
+PAIR(8, put_h264_chroma_mc8_8_c, ff_put_h264_chroma_mc8_neon)
+PAIR(8, avg_h264_chroma_mc8_8_c, ff_avg_h264_chroma_mc8_neon)
+PAIR(4, put_h264_chroma_mc4_8_c, ff_put_h264_chroma_mc4_neon)
+PAIR(4, avg_h264_chroma_mc4_8_c, ff_avg_h264_chroma_mc4_neon)
+PAIR(2, ff_put_h264_chroma_mc2_8_c, ff_put_h264_chroma_mc2_neon)
+PAIR(2, ff_avg_h264_chroma_mc2_8_c, ff_avg_h264_chroma_mc2_neon)

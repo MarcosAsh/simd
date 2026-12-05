@@ -154,6 +154,52 @@ index 38021d69c0..8577005642 100644
                                               ptrdiff_t dstStride,             \
                                               ptrdiff_t srcStride)             \
  {                                                                             \
+diff --git a/libavcodec/snow.c b/libavcodec/snow.c
+index ecacf0a751..af0bff8d73 100644
+--- a/libavcodec/snow.c
++++ b/libavcodec/snow.c
+@@ -115,8 +115,9 @@ static av_cold void init_qpel(SnowContext *const s)
+     s->put_snow_qpel_pixels_tab[3][15] = put_snow_qpel2_mc33_8_c;
+ }
+ 
+-void ff_snow_inner_add_yblock_c(const uint8_t *obmc, const int obmc_stride, uint8_t **block, int b_w, int b_h,
+-                                int src_x, int src_stride, IDWTELEM *const *lines, int add, uint8_t *dst8)
++void ff_snow_inner_add_yblock_c(const uint8_t *restrict obmc, const int obmc_stride,
++                                uint8_t **block, int b_w, int b_h, int src_x, int src_stride,
++                                IDWTELEM *const *lines, int add, uint8_t *restrict dst8)
+ {
+     int y, x;
+ 
+diff --git a/libavcodec/vp3dsp.c b/libavcodec/vp3dsp.c
+index 025ad04231..f17df5532c 100644
+--- a/libavcodec/vp3dsp.c
++++ b/libavcodec/vp3dsp.c
+@@ -428,8 +428,8 @@ static LOOP_FILTER(vp3,_c, h, 8)
+ LOOP_FILTER(ff_vp3dsp, , v, 12)
+ LOOP_FILTER(ff_vp3dsp, , h, 12)
+ 
+-static void put_no_rnd_pixels_l2(uint8_t *dst, const uint8_t *src1,
+-                                 const uint8_t *src2, ptrdiff_t stride, int h)
++static void put_no_rnd_pixels_l2(uint8_t *restrict dst, const uint8_t *restrict src1,
++                                 const uint8_t *restrict src2, ptrdiff_t stride, int h)
+ {
+     int i;
+ 
+diff --git a/libavcodec/vp6dsp.c b/libavcodec/vp6dsp.c
+index e12a7ed2ad..750d9b8835 100644
+--- a/libavcodec/vp6dsp.c
++++ b/libavcodec/vp6dsp.c
+@@ -27,8 +27,8 @@
+ #include "vp56dsp.h"
+ 
+ 
+-static void vp6_filter_diag4_c(uint8_t *dst, const uint8_t *src, ptrdiff_t stride,
+-                               const int16_t *h_weights, const int16_t *v_weights)
++static void vp6_filter_diag4_c(uint8_t *restrict dst, const uint8_t *restrict src,
++                               ptrdiff_t stride, const int16_t *h_weights, const int16_t *v_weights)
+ {
+     int x, y;
+     int tmp[8*11];
 diff --git a/libavcodec/vp9dsp_template.c b/libavcodec/vp9dsp_template.c
 index 9e5b25142d..7b30b4c7db 100644
 --- a/libavcodec/vp9dsp_template.c

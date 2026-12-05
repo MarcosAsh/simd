@@ -1,0 +1,4 @@
+PAIR(4, ff_h264_idct_add_8_c, ff_h264_idct_add_neon)
+PAIR(4, ff_h264_idct_dc_add_8_c, ff_h264_idct_dc_add_neon)
+PAIR(8, ff_h264_idct8_add_8_c, ff_h264_idct8_add_neon)
+PAIR(8, ff_h264_idct8_dc_add_8_c, ff_h264_idct8_dc_add_neon)

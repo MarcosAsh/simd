@@ -1,0 +1,6 @@
+PAIR(16, pred16x16_plane_10_c, ff_pred16x16_plane_neon_10)
+PAIR(16, pred16x16_dc_10_c, ff_pred16x16_dc_neon_10)
+PAIR(16, pred16x16_top_dc_10_c, ff_pred16x16_top_dc_neon_10)
+PAIR(16, pred16x16_horizontal_10_c, ff_pred16x16_hor_neon_10)
+PAIR(16, pred16x16_vertical_10_c, ff_pred16x16_vert_neon_10)
+PAIR(8, pred8x8_horizontal_10_c, ff_pred8x8_hor_neon_10)

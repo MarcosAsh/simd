@@ -1,0 +1,2 @@
+#!/bin/sh
+while read -r l; do case "$l" in "(check-sat)") echo unsat; echo "(error \"x\")";; "(exit)") exit 0;; esac; done

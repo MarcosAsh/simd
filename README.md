@@ -8,6 +8,7 @@ tests the assembly that exists.
 |---|---|
 | `dspcc/` | Clang 21 with an LLVM pass plugin. It versions row loops behind a runtime overlap check and folds a few integer DSP idioms. Use it as `CC=dspcc`. |
 | `ffgaps/` | Tables of every FFmpeg DSP slot and which architectures override it, with the x86 slots missing on AArch64, RISC-V and LoongArch. |
+| `asmverify/` | Bounded equivalence checker for AArch64 NEON functions against their scalar C reference, by symbolic execution and Bitwuzla. Covers H.264 intra prediction, IDCT, chroma MC and qpel. |
 | `restrict/` | `restrict` on FFmpeg C fallbacks: a 299-function measurement patch, timings from a Raspberry Pi 5 and an Apple M4, and the reduced patch that holds up. |
 | `remarks/` | Why the C fallback of each gap slot does not vectorize on AArch64, bucketed from clang's loop-vectorizer remarks. |
 | `bugs/` | checkasm input patterns that catch known assembly overflows, and one overflow that is still in FFmpeg. |
@@ -38,6 +39,33 @@ the range over its checkasm rows:
 VP9 diag_downleft, vert_left and hor_up are also in `keep.patch`. They gain
 only at 32x32 with clang: 3.94x, 2.49x and 2.27x on the Pi. Untouched control
 functions read 1.00x on the Pi.
+
+`keep.patch` also has Snow `inner_add_yblock`, VP6
+`filter_diag4` and VP3 `put_no_rnd_pixels_l2`. These are single checkasm rows
+or one size of a family, so the table gives the ratio of the median times
+instead of a family median. VP9 TM 32x32 is there for comparison with the
+first run. Timings are `pi5-keep2.*` and `m4-keep2.*`.
+
+| Function | Pi 5, gcc | Pi 5, clang | M4, clang |
+|---|---|---|---|
+| Snow `inner_add_yblock_16` | 3.44 | 4.13 | 5.41 |
+| VP6 `filter_diag4` | 1.55 | 1.26 | 1.40 |
+| VP3 `put_no_rnd_pixels_l2` | 1.05 | 1.72 | 1.89 |
+| VP9 TM 32x32, 8 bit | 2.00 | 4.69 | 3.93 |
+
+Snow's smaller blocks gain less: with clang the 8x8 block is 3.52 on the Pi
+and 3.09 on the M4 (its border row 1.26 and 2.56), and 2x2 and 4x4 are
+between 0.93 and 2.38. With gcc every
+size except 16x16 is between 0.87 and 1.11. Across the 334 untouched
+`vp9_put`, `vp9_avg`, `vp9_loop_filter`, `vp9_inv_*`, VP3 loop filter and
+VP3 idct rows the geometric mean of base/patched is 1.000 (Pi, gcc), 1.008
+(Pi, clang) and 1.006 (M4).
+
+Whole decode of generic clips, user time of patched over base on the clip that
+gained most for each format: MPEG-4 qpel 0.91 on the Pi and 0.87 on the M4,
+Snow 0.92 and 0.85, VP6 0.96 and 0.98. CAVS is 0.95 on the M4 and inside the
+run-to-run spread on the Pi. The VP3, VP9, HEVC and VVC clips are within noise
+on both. With `csize.patch` no clip moves outside noise.
 
 Left out of `keep.patch`:
 
