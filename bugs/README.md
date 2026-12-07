@@ -45,3 +45,18 @@ file on an AArch64 machine:
 the runs pattern passes all 1,000 seeds. `h264pred.c.runs` and
 `h264pred.c.extreme` are the modified checkasm test, `h264pred.c.orig` the
 original at 3115c0c0e6~1, and `run-seeds.sh` the seed loop.
+
+`h264pred-aarch64/stream.h264` (2,179 bytes) reaches the overflow through
+the decoder. It is a High 10 stream with one 32x32 IDR frame. Three I_PCM
+macroblocks set the neighbours and the fourth uses Intra16x16 plane
+prediction with no residual. On AArch64 these two commands print different
+hashes, and the same hash once `widen.diff` is applied:
+
+    ffmpeg -cpuflags 0 -i stream.h264 -f framemd5 -
+    ffmpeg -i stream.h264 -f framemd5 -
+
+The C hash is 523b760427b7a03e5ca5ee23e2483d09 and the NEON one is
+2c59a5cb9725f20e994f71bfbe019775. x86 prints the C hash both ways. The
+AArch64 runs were under qemu-aarch64. `mkstream.c` writes the stream.
+`verify.c` computes the frame from the plane formula, and its output has
+the C hash.
